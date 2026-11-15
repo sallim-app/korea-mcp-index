@@ -5945,6 +5945,489 @@
    "is_data_provider": false,
    "why": "인테리어 상담 서비스 (데이터 아님)",
    "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "92f9400dea71": {
+   "name": "Dayoooun/hwpx-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "HWPX 문서 편집 도구",
+   "by": "llm:haiku"
+  },
+  "d0f6305358cf": {
+   "name": "FranzCho/policy-drift",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "코드-약관 불일치 점검",
+   "by": "llm:haiku"
+  },
+  "cdf2abc8ba59": {
+   "name": "HYR-Brobo/molit_DB_mcp",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "국토부 데이터 분석 조회",
+   "by": "llm:haiku"
+  },
+  "93b4b140d34b": {
+   "name": "JAEHUN-AN/clausegraph",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "보험 표준약관 시점별 조회",
+   "by": "llm:haiku"
+  },
+  "1fb59654fe93": {
+   "name": "JinHo-von-Choi/anchormind",
+   "category": "디렉토리·개발자도구",
+   "is_data_provider": false,
+   "why": "AI 에이전트 장기 기억",
+   "by": "llm:haiku"
+  },
+  "b4733352d98d": {
+   "name": "JungHoonGhae/tossinvest-cli",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "토스증권 시세·자산 조회",
+   "by": "llm:haiku"
+  },
+  "f864eb536c5c": {
+   "name": "Kiwoom-Securities/Kiwoom-REST-API",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "키움 공식 시세·API 명세",
+   "by": "llm:haiku"
+  },
+  "8c03f0e0ec72": {
+   "name": "UpstageAI/mcp-upstage",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "문서 파싱 도구",
+   "by": "llm:haiku"
+  },
+  "9fb0b3fa997b": {
+   "name": "ai.hrum/hrum",
+   "category": "디렉토리·개발자도구",
+   "is_data_provider": false,
+   "why": "호스팅 배포 도구",
+   "by": "llm:haiku"
+  },
+  "a6d29ecdd9b3": {
+   "name": "airmang/python-hwpx-automation",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "HWPX 문서 편집 도구",
+   "by": "llm:haiku"
+  },
+  "6bc46578deb3": {
+   "name": "app.getnunchi.jangbogi/jangbogi",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "주간 식단·장보기 조회",
+   "by": "llm:haiku"
+  },
+  "ee89e039d3ac": {
+   "name": "app.vercel.chainshift-preview/korea-sets",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "해외 배송 주문 요청",
+   "by": "llm:haiku"
+  },
+  "e0ff5c9c0f51": {
+   "name": "atobaum/modusign-mcp",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "전자서명 요청 도구",
+   "by": "llm:haiku"
+  },
+  "8e87f146999e": {
+   "name": "baekbeombyeon/flow-team-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "업무 협업 SaaS 연동",
+   "by": "llm:haiku"
+  },
+  "36efd9af23a7": {
+   "name": "bithumb-official/bithumb-ai-trade-kit",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "거래소 시세·잔고 조회",
+   "by": "llm:haiku"
+  },
+  "a8069691d113": {
+   "name": "chanmuzi/naver-mail-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "메일 읽기·발송 도구",
+   "by": "llm:haiku"
+  },
+  "a5a11273622d": {
+   "name": "channprj/kmsg",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "카카오톡 송수신 도구",
+   "by": "llm:haiku"
+  },
+  "1d5698e43b3d": {
+   "name": "com.carvoltlab/carvoltlab",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "중고 EV 배터리 가이드",
+   "by": "llm:haiku"
+  },
+  "c49888ddf821": {
+   "name": "com.folsn.mcp/own-store-products",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "상품·판매 데이터 조회",
+   "by": "llm:haiku"
+  },
+  "e6274679747a": {
+   "name": "com.hedgenaru/data",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "코스피·코스닥 공시·뉴스",
+   "by": "llm:haiku"
+  },
+  "70f3ba7ab7e3": {
+   "name": "com.koreaaitel/kat",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "전화·문자 발송 도구",
+   "by": "llm:haiku"
+  },
+  "76527ed03b36": {
+   "name": "com.teollimi/teollimi",
+   "category": "기타",
+   "is_data_provider": true,
+   "why": "국내외 정보유출 사건 조회",
+   "by": "llm:haiku"
+  },
+  "092e43de2794": {
+   "name": "com.thequokkacompany/korea-tools",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "공휴일·영업일 조회",
+   "by": "llm:haiku"
+  },
+  "7b12004abe03": {
+   "name": "com.trip-pups/trip-pups",
+   "category": "교육·문화",
+   "is_data_provider": true,
+   "why": "외국인용 축제 정보",
+   "by": "llm:haiku"
+  },
+  "ee5a0a06e8bd": {
+   "name": "daangn/seed-design",
+   "category": "디렉토리·개발자도구",
+   "is_data_provider": false,
+   "why": "디자인 시스템 도구",
+   "by": "llm:haiku"
+  },
+  "5b6fed53f546": {
+   "name": "dragon1086/kospi-kosdaq-stock-server",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "코스피·코스닥 시세 조회",
+   "by": "llm:haiku"
+  },
+  "ee6630678d19": {
+   "name": "gillwoo92/seoul-rent-mcp",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "서울 전월세 실거래 조회",
+   "by": "llm:haiku"
+  },
+  "e2799da914c8": {
+   "name": "hollobit/assembly-api-mcp",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "국회 의안·표결 조회",
+   "by": "llm:haiku"
+  },
+  "d628e8d547bc": {
+   "name": "io.github.KevinCapri/nowcast-mcp",
+   "category": "기타",
+   "is_data_provider": true,
+   "why": "지역 유입 데이터 분석",
+   "by": "llm:haiku"
+  },
+  "64fc926d7600": {
+   "name": "io.github.MyDramaDB/mydramadb",
+   "category": "교육·문화",
+   "is_data_provider": true,
+   "why": "드라마·출연진 조회",
+   "by": "llm:haiku"
+  },
+  "f3cdcf6c28c3": {
+   "name": "io.github.dpcnsg/pub-pitfalls-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "출판 등록 함정 가이드",
+   "by": "llm:haiku"
+  },
+  "edcdc321b5a0": {
+   "name": "io.github.ekdh600/korean-quotation-demo",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "견적서 PDF 추출 데모",
+   "by": "llm:haiku"
+  },
+  "9e13634f3b5f": {
+   "name": "io.github.experimory-crypto/korea-commerce",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "국내 쇼핑 가격·순위 조회",
+   "by": "llm:haiku"
+  },
+  "e5e5d5bf5b08": {
+   "name": "io.github.experimory-crypto/korea-local-data",
+   "category": "지도·주소",
+   "is_data_provider": true,
+   "why": "지도 장소·리뷰 조회",
+   "by": "llm:haiku"
+  },
+  "7deee0915a5d": {
+   "name": "io.github.hall7024/korea-realestate-mcp",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "실거래가 13종 조회",
+   "by": "llm:haiku"
+  },
+  "8d34c8bf7b98": {
+   "name": "io.github.oon4am-eng/hold",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "DART 지분 보유 현황 조회",
+   "by": "llm:haiku"
+  },
+  "0649d66e6739": {
+   "name": "io.github.rlrdus-qq/gaja-mcp",
+   "category": "교육·문화",
+   "is_data_provider": true,
+   "why": "방문 빅데이터 여행 추천",
+   "by": "llm:haiku"
+  },
+  "78e6b5a7274b": {
+   "name": "io.github.skyblue3925-svg/geo-figure-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "지도·그래프 문서 생성",
+   "by": "llm:haiku"
+  },
+  "604823245fba": {
+   "name": "io.github.yoorrard/codeitso",
+   "category": "디렉토리·개발자도구",
+   "is_data_provider": true,
+   "why": "앱 개발 자재 카탈로그",
+   "by": "llm:haiku"
+  },
+  "2e01e4c02b4f": {
+   "name": "io.github.yuli3/oiyo-news",
+   "category": "미디어·뉴스",
+   "is_data_provider": true,
+   "why": "AI·시장 일간 뉴스 브리프",
+   "by": "llm:haiku"
+  },
+  "4529b79e9599": {
+   "name": "io.jober/jober-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "알림톡·문자 발송 도구",
+   "by": "llm:haiku"
+  },
+  "f1bbc495d6a5": {
+   "name": "io.streampick/streampick",
+   "category": "미디어·뉴스",
+   "is_data_provider": true,
+   "why": "OTT 시청처 조회",
+   "by": "llm:haiku"
+  },
+  "ed02498b5d72": {
+   "name": "isnow890/naver-search-mcp",
+   "category": "미디어·뉴스",
+   "is_data_provider": true,
+   "why": "네이버 검색·트렌드 조회",
+   "by": "llm:haiku"
+  },
+  "9df7a05282b7": {
+   "name": "itso-wavy/korean-onlabel-mcp",
+   "category": "의료·복지",
+   "is_data_provider": true,
+   "why": "식약처 허가 문구 대조",
+   "by": "llm:haiku"
+  },
+  "49607ce4e8ce": {
+   "name": "jhl8041/dooray-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "두레이 업무 SaaS 연동",
+   "by": "llm:haiku"
+  },
+  "bcd1da82b9c4": {
+   "name": "jkf87/hwp-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "한글 프로그램 제어 도구",
+   "by": "llm:haiku"
+  },
+  "2e4c26b9feec": {
+   "name": "kr.3or4/3or4",
+   "category": "교육·문화",
+   "is_data_provider": true,
+   "why": "여행지 팁·일정 조회",
+   "by": "llm:haiku"
+  },
+  "dc5e2f881901": {
+   "name": "kr.co.jupgo/mcp",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "법원경매 물건 검색",
+   "by": "llm:haiku"
+  },
+  "1f6d6aa0dc51": {
+   "name": "kr.videocreate/free-shorts",
+   "category": "미디어·뉴스",
+   "is_data_provider": true,
+   "why": "K-pop 숏폼 영상 검색",
+   "by": "llm:haiku"
+  },
+  "cf53dd7706e3": {
+   "name": "kugorang/ai-dev-knowledge",
+   "category": "미디어·뉴스",
+   "is_data_provider": true,
+   "why": "AI 도구 한국어 요약",
+   "by": "llm:haiku"
+  },
+  "ebda45d53acb": {
+   "name": "kwag93/cc-jandi",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "잔디 메시지 발송 도구",
+   "by": "llm:haiku"
+  },
+  "b5759f232338": {
+   "name": "maroLee0409/korea-rnd-rag-chatbot",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "RAG 챗봇 프로젝트",
+   "by": "llm:haiku"
+  },
+  "42e623548d72": {
+   "name": "mchlkim/food-import-plugin",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "수입신고 구비서류 조회",
+   "by": "llm:haiku"
+  },
+  "12b0a6ca1bb5": {
+   "name": "meritz-securities/open-api-mcp",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "메리츠증권 시세·잔고 조회",
+   "by": "llm:haiku"
+  },
+  "2d19f77c514e": {
+   "name": "minseoky/dooray-mcp-go",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "두레이 업무 SaaS 연동",
+   "by": "llm:haiku"
+  },
+  "3474c7cfbab0": {
+   "name": "mytrashcan/contest-mcp",
+   "category": "교육·문화",
+   "is_data_provider": true,
+   "why": "공모전 수집·조회",
+   "by": "llm:haiku"
+  },
+  "f57ed58ba8d8": {
+   "name": "myungwoon/korea-opendata-mcp",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "공공 API 날씨·환율 조회",
+   "by": "llm:haiku"
+  },
+  "af86925c2171": {
+   "name": "noeulnight/channelio-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "채널톡 상담 발송 도구",
+   "by": "llm:haiku"
+  },
+  "447b481b32b5": {
+   "name": "nxnai/greetinghr-mcp-server",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "채용 SaaS 연동",
+   "by": "llm:haiku"
+  },
+  "c6eb1cb7731d": {
+   "name": "odds-center/rising-kit",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "맥 데스크톱 유틸리티",
+   "by": "llm:haiku"
+  },
+  "e2286a6315be": {
+   "name": "org.jaryo/korean-companies",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "법인 정보·영업상태 조회",
+   "by": "llm:haiku"
+  },
+  "970d7759b872": {
+   "name": "packative/naver-searchad-mcp",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "검색광고 캠페인 관리",
+   "by": "llm:haiku"
+  },
+  "6e4ddeee8c68": {
+   "name": "portone-io/mcp-server",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "결제 문서·콘솔 조회",
+   "by": "llm:haiku"
+  },
+  "86129f21d22a": {
+   "name": "risingdream/peritia-plugin",
+   "category": "세금·재정",
+   "is_data_provider": true,
+   "why": "세법 조문·판례 조회",
+   "by": "llm:haiku"
+  },
+  "86317b2a2311": {
+   "name": "solapi/solapi-mcp-server",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "문자·알림톡 발송 도구",
+   "by": "llm:haiku"
+  },
+  "01bcd8234f17": {
+   "name": "t01054532884-lang/dart-rag-mcp",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "DART 공시 검색",
+   "by": "llm:haiku"
+  },
+  "d64b091639e4": {
+   "name": "today.nyangi/oneul-nyangi",
+   "category": "기타",
+   "is_data_provider": true,
+   "why": "고양이 정보·계산기",
+   "by": "llm:haiku"
+  },
+  "acb95e096dcb": {
+   "name": "toss/apps-in-toss-harness",
+   "category": "디렉토리·개발자도구",
+   "is_data_provider": false,
+   "why": "미니앱 개발 문서 도구",
+   "by": "llm:haiku"
+  },
+  "a13d47fabd1e": {
+   "name": "xavierchae/naver-news-mcp",
+   "category": "미디어·뉴스",
+   "is_data_provider": true,
+   "why": "네이버 뉴스 검색·본문",
+   "by": "llm:haiku"
   }
  }
 }
