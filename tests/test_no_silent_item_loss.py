@@ -61,6 +61,22 @@ def test_redirect_revealed_duplicate_is_merged_not_dropped():
     assert dedup[0]["also_known_as"] == ["build.naru/contract-compass"]
 
 
+def test_registered_address_wins_over_readme_guess():
+    """**관리자가 등록한 주소의 이름이 남는다**(2026-11-15 회차 실측).
+
+    README 추정으로 같은 주소를 잡은 옛 저장소 이름이 이름순으로 먼저 와서 등록 이름을
+    흡수했고, observed.RENAMED의 개명(옛→새)과 역방향 개명이 생겨 순환했다.
+    """
+    items = [{"name": "exclusiveyon-a11y/reevl-plugins",
+              "remote": {"url": "https://reevl.co.kr/api/mcp", "url_source": "readme"}},
+             {"name": "kr.co.reevl/reevl-mcp",
+              "remote": {"url": "https://reevl.co.kr/api/mcp", "url_source": "registry"}}]
+    dedup, dropped = export_candidates.merge_by_endpoint(items)
+    assert dropped == 1 and len(dedup) == 1
+    assert dedup[0]["name"] == "kr.co.reevl/reevl-mcp"
+    assert dedup[0]["also_known_as"] == ["exclusiveyon-a11y/reevl-plugins"]
+
+
 def test_items_without_endpoint_are_never_merged():
     """주소가 없는 줄끼리 합쳐지면 안 된다 — 빈 문자열은 같은 서버라는 근거가 아니다."""
     items = [rec("a/none", None), rec("b/none", None), rec("c/empty", "")]

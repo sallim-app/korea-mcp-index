@@ -103,6 +103,10 @@ def test_readme_ranks_below_top3():
         if rank <= 3 or f"[{render_readme.disp(name)}]" not in readme \
                 and render_readme.disp(name) not in readme:
             continue
+        # 이번 주 가동 확인 못 한 채점 서버는 순위 줄 대신 「빠진 등수」 줄에 이름이 나온다
+        # (render_readme 「빠진 등수」, 2026-11-15 SongT-50 503) — 그 줄이 그 등수를 공시한다.
+        if re.search(rf"빠진 등수.*?{rank}위 {re.escape(render_readme.disp(name))}\(", readme):
+            continue
         assert re.search(rf"^{rank}\. \*\*{re.escape(render_readme.disp(name))}\*\*",
                          readme, re.M), f"{name}: README 순위 줄에 {rank}위가 없다"
         for blk in re.findall(r"<details><summary>채점하지 않은.*?</details>", readme, re.S):

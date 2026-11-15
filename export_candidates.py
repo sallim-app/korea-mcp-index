@@ -48,6 +48,15 @@ def merge_by_endpoint(items: list) -> tuple[list, int]:
             dedup.append(i)
             continue
         dropped += 1
+        # **관리자가 등록한 주소를 가진 줄이 남는다**(2026-11-15). 종전엔 먼저 온 줄(이름순)이
+        # 남아, README 추정으로 같은 주소를 잡은 옛 저장소 이름(exclusiveyon-a11y/reevl-plugins)이
+        # 등록 이름(kr.co.reevl/reevl-mcp)을 흡수했고 observed.RENAMED와 역방향 개명이 생겨
+        # 순환했다. 레지스트리 주소는 관리자 자기신고라 README 추정보다 강한 주장이다.
+        if ((prev.get("remote") or {}).get("url_source") == "readme"
+                and (i.get("remote") or {}).get("url_source") not in (None, "readme")):
+            dedup[dedup.index(prev)] = i
+            seen[ep] = i
+            prev, i = i, prev
         if i.get("self_hostable") and not prev.get("self_hostable"):
             prev["self_hostable"] = True
         cand, cur = i.get("repo_url") or "", prev.get("repo_url") or ""

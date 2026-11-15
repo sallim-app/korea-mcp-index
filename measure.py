@@ -628,7 +628,7 @@ def measure_remote(url: str) -> dict:
 THIRD_PARTY = re.compile(
     r"^https://(?:www\.)?(?:glama\.ai|lobehub\.com|smithery\.ai|mcp\.so|pulsemcp\.com|"
     r"mcpservers\.org|antigravity\.google|home-assistant\.io|huggingface\.co|"
-    r"cursor\.com|claude\.ai|openai\.com|docs\.[\w.-]+)/", re.I)
+    r"cursor\.com|claude\.ai|openai\.com|playmcp\.kakao\.com|docs\.[\w.-]+)/", re.I)
 # 패키지 레지스트리 페이지는 서버가 아니라 배포판 안내다(2026-10-11, codex F1 —
 # `pypi.org/project/mcp-…`가 `/mcp`로 잘려 `unverified`로 /down에 실렸다).
 PKG_REGISTRY = re.compile(r"^https://(?:www\.)?(?:pypi\.org|(?:registry\.)?npmjs\.(?:com|org))/",
