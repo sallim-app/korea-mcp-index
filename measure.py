@@ -625,10 +625,14 @@ def measure_remote(url: str) -> dict:
 #       명단 없이 스스로 갱신되는 규칙이라 새 디렉터리 사이트도 잡는다. 단 tools/list가 실제로
 #       읽힌 주소는 예외로 남긴다 — 포크·중복 프로젝트가 진짜 엔드포인트를 공유하는 경우가 있고
 #       (korean-law-mcp.fly.dev, service.datahub.kr) 그때는 증거가 명단을 이긴다.
+#   명단엔 **제3자 공식 원격 MCP 호스트**도 든다(playmcp.kakao.com 2026-11-15, mcp.notion.com
+#   2026-11-19). 로컬 서버 README가 "노션도 연결하세요"로 적은 주소가 OAuth 벽(401)이라
+#   protocol_confirmed를 통과했고, 그 프로젝트가 노션의 401로 '살아있음'이 됐다. (2)는 그
+#   주소를 적은 README가 한 곳뿐이면 못 잡는다.
 THIRD_PARTY = re.compile(
     r"^https://(?:www\.)?(?:glama\.ai|lobehub\.com|smithery\.ai|mcp\.so|pulsemcp\.com|"
     r"mcpservers\.org|antigravity\.google|home-assistant\.io|huggingface\.co|"
-    r"cursor\.com|claude\.ai|openai\.com|playmcp\.kakao\.com|docs\.[\w.-]+)/", re.I)
+    r"cursor\.com|claude\.ai|openai\.com|playmcp\.kakao\.com|mcp\.notion\.com|docs\.[\w.-]+)/", re.I)
 # 패키지 레지스트리 페이지는 서버가 아니라 배포판 안내다(2026-10-11, codex F1 —
 # `pypi.org/project/mcp-…`가 `/mcp`로 잘려 `unverified`로 /down에 실렸다).
 PKG_REGISTRY = re.compile(r"^https://(?:www\.)?(?:pypi\.org|(?:registry\.)?npmjs\.(?:com|org))/",
@@ -722,8 +726,16 @@ def pick_endpoint(remotes: list, shared: dict) -> tuple:
         return None, (f"README에 /mcp 주소가 {len(readme)}개 있다 — 자기 주소가 아니라 "
                       "클라이언트 설치 안내문이다")
     def _why(r):
-        return (third_party_addr(r["url"]) if r.get("confidence") == "readme"
-                else not_an_endpoint(r["url"]))
+        if r.get("confidence") == "readme":
+            return third_party_addr(r["url"])
+        # 게시 이력에서 이어받은 주소(carryover)는 출처 표식(confidence)이 없어 README 명단을
+        # 우회했다 — 그 주소가 원래 README 추정이었으면 남의 공용 주소(PlayMCP 게이트웨이·
+        # 노션 공식 MCP)가 저장소 확인 실패 회차에 되살아나 그 401이 다시 생존으로 게시된다
+        # (predeploy codex 2026-11-19). 명단은 걸고 자리표시자 규칙은 걸지 않는다 — 레지스트리
+        # 자기신고(`mydart.eocpa.kr`)도 이어받기로 들어온다.
+        if r.get("carried") and THIRD_PARTY.search(r["url"]):
+            return "제3자 디렉터리·문서 사이트 주소"
+        return not_an_endpoint(r["url"])
     usable = [r for r in remotes if not _why(r)]
     usable.sort(key=lambda r: shared.get(r["url"], 0) if r.get("confidence") == "readme" else 0)
     if usable:

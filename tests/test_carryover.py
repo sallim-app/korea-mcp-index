@@ -518,7 +518,8 @@ def test_registry_only_entry_carries_its_last_endpoint():
     led["items"]["app.example/thing"]["repo_url"] = ""
     carried, notes = carryover.carry_forward(led, [], resolve=alive, day="2026-09-21")
     assert carried[0]["remotes"] == [{"type": "streamable-http",
-                                      "url": "https://ex.test/mcp", "needs_auth": False}]
+                                      "url": "https://ex.test/mcp", "needs_auth": False,
+                                      "carried": True}]   # 측정 그물의 제3자 명단 표식
     assert any("미확인" in n for n in notes)
 
 

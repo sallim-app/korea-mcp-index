@@ -612,7 +612,10 @@ def _item(name: str, e: dict, r: dict, day: str, with_remote: bool = False) -> d
     # 마지막으로 게시된 주소가 유일한 측정 입력인 줄(레지스트리 등록·생사 미확인)에만 붙인다.
     # GitHub으로 신원이 확인된 줄에는 안 붙인다 — 보강 단계가 README에서 지금 주소를 찾는다.
     if with_remote and e.get("last_remote"):
-        it["remotes"] = [{"type": "streamable-http", "url": e["last_remote"], "needs_auth": False}]
+        # `carried` 표식: 측정의 주소 그물(measure.pick_endpoint)이 이어받은 주소에도 제3자
+        # 호스트 명단을 건다 — 표식이 없으면 레지스트리 자기신고로 읽혀 명단을 우회한다.
+        it["remotes"] = [{"type": "streamable-http", "url": e["last_remote"], "needs_auth": False,
+                          "carried": True}]
     return it
 
 

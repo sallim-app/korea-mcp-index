@@ -86,6 +86,22 @@ def test_carryover_remote_cannot_bypass_the_gate():
         pick, why = measure.pick_endpoint(
             [{"type": "streamable-http", "url": u, "needs_auth": False}], {})
         assert pick is None and why, (u, pick, why)
+    # 이어받은 주소가 제3자 공용 주소면 막는다 — carryover._item이 붙이는 표식 그대로
+    # (predeploy codex 2026-11-19: PlayMCP 게이트웨이가 published_history last_remote로 남아 있다).
+    carryover = _load("carryover")
+    for u in ["https://playmcp.kakao.com/mcp", "https://mcp.notion.com/mcp"]:
+        it = carryover._item("x/y", {"last_remote": u}, {"state": "unknown", "why": "t"},
+                             "2026-11-19", with_remote=True)
+        pick, why = measure.pick_endpoint(it["remotes"], {})
+        assert pick is None and "제3자" in why, (u, pick, why)
+        # 표식 없는 같은 주소 = 레지스트리 자기신고 → 명단을 타지 않는다(종전 규칙 유지)
+        pick, _ = measure.pick_endpoint([{"type": "streamable-http", "url": u}], {})
+        assert pick and pick["url"] == u, u
+    # 이어받은 실주소는 그대로 고른다(자리표시자 규칙도 안 건다)
+    it = carryover._item("x/y", {"last_remote": "https://mydart.eocpa.kr/mcp"},
+                         {"state": "unknown", "why": "t"}, "2026-11-19", with_remote=True)
+    pick, _ = measure.pick_endpoint(it["remotes"], {})
+    assert pick and pick["url"] == "https://mydart.eocpa.kr/mcp"
     # 레지스트리 자기신고 주소는 자리표시자 규칙(`my…`)에 걸려도 그대로 통과해야 한다.
     for u in ["https://mydart.eocpa.kr/mcp", "https://korean-law-mcp.fly.dev/mcp",
               "https://[2001:db8::1]/mcp", "https://203.0.113.7:8443/mcp"]:

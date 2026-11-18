@@ -41,6 +41,10 @@ BLOCK = [
     # 읽혀 두 README(naver-search-mcp·smishing-stop-mcp)가 같은 주소로 합쳐지고 살아있음으로
     # 실렸다 — 그 401은 카카오의 것이지 그 서버의 것이 아니다.
     ("https://playmcp.kakao.com/mcp", "공용 게이트웨이 401을 그 서버의 생존으로 읽었다"),
+    # 2026-11-19 야간 스윕: 로컬(stdio) 서버의 README가 "노션 연결" 안내로 적은 **노션 공식 원격
+    # MCP 주소**. OAuth 벽(401)이라 protocol_confirmed를 통과해 그 프로젝트가 '살아있음 확인'으로
+    # 실렸다 — 그 401은 노션의 것이다. 잘 알려진 제3자 공식 원격 MCP 호스트는 명단으로 막는다.
+    ("https://mcp.notion.com/mcp", "제3자 공식 원격 MCP의 OAuth 401을 그 프로젝트의 생존으로 읽었다"),
     ("https://내도메인.vercel.app/api/mcp", "한국어 자리표시자 — 404건 중 259번째에서 회차가 죽었다"),
 ]
 # 반대편 — 이건 진짜 엔드포인트라 막으면 안 된다(과잉 차단 회귀 방지).
