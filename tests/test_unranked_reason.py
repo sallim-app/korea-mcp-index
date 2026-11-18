@@ -164,3 +164,32 @@ def test_operator_server_gets_the_same_rule():
                    ["servers"] if s["name"] == target)
         assert row["rank_is_current"] is False
         assert row["unranked_reason"] == "unverified" and row["unranked_reason_text"]
+
+
+def test_classify_reads_only_what_the_grader_asserted():
+    """채점 기록 문장 → 갈래 분류가 **채점자가 부정·정정한 문장**과 **다른 낱말 속 글자**에 걸리지
+    않는다(2026-11-19 야간 스윕, codex 교차검증 '진짜' 판정).
+
+    실사고 둘: ① 채점자가 "r3는 원인을 'OAuth 인증'이라 적었는데 … 원인 설명이 정확하지
+    않았다"고 **부정한** 문장의 '인증'과 '스키마'의 '키'에 걸려, 실제로는 HTTP 422 프로필 조회
+    실패인 서버가 「키·인증 요구」로 게시됐다. ② 채점 기록이 "payment_required 응답"이라 적은
+    서버가 결제 신호를 못 읽어 「키·인증 요구」로 게시됐다. 이름이 아니라 문장 형태로 고정한다.
+    """
+    c = unranked._classify
+    # ① 부정·정정된 문장은 근거가 아니다 — 남는 문장에 인증 신호가 없으면 기본값
+    negated = ("세 회차 모두 HTTP 422로 도구 호출이 실패했다. 답변자는 스키마가 요구하는 "
+               "필드를 빼고 불렀다. 참고로 r3는 원인을 'OAuth 인증'이라 적었는데 오류 본문은 "
+               "프로필 조회 실패라 원인 설명이 정확하지 않았다.")
+    assert c(negated, "round_unmeasured") == "round_unmeasured"
+    # '스키마'·'키워드'의 글자 '키'는 API 키가 아니다
+    assert c("스키마가 맞지 않아 실패했다.", "round_unmeasured") == "round_unmeasured"
+    # 같은 문단에 긍정 근거가 따로 있으면 여전히 인증으로 간다
+    assert c(negated + " 키 없이 부르면 HTTP 401이 온다.", "x") == "credential_required"
+    assert c("API 키 요구로 막혔다.", "x") == "credential_required"
+    assert c("인증키(OC)를 받는 BYOK 설계다.", "x") == "credential_required"
+    # ② 결제 신호 낱말(payment_required)은 결제 요구다 — 인증보다 앞선다
+    assert c("키 없이 불러 도구가 인증·결제를 요구했다. 다시 불러 보니 'free metadata only'라는 "
+             "payment_required 응답이 왔다.", "x") == "payment_required"
+    # '인증·결제' 상투구만으로는 결제로 옮기지 않는다(키 서버를 결제로 오분류하지 않는다)
+    assert c("키 없이 불러 도구가 인증·결제를 요구했다. 모든 도구가 UNAUTHORIZED였다.",
+             "x") == "credential_required"

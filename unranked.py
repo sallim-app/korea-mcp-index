@@ -58,13 +58,28 @@ VOCAB: dict[str, str] = {
 }
 OUTSIDE = ("install_only", "no_address_no_package", "not_measured")
 
-_PAY = re.compile(r"x402|\b402\b")
-_KEY = re.compile(r"\b40[13]\b|UNAUTHORIZED|auth_required|BYOK|인증|토큰|키(?!워드)")
+# 결제 신호: x402·402 상태코드, 그리고 서버가 돌려준 오류 코드 낱말 payment_required.
+# '결제' 한 낱말은 넣지 않는다 — 채점 상투구 "도구가 인증·결제를 요구했다"가 키 서버에도
+# 붙어 있어, 그걸 결제로 읽으면 키 서버가 통째로 결제 요구로 옮겨진다(2026-11-19 실측).
+_PAY = re.compile(r"x402|\b402\b|payment_required")
+# '키'는 낱말 속 글자(스키마·키워드)가 아닐 때만 — '스키마가 요구하는'이 키 요구로 읽혔다.
+_KEY = re.compile(r"\b40[13]\b|UNAUTHORIZED|auth_required|BYOK|인증|토큰|(?<!스)키(?!워드)")
 _CLIENT = re.compile(r"호출기")
+# 채점자가 **부정·정정한** 문장 표지. 그 문장은 채점자의 주장이 아니라 남(답변자 r1~r3)이
+# 적은 것을 틀렸다고 짚은 것이라 갈래의 근거로 쓰지 않는다 — "r3는 원인을 'OAuth 인증'이라
+# 적었는데 … 정확하지 않았다"의 '인증'이 키 요구로 게시된 실사고(2026-11-19).
+_NEGATED = re.compile(r"정확하지 않|틀렸|틀린|잘못 적|오진")
+
+
+def _asserted(text: str) -> str:
+    """부정·정정 표지가 있는 문장을 빼고 이어 붙인다."""
+    return " ".join(s for s in re.split(r"(?<=[.!?])\s+", text) if not _NEGATED.search(s))
 
 
 def _classify(text: str, default: str) -> str:
-    """채점자가 적은 근거 문장 → 갈래. 결제 > 인증 > 우리 호출기 순(겹치면 앞이 이긴다)."""
+    """채점자가 적은 근거 문장 → 갈래. 결제 > 인증 > 우리 호출기 순(겹치면 앞이 이긴다).
+    채점자가 부정·정정한 문장은 근거에서 뺀다(_NEGATED)."""
+    text = _asserted(text)
     if _PAY.search(text):
         return "payment_required"
     if _KEY.search(text):

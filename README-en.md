@@ -24,13 +24,14 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 | Reason (code) | Count |
 |---|---|
-| `payment_required` | 4 |
-| `credential_required` | 42 |
+| `payment_required` | 5 |
+| `credential_required` | 40 |
 | `client_unsupported` | 3 |
 | `no_tools` | 1 |
 | `category_corrected` | 21 |
 | `category_not_graded` | 45 |
 | `awaiting_round` | 14 |
+| `round_unmeasured` | 1 |
 | `off_topic` | 13 |
 | `transport_mismatch` | 19 |
 | `unverified` | 13 |
