@@ -51,10 +51,20 @@ def main() -> int:
             # 깨졌다. 사실오류는 이미 표에 **건수 열**로 나가고 인용 전문은 grades/에
             # 있으니, 순위 줄에서 잘린 인용을 또 보여 줄 이유가 없다.
             why = s.get("총평", "")
+            # **이번 회차에 다시 묻지 않은 서버의 등수는 그렇다고 적는다**(2026-11-19, codex 교차검증).
+            # 채점자가 권장순위에 올렸어도 점수·문장이 지난 회차 기록이면, 이번 회차에 함께 물어 본
+            # 서버들과 같은 값으로 읽히게 두면 안 된다. `이번회차` 표지를 순위 줄 머리에 붙이고
+            # 원문은 `이월`에 그대로 싣는다(grades/ 문장은 고치지 않는다).
+            carried = s.get("이번회차") if "다시 묻지 않았다" in (s.get("이번회차") or "") else None
+            if carried:
+                why = (f"〔{carried.split(' — ')[0]} — 점수·문장은 지난 채점 회차 기록 그대로다〕 "
+                       + why)
             top.append({"name": name, "rank": rank, "why": why,
                         "사실오류": len(errs), "재현성": repro,
                         "점수": [{k: q.get(k) for k in ("q", "정확성", "근거성", "완결성")}
                                 for q in s["questions"]]})
+            if carried:
+                top[-1]["이월"] = carried
         if not top:
             continue
         # **몇 번 물었는지를 순위와 함께 싣는다**(2026-08-19, D-2026W34-26). 1회짜리

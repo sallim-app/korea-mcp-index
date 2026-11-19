@@ -113,3 +113,31 @@ def test_readme_ranks_below_top3():
             # 이름 경계로 본다(2026-11-03): `pokt-agent`가 `pokt-agent-x402` 줄 안에서 부분일치로 걸렸다.
             hit = re.search(rf"(?<![\w.-]){re.escape(render_readme.disp(name))}(?![\w.-])", blk)
             assert not hit, f"{name}: 채점받았는데 '채점하지 않은'에 있다"
+
+
+def test_carried_over_ranks_say_so():
+    """이번 회차에 다시 묻지 않은 서버의 등수는 순위 줄에서 그렇다고 밝힌다 (2026-11-19).
+
+    계기: Choihello/startup-law-mcp를 분야 교정에서 법령 순위로 되돌리자(JUDGING '옮길 분야가
+    없으면 순위에 둔다') 지난 회차 기록뿐인 점수가 이번 회차에 함께 물은 서버들과 같은
+    순위 줄로 나갔다(codex 교차검증 지적). 시점 사실 대신 grades/의 `이번회차` 표지에서 파생한다.
+    """
+    from observed import MISFILED
+    rk = json.loads((ROOT / "ranking.json").read_text(encoding="utf-8"))["items"]
+    top = {t["name"]: t for v in rk.values() for t in v["top"]}
+    seen = 0
+    for f in sorted((ROOT / "grades").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        by = {s["server"]: s for s in d.get("servers") or []}
+        for name in d.get("권장순위") or []:
+            g = by.get(name)
+            if not g or name in MISFILED or "다시 묻지 않았다" not in (g.get("이번회차") or ""):
+                continue
+            seen += 1
+            t = top[name]
+            assert t.get("이월") == g["이번회차"], name
+            assert "지난 채점 회차 기록" in t["why"].split("〕")[0], name
+    for name, t in top.items():
+        if "이월" not in t:
+            assert not t["why"].startswith("〔"), name
+    assert seen, "이월 등수가 원자료에 없다 — 이 검사가 헛돌고 있다(만료되면 픽스처로 옮길 것)"
