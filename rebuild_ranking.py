@@ -79,6 +79,14 @@ def main() -> int:
             "분야교정": moved, "회차수": int(d.get("회차수") or 1),
             "note": d.get("분야_총평", ""), "candidates": len(d["servers"]),
             "by": "opus(실제 질문·답변 채점)", "순위_근거": d.get("순위_근거", "")}
+        # 이월 등수가 있으면 채점자의 `순위_근거`는 그 서버를 순위표 밖에 둔 채 쓴 문장이다
+        # ('맨 아래' 같은 서술이 지금 등수와 어긋난다). 채점 문장은 고치지 않고 곁에 적는다.
+        carried_names = [t["name"] for t in top if t.get("이월")]
+        if carried_names:
+            items[f"graded:{cat}"]["순위_근거_주"] = (
+                f"{'·'.join(carried_names)}는 이번 회차에 다시 묻지 않은 지난 회차 기록으로 순위에 "
+                "있다 — 채점자는 이 서버를 순위표 밖에 둔 채 `순위_근거`를 썼으므로, 그 문장의 "
+                "'맨 아래' 같은 순서 서술은 이 서버를 뺀 순서 기준이다(PROTOCOL 2026-11-19).")
 
     json.dump({"note": "분야별 순위. 근거는 실제 질문에 대한 답변을 Opus가 채점한 결과이며, "
                        "질문·호출기록·답변·채점이 answers/·grades/에 전부 있다. "
