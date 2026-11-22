@@ -20,6 +20,7 @@ import base64
 import json
 import re
 import time
+import sys
 import urllib.error
 import urllib.request
 
@@ -126,6 +127,10 @@ def _pkg_from_cmd(argstr: str) -> str | None:
     return c
 
 
+class GithubAuthError(RuntimeError):
+    """GitHub가 401 — 토큰 만료/무효. 삼키면 보강이 전부 0/0인 채 파일이 덮인다."""
+
+
 def _api(path: str, token: str):
     req = urllib.request.Request("https://api.github.com" + path,
                                  headers={"Authorization": f"Bearer {token}",
@@ -135,6 +140,8 @@ def _api(path: str, token: str):
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
+        if e.code == 401:
+            raise GithubAuthError("401") from e
         if e.code in (403, 429):
             time.sleep(10)
         return {"_err": e.code}
@@ -244,6 +251,9 @@ def github_token() -> str | None:
 
 def main() -> int:
     token = github_token()
+    if not token:
+        print("GitHub 토큰 없음 — 보강 불가. 보강 파일을 쓰지 않고 중단", file=sys.stderr)
+        return 3
 
     src = json.load(open("candidates_filtered.json", encoding="utf-8"))
     # **review도 보강한다.** review는 "한국 관련은 맞은데 데이터형 신호가 없다"거나
@@ -258,7 +268,11 @@ def main() -> int:
     hit_r = hit_p = 0
     for n, it in enumerate(todo, 1):
         repo = it["repo_url"].split("github.com/", 1)[1].strip("/")
-        f = enrich(repo, token)
+        try:
+            f = enrich(repo, token)
+        except GithubAuthError:
+            print("GitHub 인증 실패(401) — 토큰 만료/무효. 보강 파일을 덮어쓰지 않고 중단", file=sys.stderr)
+            return 3
         if f["remotes"]:
             it["remotes"] = f["remotes"]
             hit_r += 1

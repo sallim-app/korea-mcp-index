@@ -19,6 +19,7 @@ npm 검색은 쓰지 않는다 — "mcp korea" 총계가 94,855건이다(퍼지 
 """
 import json
 import time
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -61,6 +62,10 @@ REGISTRY_TERMS = ["korea", "korean", "kr-", "molit", "kosis", "naver", "kakao",
 # 질의는 categories.py가 낳는다 — 분야가 검색어를 정하고, 찾아낸 검색어가 곧 분야다
 # (사장님 지적 2026-08-18: "우리가 분야를 어떻게 나눌지 고려해서 거기 맞는 키워드를 써야").
 # 그래서 분류가 수집과 어긋날 수 없고, 커버리지가 분야별로 측정된다.
+
+
+class GithubAuthError(RuntimeError):
+    """GitHub가 401을 돌려줬다 — 토큰 만료/무효. 일시 실패(403/429·네트워크)와 다르다."""
 
 
 def _get(url: str, token: str | None = None, tries: int = 3):
@@ -262,6 +267,11 @@ def from_github(token: str | None) -> tuple[dict, list]:
         url = f"{GITHUB}?{urllib.parse.urlencode({'q': q, 'per_page': PAGE, 'sort': 'stars'})}"
         try:
             d = _get(url, token)
+        except urllib.error.HTTPError as e:
+            if e.code == 401:
+                raise GithubAuthError("401") from e
+            notes.append(f"github:{q!r}[{cat}] 수집 실패({type(e).__name__}) — 0건 아님, 미확인")
+            continue
         except Exception as e:
             notes.append(f"github:{q!r}[{cat}] 수집 실패({type(e).__name__}) — 0건 아님, 미확인")
             continue
@@ -297,7 +307,13 @@ def main() -> int:
     token = tokens.token("GITHUB_TOKEN_PUBLIC")
 
     reg, n1 = from_registry()
-    gh, n2 = from_github(token)
+    try:
+        gh, n2 = from_github(token)
+    except GithubAuthError:
+        # 401을 notes에만 남기고 이어가면 GitHub 원천이 통째로 빈 채 후보 파일을 덮어쓴다
+        # (2026-11-22·11-15 실측, rc=0). 쓰기 전에 멈춘다.
+        print("GitHub 인증 실패(401) — 토큰 만료/무효. 후보 파일을 덮어쓰지 않고 중단", file=sys.stderr)
+        return 3
     moa, n3 = from_mcpmoa()
     tips, n4 = from_tips()
     notes = n1 + n2 + n3 + n4
