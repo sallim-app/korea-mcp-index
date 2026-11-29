@@ -694,8 +694,13 @@ def main() -> int:
             if gone:
                 bits = []
                 for rk_, n in gone:
+                    # 셋째 갈래(2026-11-29): 응답은 하는데 키 없이는 도구 목록을 못 보게 된
+                    # 서버. 후보에 그대로 있는데 '후보에서 빠졌다'로 적으면 남의 제품에 대한
+                    # 거짓 진술이다(com.nmjib/nmjib — 11-15 도구 13종 → 11-29 HTTP 403).
                     why_gone = ("이번 주 가동 확인 못 함([DOWN.md](DOWN.md))"
                                 if n in {x["name"] for x in dead}
+                                else "이번 주 키 없이 도구 목록을 못 봄 — 아래 「측정 못 함」"
+                                if n in {x["name"] for x in unmeasured}
                                 else "이번 주 후보에서 빠졌다")
                     bits.append(f"{rk_}위 {disp(n)}({why_gone})")
                 A(f"<sub>{emph('빠진 등수')} — 지난 채점 회차의 "

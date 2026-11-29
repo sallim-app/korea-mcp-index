@@ -115,6 +115,12 @@ def _accounted_for(name: str) -> bool:
     return name in DOWN or f"위 {name}(" in README or f"위 {shown}(" in README
 
 
+def _gone_for_key(name: str) -> bool:
+    """「빠진 등수」 줄이 이 서버를 '키 없이 도구 목록을 못 봄'으로 밝혔는가."""
+    tail = re.escape(_shown_as(name).split("/")[-1])
+    return bool(re.search(rf"위 \S*{tail}\(이번 주 키 없이 도구 목록을 못 봄", README))
+
+
 def test_judged_servers_all_have_tools():
     """심사 대상에 도구 0건이 섞이면 안 된다 — 지표가 비어 비교가 성립하지 않는다.
 
@@ -130,6 +136,12 @@ def test_judged_servers_all_have_tools():
                     f"{t['name']}이 설명 없이 표에서 사라졌다"
                 continue
             rm = cur.get("remote") or {}
+            if rm.get("needs_key"):
+                # 채점 뒤 인증 벽이 생긴 서버 — 죽은 것과 같이 등수는 월간 회차까지 두되,
+                # 「빠진 등수」가 **그 사유로** 밝혀야 한다('후보에서 빠졌다'는 거짓이다).
+                assert _gone_for_key(t["name"]), \
+                    f"{t['name']}이 키 없이 못 보게 됐는데 그 사유가 게시본에 없다"
+                continue
             if not (rm.get("reachable")):
                 assert _accounted_for(t["name"]), \
                     f"{t['name']}이 무응답인데 그 사실이 게시본에 없다"
@@ -180,7 +192,10 @@ def test_unmeasurable_servers_are_not_ranked():
     ranked = {t["name"] for v in RANKING["items"].values() for t in v["top"]}
     blocked = {i["name"] for i in MEASURED["items"]
                if (i.get("remote") or {}).get("needs_key")}
-    assert not (ranked & blocked), f"측정 못 한 서버가 순위에: {ranked & blocked}"
+    # 채점 **뒤에** 인증 벽이 생긴 서버는 다음 월간 회차까지 등수가 남는다(빈자리를 당기면
+    # 재채점 없이 등수가 오른다). 그 경우는 「빠진 등수」가 키 사유로 밝혀야만 허용한다.
+    unexplained = {n for n in ranked & blocked if not _gone_for_key(n)}
+    assert not unexplained, f"측정 못 한 서버가 설명 없이 순위에: {unexplained}"
 
 
 def test_glance_agrees_with_the_category_rankings():
