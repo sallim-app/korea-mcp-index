@@ -639,6 +639,11 @@ def cat_block(ctx, c, full=True) -> list[str]:
                     why_gone = f'이번 주 {STATUS_LABEL["down"]}'
                 elif n in ctx["dead_names"]:
                     why_gone = f'이번 주 {STATUS_LABEL["unverified"]}'
+                elif n in {r["name"] for r in ctx["unmeasured"]}:
+                    # 셋째 갈래(2026-12-01, README는 36d2432에서 고쳤는데 사이트엔 안 왔다):
+                    # 후보에 그대로 있고 응답도 하는데 도구 목록을 못 본 서버.
+                    # 인증 벽만이 아니라 잘림·오류·0종도 여기 오므로 사유는 중립으로 적는다.
+                    why_gone = "이번 주 도구 목록을 못 봄 — 아래 「측정 못 함」"
                 else:
                     why_gone = "이번 주 후보에서 빠졌다"
                 bits.append(f"{rk_}위 {e(disp(n))}({why_gone})")
