@@ -556,7 +556,7 @@ def loses_section(ctx) -> list[str]:
          + (f'. 단 {e(", ".join(closed))}는 저장소가 없어 라이선스도 없다'
             if closed else '')
          + '</td></tr>',
-         f'<tr><td>무료 한도</td><td>스스로 공시한 서버 {len(paid)}건</td><td>'
+         f'<tr><td>무료 한도</td><td><code>/health</code>로 도구 수를 공시한 서버 {len(paid)}건</td><td>'
          + (f'그 {len(paid)}건이 우리다 — 도구 {e(ours_paid[0]["paid_disclosure"]["total"])}종 중 '
             f'<strong>{e(ours_paid[0]["paid_disclosure"]["paid"])}종 유료</strong>'
             if ours_paid else '—')
@@ -574,7 +574,9 @@ def loses_section(ctx) -> list[str]:
          '저장소인데 라이선스 파일이 없는 것</strong>은 기본값이 저작권 전부 유보라 실제로 '
          '가져다 쓸 수 없다</li>',
          f'<li><strong>유료 공시가 {len(paid)}건뿐인 것은 나머지가 무료라는 뜻이 아니다.</strong> '
-         '밖에서는 판정할 수 없다. 밝힌 쪽만 표에 유료 게이트가 보이고, 지금 그 쪽은 우리다</li>',
+         '밖에서는 판정할 수 없다. 그리고 이 축은 <code>/health</code> 응답에 무료·유료 도구 수를 '
+         '싣는 형식(우리 서버가 쓰는 형식)만 센다 — 도구 설명의 단가·결제 요구(x402)·'
+         '“Pro 전용” 같은 다른 방식의 공시는 세지 않는다. 그래서 지금 이 칸에 보이는 쪽이 우리뿐이다</li>',
          '</ul>',
          '<p>축이 모자란다고 보면 다른 가중치로 직접 재계산할 수 있다 — '
          f'<a href="{REPO}/blob/main/axes.csv">axes.csv</a>가 서버 1행 × 축 1열이고, '
