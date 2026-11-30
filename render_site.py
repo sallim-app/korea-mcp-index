@@ -945,7 +945,7 @@ def server_page(ctx, rec) -> None:
     if rm and not rec.get("addr_registered"):
         unknowns.append("우리가 부른 주소는 README에서 뽑은 <strong>추정</strong>이다 — "
                         "서버가 아니라 우리가 틀렸을 수 있다")
-    unknowns.append("측정 지점은 한국 두 곳이다. 국외에서 재면 값이 다를 수 있고 확인하지 않았다")
+    unknowns.append("측정 지점은 한국 한 곳이다. 지역 차단·지연은 못 가르고, 국외에서 재면 값이 다를 수 있고 확인하지 않았다")
     W('<h2>우리가 재지 않은 것</h2>',
       '<p><strong>못 봄은 없음이 아니다.</strong> 이 페이지가 말하지 <em>않는</em> 것을 적는다.</p>',
       '<ul>' + "".join(f"<li>{u}</li>" for u in unknowns) + '</ul>')
@@ -1625,8 +1625,8 @@ def build_method(ctx) -> None:
       f'없다 — 무엇을 고정했고 무엇을 언제 왜 바꿨는지는 '
       f'<a href="{REPO}/blob/main/PROTOCOL.md">신뢰 규약</a>에 있다. '
       f'<strong>결과를 본 뒤에 바꾼 적이 한 번 있고</strong>, 그 건도 거기 적어 두었다</li>',
-      '<li><strong>측정 지점은 한국 두 곳이다.</strong> 국외에서 재면 값이 다를 수 있고 아직 '
-      '확인하지 않았다</li>',
+      '<li><strong>측정 지점은 한국 한 곳이다.</strong> 지역 차단·지연은 못 가르고, 국외에서 재면 값이 '
+      '다를 수 있고 아직 확인하지 않았다</li>',
       '<li><strong>콜드는 한 번뿐이다.</strong> 그 순간 그 서버가 자고 있었을 수 있다</li>',
       f'<li><strong>못 잰 것이 더 많다.</strong> 후보 중 {len(no_addr_no_pkg)}건은 주소도 '
       f'패키지도 찾지 못했다. “작동하지 않는다”가 아니라 <strong>확인하지 못했다</strong>는 '
