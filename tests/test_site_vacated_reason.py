@@ -28,3 +28,10 @@ def test_unmeasured_vacated_rank_is_not_called_dropped():
                 if mm.group(1).split("/")[-1] in unm:
                     bad.append((p.name, mm.group(1)))
         assert not bad, f"후보에 있는 측정 못 함 서버를 '후보에서 빠졌다'로 적었다: {bad[:3]}"
+        # 금지 문구만 보면 안내가 통째로 사라져도 통과한다 — 셋째 갈래 사유가 실제로 찍히는지도 본다.
+        vac_unm = [n for n in json.loads((out / "index.json").read_text(encoding="utf-8"))["servers"]
+                   if n["bucket"] == "unmeasurable" and n.get("rank_in_category")
+                   and not n.get("rank_is_current")]
+        if vac_unm:
+            idx = re.sub(r"<[^>]+>", " ", (out / "index.html").read_text(encoding="utf-8"))
+            assert "응답은 했지만 비교할 도구 값을 못 얻음" in idx
