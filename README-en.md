@@ -4,7 +4,7 @@
 
 > We actually connect to every Korean data MCP server, measure it, and publish the numbers.
 
-Other lists tell you a server exists. This one tells you whether it **works right now**. As of 2026-11-29, of 276 addresses probed, 234 were **confirmed live**, 37 **unverified**, and only 5 **confirmed down**. Unverified is not dead — it means we could not confirm it.
+Other lists tell you a server exists. This one tells you whether it **works right now**. As of 2026-11-29, of 276 addresses probed, 233 were **confirmed live**, 37 **unverified**, and only 6 **confirmed down**. Unverified is not dead — it means we could not confirm it.
 
 > **Web edition** <https://mcp-index.sallim.app> — same numbers, one URL per category and per server. Machine-readable: [index.json](https://mcp-index.sallim.app/index.json) · [llms.txt](https://mcp-index.sallim.app/llms.txt).
 
@@ -13,8 +13,8 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 | 비교 가능한 서버 | **173**건 |
 | 응답했으나 못 잼(키 필요·규격 이탈) | 35건 |
 | 확인 못 함(우리 호출로 확인 실패 — **사망 아님**) | 37건 → [DOWN.md](DOWN.md) |
-| 죽음 확인(DNS 미해결·연결 거부) | 5건 → [DOWN.md](DOWN.md) |
-| 주제 밖(데이터 제공형 아님) | 26건 |
+| 죽음 확인(DNS 미해결·연결 거부·운영자의 운영 종료 공지) | 6건 → [DOWN.md](DOWN.md) |
+| 주제 밖(데이터 제공형 아님) | 25건 |
 | 설치형(원격 주소 없음) | 배포 확인 **124**건 · 배포판 없음 150건 · 이름을 못 읽어 미측정 24건 |
 | **이번 회차 측정 모집단**(위 줄 전부 — 102건은 주소가 없어 두드리지 못했다) | 680건 — 같은 주소 4건을 합쳐 676줄로 실린다 |
 | **재지 않은 후보**(한 번도 두드리지 않음) | 211건 — 그중 **2건**은 우리 LLM 분류기가 데이터 제공형이라 했다 |
@@ -26,16 +26,14 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 |---|---|
 | `payment_required` | 6 |
 | `credential_required` | 46 |
-| `client_unsupported` | 2 |
 | `no_tools` | 1 |
 | `category_corrected` | 21 |
 | `category_not_graded` | 50 |
-| `round_skipped` | 1 |
-| `round_unmeasured` | 1 |
-| `off_topic` | 26 |
+| `round_skipped` | 4 |
+| `off_topic` | 25 |
 | `transport_mismatch` | 19 |
 | `unverified` | 17 |
-| `down` | 5 |
+| `down` | 6 |
 
 * [왜 만드나](#왜-만드나)
 * [한눈에](#한눈에)

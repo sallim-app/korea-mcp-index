@@ -280,9 +280,10 @@ def write_down(dead: list, ts: str) -> None:
     strong = [r for r in unver if r.get("addr_registered")]
     weak = [r for r in unver if r not in strong]
     for title, group, note in (
-            ("죽음 확인 — 호스트가 없다", downs,
+            ("죽음 확인 — 호스트가 없거나 운영 종료가 공지됐다", downs,
              "이 줄만 **우리가 사망을 주장하는 것**이다. 근거는 DNS 미해결·연결 거부처럼 "
-             "우리 클라이언트 규격과 무관한 신호뿐이다."),
+             "우리 클라이언트 규격과 무관한 신호, 또는 운영자가 응답으로 알린 그 주소의 "
+             "운영 종료뿐이다(그때는 그 주소만 끝났고 증상 칸에 이전 주소를 적는다)."),
             ("확인 못 함 — 등록된 주소", strong,
              "관리자가 공식 레지스트리에 **직접 등록한** 주소다. 주장이 강하지만 "
              "**그래도 사망 판정이 아니다** — 우리가 확인하지 못했다는 뜻이다."),
@@ -450,7 +451,7 @@ def main() -> int:
     A(f"| 응답했으나 못 잼(키 필요·규격 이탈) | {len(unmeasured)}건 |")
     A(f"| 확인 못 함(우리 호출로 확인 실패 — {emph('사망 아님')}) | "
       f"{n_unver}건 → [DOWN.md](DOWN.md) |")
-    A(f"| 죽음 확인(DNS 미해결·연결 거부) | {n_down}건 → [DOWN.md](DOWN.md) |")
+    A(f"| 죽음 확인(DNS 미해결·연결 거부·운영자의 운영 종료 공지) | {n_down}건 → [DOWN.md](DOWN.md) |")
     A(f"| 주제 밖(데이터 제공형 아님) | {len(off)}건 |")
     # 2026-08-20(T-2026W34-107): **설치형은 이 표에 자리가 없었다.** 원격 주소가 없는 서버는
     # `tools/list`로 잴 수 없어 측정 항목 `installable`을 재 두고도 게시하지 않았고(소비처 0),
@@ -700,7 +701,9 @@ def main() -> int:
                     # 거짓 진술이다(com.nmjib/nmjib — 11-15 도구 13종 → 11-29 HTTP 403).
                     why_gone = ("이번 주 가동 확인 못 함([DOWN.md](DOWN.md))"
                                 if n in {x["name"] for x in dead}
-                                else "이번 주 키 없이 도구 목록을 못 봄 — 아래 「측정 못 함」"
+                                # 인증 벽만이 아니라 응답 잘림·tools/list 오류·도구 0종도
+                                # 여기 온다(predeploy codex 2026-12-01) — 사유는 중립으로.
+                                else "이번 주 응답은 했지만 비교할 도구 값을 못 얻음 — 아래 「측정 못 함」"
                                 if n in {x["name"] for x in unmeasured}
                                 else "이번 주 후보에서 빠졌다")
                     bits.append(f"{rk_}위 {disp(n)}({why_gone})")

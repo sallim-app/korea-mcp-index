@@ -41,7 +41,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date as _date, datetime, timedelta, timezone
 
 # 같은 명단을 두 번 적지 않는다 — 추출 쪽이 정본이고 측정 쪽은 그물이다.
 import enrich
@@ -95,6 +95,7 @@ SSE_READ_MAX = 64 * 1024
 LIVE = "live"              # 살아있음 확인 — MCP 응답을 실제로 받았다
 UNVERIFIED = "unverified"  # 확인 못 함 — 우리 호출로는 확인이 안 됐다. 죽었다는 뜻이 아니다
 DOWN = "down"              # 죽음 확인 — 호스트 자체가 없다는 직접 증거가 있다
+#                            (또는 운영자가 응답으로 이 주소의 운영 종료를 알렸다 — 아래 retirement_notice)
 STATUS_LABEL = {LIVE: "살아있음 확인", UNVERIFIED: "확인 못 함", DOWN: "죽음 확인"}
 # '죽음 확인'을 붙일 자격이 있는 증거는 이것뿐이다 — 이름이 DNS에 **영구히** 없거나, 포트가
 # 연결을 거부했거나. 타임아웃·TLS 오류·4xx·5xx는 전부 '확인 못 함'이다(우리 쪽일 수 있다).
@@ -335,7 +336,8 @@ def _handshake(url: str, timeout: int = TIMEOUT) -> tuple[dict | None, dict]:
     sess = {"endpoint": r.get("url") or url,
             "session_id": (r.get("headers") or {}).get("mcp-session-id"),
             "protocol": res.get("protocolVersion") or PROTOCOL_VERSION,
-            "server_info": res.get("serverInfo") or {}}
+            "server_info": res.get("serverInfo") or {},
+            "instructions": res.get("instructions") if isinstance(res.get("instructions"), str) else ""}
     # 규격상 초기화 완료 통지가 뒤따라야 세션이 열린다. 응답은 202(본문 없음)가 정상이라
     # 결과를 판정에 쓰지 않는다 — 실패해도 tools/list를 시도해 본다.
     _jsonrpc(sess["endpoint"],
@@ -506,13 +508,148 @@ def _probe_legacy_sse(url: str) -> dict:
         if not isinstance(tools, list):
             return {**base, "ok": True, "needs_key": False, "tool_count": None,
                     "why": "구 SSE 전송으로 핸드셰이크는 됐는데 tools/list를 못 읽었다"}
+        res = (init or {}).get("result") if isinstance(init, dict) else None
+        res = res if isinstance(res, dict) else {}
         return {**base, "ok": True, "needs_key": False, "tool_count": len(tools),
-                "tools": tools, "why": "" if tools else "도구 0개 — 껍데기"}
+                "tools": tools, "why": "" if tools else "도구 0개 — 껍데기",
+                # 종료 안내 판정이 구 SSE에서도 서도록 initialize 자기소개를 넘긴다.
+                "session": {"server_info": res.get("serverInfo") or {},
+                            "instructions": res.get("instructions")
+                            if isinstance(res.get("instructions"), str) else "",
+                            "protocol": res.get("protocolVersion")}}
     finally:
         try:
             stream.close()
         except OSError:
             pass
+
+
+# **운영 종료 안내는 살아있음이 아니다** (2026-12-01, 인박스 P1).
+#
+# 실측: `korean-law-mcp.fly.dev/mcp`는 2026-11-17 운영을 마쳤는데도 `initialize`·`tools/list`에
+# 규격대로 200을 준다 — serverInfo.title이 "Korean Law MCP (주소 이전 안내)", version이
+# "moved-2026.11.17", instructions 첫 줄이 "[주소 이전 안내] … 운영을 마쳐 법령을 조회하지
+# 않습니다", 도구 10개의 설명 앞머리가 전부 "[주소 이전: … 로 바꿔야 동작]"이다. 우리
+# 두드리개는 도구 목록이 읽히면 살아있음으로 쳐서 이 주소를 「살아있음 확인·도구 10종」으로
+# 게시했다. 도구가 응답은 하지만 **실행되지 않는다고 서버 스스로 말한다.**
+#
+# 판정은 서버의 자기 선언(serverInfo·instructions 머리)에만 건다 — 도구 설명 본문은 법령
+# 서버라면 "폐지·이전" 같은 낱말을 업무 어휘로 쓰므로 보지 않는다(오탐 방지). 머리 300자로
+# 자르는 것도 같은 이유다: 종료 안내는 맨 앞에 오고, 업무 설명 깊숙이 나오는 "서비스 종료"는
+# 안내가 아니다. **못 잡는 것(정직하게)**: 안내를 HTML 본문으로만 주고 initialize를 아예
+# 실패시키는 경우는 이 그물이 아니라 기존 '확인 못 함' 경로로 간다.
+# 강한 신호만 쓴다(predeploy codex 2026-12-01): '서비스 종료 이력을 조회한다' 같은 업무 문구나
+# 미래 종료 예고는 종료가 아니다. 그래서 **완료형 문구**(운영을 마쳤다·retired·no longer)나
+# serverInfo 자기표지(title의 '이전 안내'·version 'moved-…')만 보고, 날짜가 오늘 이후면 버린다.
+RETIRE_SIGNS = re.compile(
+    r"운영을\s*(?:마(?:쳤|쳐|침)|종료(?:했|하였|됐|되었))|운영이\s*종료(?:됐|되었)|"
+    r"주소가\s*(?:바뀌었|이전되었|변경되었)|"
+    r"\b(?:this\s+)?endpoint\s+(?:was\s+|has\s+been\s+)(?:retired|moved|decommissioned)\b|"
+    r"\bno\s+longer\s+(?:looks\s+up|serves|available|operat)|^\s*\[moved\]", re.I | re.M)
+TITLE_SIGNS = re.compile(r"주소\s*이전\s*안내|운영\s*종료\s*안내|\b(?:moved|retired)\b", re.I)
+_URL = re.compile(r"https?://[^\s<>\"'`)\]]+")
+_DATE = re.compile(r"(20\d\d)\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})")
+_GH_REPO = re.compile(r"github\.com/([\w.-]+/[\w.-]+)", re.I)
+# 이전 주소를 가리키는 문맥 — "주소를 X 로 바꾸세요", "X 에서 그대로 동작", "moved to X".
+# '문의는 X에서 받는다'를 잡지 않도록 일반 조사 '에서'는 안 받는다 — '에서 그대로 동작'만 받는다.
+_MOVED_CTX = re.compile(r"(?:moved\s+to|주소를|새\s*주소는|이전:)\s*`?(https?://\S+?)`?(?=[\s)`'\"]|$)|"
+                        r"(https?://\S+?)`?\s*(?:로|으로)\s*(?:바꾸|변경|옮|이전)|"
+                        r"(https?://\S+?)`?\s*에서\s*그대로\s*동작", re.I)
+
+
+def _strip_query(u: str) -> str:
+    """공개 경로로 넘기는 주소에서 쿼리·조각을 뗀다 — 서명값·키(`?oc=본인키`)가 실릴 수 있다."""
+    try:
+        sp = urllib.parse.urlsplit(u.rstrip(".,;:"))
+        # 사용자 정보(`user:pass@`)도 뗀다 — 호스트·포트만 남긴다.
+        netloc = sp.netloc.rsplit("@", 1)[-1]   # IPv6 대괄호·포트는 그대로 둔다
+        return urllib.parse.urlunsplit((sp.scheme, netloc, sp.path, "", ""))
+    except ValueError:
+        return ""
+
+
+def retirement_notice(url: str, server_info: dict | None, instructions: str | None,
+                      today: str | None = None) -> dict | None:
+    """서버가 **스스로** 이 주소의 운영 종료·이전을 알렸으면 그 내용을, 아니면 None.
+
+    반환: `{"on": "YYYY-MM-DD"|None, "moved_to": URL|None, "operator_repo": "owner/repo"|None,
+    "evidence": 원문 앞 200자(URL 쿼리 제거)}`. 값은 **원문에 적힌 것만** 뽑는다(없으면 None).
+    operator_repo는 안내에 GitHub 저장소가 **하나만** 있을 때만 채운다 — 여럿이면 어느 것이
+    운영 저장소인지 원문이 말하지 않는다.
+    """
+    si = server_info or {}
+    title_ver = f"{si.get('title') or ''} {si.get('version') or ''}"
+    instr = (instructions or "").strip()
+    if not (RETIRE_SIGNS.search(instr[:300]) or TITLE_SIGNS.search(title_ver)
+            or re.match(r"^(?:moved|retired)\b", str(si.get("version") or ""), re.I)):
+        return None
+    full = f"{title_ver} {instr}"
+    # 종료일은 **종료 문구가 있는 문장**의 날짜만 쓴다 — 앞선 버전 날짜를 종료일로 읽지 않는다.
+    sig = RETIRE_SIGNS.search(instr)
+    if sig:
+        # 문장 경계는 줄바꿈·'다.'만 — '2026. 11. 17.'의 점은 경계가 아니다.
+        st = max(instr.rfind(c, 0, sig.start()) for c in ("\n", "다.")) + 1
+        en = min([x for x in (instr.find(c, sig.end()) for c in ("\n", "다.")) if x >= 0]
+                 or [len(instr)])
+        m = _DATE.search(instr[st:en + 1])
+    else:
+        m = _DATE.search(title_ver)
+    on = None
+    if m:
+        try:
+            on = _date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
+        except ValueError:
+            on = None
+    if on and on > (today or measured_today()):
+        return None                       # 예고는 종료가 아니다 — 그날 다시 잰다
+    here = _strip_query(url).rstrip("/")
+    def ok(u):
+        u2 = _strip_query(u)
+        h = (urllib.parse.urlsplit(u2).hostname or "").lower() if u2 else ""
+        return u2 if h and u2.rstrip("/") != here and not h.endswith("github.com") else None
+    moved_to = None
+    for mm in _MOVED_CTX.finditer(full):
+        moved_to = ok(mm.group(1) or mm.group(2) or mm.group(3))
+        if moved_to:
+            break
+    # 운영 저장소는 **서버가 자기 이름으로 부르는** 저장소일 때만 단정한다 — 안내의 GitHub 링크가
+    # 하나이고 그 저장소 이름이 serverInfo.name을 담을 때. 참고 링크 하나로 남의 것이라 적지 않는다.
+    repos = {g.rstrip(".").lower(): g.rstrip(".") for g in _GH_REPO.findall(full)}
+    sname = re.sub(r"[^a-z0-9]", "", str(si.get("name") or "").lower())
+    op = next(iter(repos.values())) if len(repos) == 1 else None
+    base = re.sub(r"[^a-z0-9]", "", op.split("/")[-1].lower()) if op else ""
+    if op and not (sname and base in (sname, sname + "mcp", "mcp" + sname)):
+        op = None
+    # 원문 발췌는 싣지 않는다 — 본문에 키가 적혀 있을 수 있고(predeploy codex), 날짜·주소는 위에서 뽑았다.
+    return {"on": on, "moved_to": moved_to, "operator_repo": op}
+
+
+def retired_why(note: dict) -> str:
+    """운영 종료 안내를 사람이 읽는 한 줄로. 원문에 없는 값은 쓰지 않는다."""
+    # 현행 주소를 앞에 둔다 — 명단 표의 증상 칸은 앞 80자만 싣는다.
+    s = "운영자가 이 주소의 운영 종료를 알렸다" + (f"({note['on']})" if note.get("on") else "")
+    if note.get("moved_to"):
+        s += f" — 현행 주소 {note['moved_to']}"
+    return s + ". 도구 목록은 오지만 호출은 실행되지 않는다고 서버 스스로 밝힌다"
+
+
+def attribute_retired(rec: dict) -> None:
+    """종료 안내가 **다른 저장소**를 가리키면 그 주소는 이 항목의 서버가 아니다 — 같은 줄에 밝힌다.
+
+    실측 2026-12-01: googyosoo/korean-law-portal(교사용 웹 포털)의 README가 남의 서버 주소
+    `korean-law-mcp.fly.dev`를 연결법으로 안내했고, 우리는 그 주소를 이 포털의 엔드포인트로
+    게시했다. 그 주소의 종료 안내는 github.com/chrisryugj/korean-law-mcp를 가리킨다 — 운영자가
+    다르다. 주소를 지우지 않고(우리가 두드린 사실은 사실이다) 누구의 주소인지를 적는다.
+    """
+    rm = rec.get("remote") or {}
+    note = rm.get("retired") or {}
+    op = (note.get("operator_repo") or "").lower()
+    mine = (rec.get("repo_url") or "").lower().rstrip("/")
+    if not op or not mine or mine.endswith("/" + op):
+        return
+    note["not_this_repo"] = True
+    rm["why"] = ((rm.get("why") or "") + f". 이 주소는 이 저장소의 서버가 아니다 — 응답의 종료 "
+                 f"안내가 {note['operator_repo']}를 가리킨다(이 저장소 README가 그 주소를 안내했다)")
 
 
 def measure_remote(url: str) -> dict:
@@ -578,6 +715,17 @@ def measure_remote(url: str) -> dict:
                 "reachable": False, "why": why, "status_note": note,
                 **({"sse_why": r["sse_why"]} if r.get("sse_why") else {}),
                 **({"error_body": r["raw"][:400]} if r.get("raw") else {})}
+
+    # 운영 종료 안내 — 응답은 왔지만 서버가 스스로 '여기선 실행 안 한다'고 했다. 살아있음이
+    # 아니다. 도구 수·품질은 안내용 껍데기라 싣지 않는다(10종이 실행 가능한 것처럼 읽힌다).
+    retired = retirement_notice(out["url"], sess.get("server_info"), sess.get("instructions"))
+    if retired:
+        return {**out, "transport": out["transport"], "status": DOWN,
+                "status_label": STATUS_LABEL[DOWN], "reachable": False,
+                "tool_count": None, "retired": retired, "why": retired_why(retired),
+                "status_note": ("운영자 자신의 운영 종료 공지가 근거다 — 우리 호출 실패가 아니다"
+                                + (f". 같은 서버의 현행 주소는 {retired['moved_to']}"
+                                   if retired.get("moved_to") else ""))}
 
     # 살아있음 확인 — 웜은 같은 세션으로 이어 부른다(핸드셰이크를 매번 새로 하지 않는다).
     if r.get("tool_count") is not None and sess.get("endpoint"):
@@ -979,10 +1127,17 @@ def main() -> int:
     ap.add_argument("--measure-axes", action="store_true",
                     help="우리가 지는 항목(오픈소스·셀프호스팅)만 재측정(원격 서버 미접촉)")
     a = ap.parse_args()
-    if a.repair_packages:
-        return repair_packages()
-    if a.measure_axes:
-        return measure_axes()
+    # GitHub 401은 enrich._api가 예외로 올린다(토큰 만료를 '못 읽음'으로 삼키면 전 항목이
+    # 0/0으로 덮였다 — 2026-11-22). 두 축 재측정도 enrich와 같이 **쓰지 않고 rc=3**으로 멈춘다:
+    # 종전엔 예외가 그대로 터져 트레이스백·rc=1이었다(predeploy codex 2026-12-01 지적).
+    # 파일 쓰기는 두 함수 모두 루프 뒤 한 번이라, 여기서 멈추면 measured.json은 그대로다.
+    if a.repair_packages or a.measure_axes:
+        try:
+            return repair_packages() if a.repair_packages else measure_axes()
+        except enrich.GithubAuthError:
+            print("GitHub 인증 실패(401) — 토큰 없음·만료·무효. measured.json을 덮어쓰지 않고 중단",
+                  file=sys.stderr)
+            return 3
 
     src = json.load(open("candidates_filtered.json", encoding="utf-8"))
     # **모집단은 판정기 둘을 다 읽는다**(2026-09-14, T-2026W38-18). 종전엔 키워드 판정기의
@@ -1031,6 +1186,7 @@ def main() -> int:
         if pick:
             rec["remote"] = measure_remote(pick["url"])
             rec["remote"]["url_source"] = url_src
+            attribute_retired(rec)
             if rec["remote"].get("reachable"):
                 rec["paid_disclosure"] = measure_paid_disclosure(pick["url"])
             time.sleep(PAUSE)

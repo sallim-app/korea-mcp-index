@@ -98,3 +98,22 @@ def test_enrich_api_transient_errors_stay_err_dicts(monkeypatch):
     monkeypatch.setattr(en.time, "sleep", lambda *_: None)
     monkeypatch.setattr(en.urllib.request, "urlopen", _raiser(404))
     assert en._api("/x", "tok") == {"_err": 404}
+
+
+@pytest.mark.parametrize("flag", ["--measure-axes", "--repair-packages"])
+def test_measure_axis_modes_401_stop_rc3_without_writing(tmp_path, monkeypatch, capsys, flag):
+    """measure.py 두 축 재측정도 401이면 트레이스백이 아니라 rc=3, measured.json은 그대로
+    (predeploy codex 2026-12-01: enrich 진입점만 401을 잡았다)."""
+    import measure as ms
+    monkeypatch.chdir(tmp_path)
+    body = {"items": [{"name": "a/b", "repo_url": "https://github.com/a/b",
+                       "package": {"type": "npm", "id": "-r"}}]}
+    (tmp_path / "measured.json").write_text(json.dumps(body), encoding="utf-8")
+    before = (tmp_path / "measured.json").read_text(encoding="utf-8")
+    monkeypatch.setattr(en, "github_token", lambda: "tok")
+    monkeypatch.setattr(en.urllib.request, "urlopen", _raiser(401))
+    monkeypatch.setattr(ms.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(sys, "argv", ["measure.py", flag])
+    assert ms.main() == 3
+    assert (tmp_path / "measured.json").read_text(encoding="utf-8") == before
+    assert "401" in capsys.readouterr().err

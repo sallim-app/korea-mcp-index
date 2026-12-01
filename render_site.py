@@ -498,7 +498,7 @@ def client_limits(ctx, heading=True) -> list[str]:
           f'<em>{STATUS_LABEL["unverified"]}</em>(우리 호출로 확인이 안 됐다 — '
           '<strong>죽었다는 뜻이 아니다</strong>) · '
           f'<em>{STATUS_LABEL["down"]}</em>(DNS 미해결·연결 거부처럼 호스트가 없다는 '
-          '직접 증거가 있을 때만).</p>',
+          '직접 증거가 있거나, 운영자가 응답으로 그 주소의 운영 종료를 알렸을 때만).</p>',
           '</div>']
     return o
 
@@ -586,6 +586,24 @@ def loses_section(ctx) -> list[str]:
     return o
 
 
+
+def vacated_why(n: str, ctx) -> str:
+    """빠진 등수 한 줄의 사유. 상태를 다시 쓰지 말고 판정에서 파생한다.
+
+    **여기서도 어휘를 지킨다** (2026-09-03, T-2026W35-119 후속). 종전엔 "이번 주 응답 없음"이
+    손으로 박혀 있었다 — 우리가 못 본 것을 남의 사망으로 적는 문장이 순위표 밑에 남아 있었다.
+    셋째 갈래(2026-12-01): 후보에 그대로 있고 응답도 하는데 도구 목록을 못 본 서버. 인증
+    벽만이 아니라 잘림·오류·0종도 여기 오므로 사유는 중립으로 적고, 분야 페이지엔 「측정
+    못 함」 절이 없으니 절 이름을 가리키지 않는다. 고정 입력 회귀=tests/test_site_vacated_reason.py.
+    """
+    if n in ctx["down_names"]:
+        return f'이번 주 {STATUS_LABEL["down"]}'
+    if n in ctx["dead_names"]:
+        return f'이번 주 {STATUS_LABEL["unverified"]}'
+    if n in {r["name"] for r in ctx["unmeasured"]}:
+        return "이번 주 응답은 했지만 비교할 도구 값을 못 얻음"
+    return "이번 주 후보에서 빠졌다"
+
 def cat_block(ctx, c, full=True) -> list[str]:
     """분야 하나. 목록 페이지와 분야 페이지가 **같은 함수**를 쓴다 — 둘이 어긋날 수 없다."""
     live, cls, rank_of = ctx["live"], ctx["cls"], ctx["rank_of"]
@@ -635,18 +653,7 @@ def cat_block(ctx, c, full=True) -> list[str]:
                 # 우리가 못 본 것을 남의 사망으로 적는 문장이 **순위표 밑에**
                 # 그대로 남아 있었다(실측: 렌더된 site/ 4곳). 상태를 다시 쓰지 말고
                 # 판정에서 파생한다 — 죽음 확인과 확인 못 함은 다른 값이다.
-                if n in ctx["down_names"]:
-                    why_gone = f'이번 주 {STATUS_LABEL["down"]}'
-                elif n in ctx["dead_names"]:
-                    why_gone = f'이번 주 {STATUS_LABEL["unverified"]}'
-                elif n in {r["name"] for r in ctx["unmeasured"]}:
-                    # 셋째 갈래(2026-12-01, README는 36d2432에서 고쳤는데 사이트엔 안 왔다):
-                    # 후보에 그대로 있고 응답도 하는데 도구 목록을 못 본 서버.
-                    # 인증 벽만이 아니라 잘림·오류·0종도 여기 오므로 사유는 중립으로 적고,
-                    # 분야 페이지엔 「측정 못 함」 절이 없으니 절 이름을 가리키지 않는다.
-                    why_gone = "이번 주 응답은 했지만 비교할 도구 값을 못 얻음"
-                else:
-                    why_gone = "이번 주 후보에서 빠졌다"
+                why_gone = vacated_why(n, ctx)
                 bits.append(f"{rk_}위 {e(disp(n))}({why_gone})")
             o.append('<p class="sub"><strong>빠진 등수</strong> — 지난 채점 회차의 '
                      + " · ".join(bits)
@@ -720,11 +727,18 @@ def server_page(ctx, rec) -> None:
     reachable = bool(rm.get("reachable"))
     tools = rm.get("tool_count") or 0
     ts = ctx["ts"]
+    # 이 줄만 다시 잰 경우: 측정일(회차 날짜)은 모든 표면에서 회차 값 하나로 두고, 다시 잰 날은
+    # 별도 값(remeasured_at)으로 같은 자리에 함께 적는다 — 날짜 하나를 두 뜻으로 쓰지 않는다.
+    re_ts = rm.get("remeasured_at")
 
     if reachable and tools:
         state = f"{ts} 측정에서 응답했고 도구 {tools}종을 공개한다"
     elif reachable:
         state = f"{ts} 측정에서 응답은 했지만 도구 목록을 얻지 못했다"
+    elif rm.get("retired"):
+        state = (f"{ts} 측정 회차" + (f"({re_ts}에 이 주소만 다시 잼)" if re_ts else "")
+                 + "에서 이 주소는 운영 종료 — "
+                 + str(rm.get("why") or "운영자가 응답으로 운영 종료를 알렸다"))
     elif rm and status_of(rec) == "down":
         state = (f"{ts} 측정에서 이 주소는 {STATUS_LABEL['down']} — "
                  + str(rm.get("why") or "호스트가 없다"))
@@ -736,7 +750,12 @@ def server_page(ctx, rec) -> None:
     else:
         state = "원격 주소가 없어 가동을 재지 못했다"
     caveat = ""
-    if rm and not reachable:
+    if rm.get("retired"):
+        caveat = (" 이것은 그 서버의 판정이 아니라 우리 호출의 결과다 — 그 주소가 돌려준 "
+                  "운영 종료 안내를 옮겼다"
+                  + (", 서버는 안내의 현행 주소에서 돌 수 있다." if rm["retired"].get("moved_to")
+                     else "."))
+    elif rm and not reachable:
         caveat = (" 이것은 그 서버의 판정이 아니라 우리 호출의 결과다 — "
                   + ("우리가 README에서 추정한 주소이고, " if not rec.get("addr_registered")
                      else "")
@@ -771,6 +790,11 @@ def server_page(ctx, rec) -> None:
         tags.append(f'<span class="tag ok">{STATUS_LABEL["live"]}</span>')
     elif not rm:
         tags.append('<span class="tag">가동 미측정</span>')
+    elif rm.get("retired"):
+        # 서버가 아니라 **이 주소**가 끝났다 — 빨간 '죽음'으로 칠하지 않고 사실대로 적는다.
+        tags.append('<span class="tag">이 주소 운영 종료'
+                    + (' <span class="sub">(주소 이전)</span>' if rm["retired"].get("moved_to")
+                       else '') + '</span>')
     elif status_of(rec) == "down":
         tags.append(f'<span class="tag bad">{STATUS_LABEL["down"]}</span>')
     else:
@@ -781,6 +805,17 @@ def server_page(ctx, rec) -> None:
     W('<p>' + " ".join(tags) + '</p>')
     W(f'<p class="lede">{e(state)}. 이 페이지의 값은 <strong>그 순간의 기록</strong>이고, '
       f'판정이 아니라 관측이다.</p>')
+    if rm.get("retired"):
+        rt = rm["retired"]
+        W('<div class="card"><p><strong>이 주소는 운영이 끝났다</strong> — 우리가 부르자 '
+          '도구 목록은 왔지만, 서버가 스스로 "호출은 실행되지 않는다"는 운영 종료 안내를 '
+          '돌려줬다' + (f'(종료일 {e(rt["on"])})' if rt.get("on") else '') + '. '
+          + (f'안내가 가리키는 현행 주소는 <code>{e(rt["moved_to"])}</code>다. '
+             if rt.get("moved_to") else '')
+          + (f'안내가 가리키는 운영 저장소는 <code>{e(rt["operator_repo"])}</code>로, '
+             f'<strong>이 저장소의 서버가 아니다</strong> — 이 저장소 README가 그 주소를 '
+             f'연결법으로 안내했을 뿐이다. ' if rt.get("not_this_repo") else '')
+          + '</p></div>')
     if gateway_of(rec):
         W(f'<div class="card"><p><strong>우리가 부른 주소는 여러 서버가 함께 쓰는 공용 '
           f'게이트웨이({e(gateway_of(rec))})다.</strong> 여기서 나온 오류는 게이트웨이의 '
@@ -796,7 +831,8 @@ def server_page(ctx, rec) -> None:
 
     # ── 측정값 ──
     W('<h2>측정값</h2>')
-    kv = [("측정일", f'{e(ts)} <span class="sub">({ctx["ts_ago"]})</span>')]
+    kv = [("측정일", f'{e(ts)} <span class="sub">({ctx["ts_ago"]})</span>'
+                      + (f' <span class="sub">· 이 주소만 {e(re_ts)}에 다시 잼</span>' if re_ts else ''))]
     if rm:
         kv.append(("우리가 부른 주소", f'<code>{e(rm.get("url") or "—")}</code>'))
         kv.append(("주소 출처", "관리자가 공식 레지스트리에 등록한 주소"
@@ -1318,8 +1354,8 @@ def build_down(ctx) -> None:
       f'{e(STATUS_LABEL["unverified"])}</strong>(우리 호출로 확인이 안 됐다는 뜻이고, '
       f'그중 {answered}건은 HTTP 상태코드를 돌려줬다)이고, '
       f'<strong>{len(downs)}건만 {e(STATUS_LABEL["down"])}</strong>다 — '
-      f'DNS에 이름이 없거나 연결이 거부된, 우리 클라이언트 규격과 무관한 신호가 있을 때만 '
-      f'붙이는 값이다.</p>',
+      f'DNS에 이름이 없거나 연결이 거부된, 우리 클라이언트 규격과 무관한 신호가 있거나 '
+      f'운영자가 응답으로 그 주소의 운영 종료를 알렸을 때만 붙이는 값이다.</p>',
       f'<p class="meta">측정일 {e(ts)} ({ctx["ts_ago"]}) · 이 페이지 생성 '
       f'{e(ctx["today"].isoformat())}</p>',
       f'<p>고쳤거나 우리가 주소를 잘못 짚었다면 <a href="{REPO}/issues">이슈</a>로 알려 달라. '
@@ -1346,9 +1382,11 @@ def build_down(ctx) -> None:
     strong = [r for r in unver if r.get("addr_registered")]
     weak = [r for r in unver if r not in strong]
     for title, group, note in (
-            (f"{STATUS_LABEL['down']} — 호스트가 없다", downs,
+            (f"{STATUS_LABEL['down']} — 호스트가 없거나 운영 종료가 공지됐다", downs,
              "이 절만 <strong>우리가 사망을 주장하는 것</strong>이다. 근거는 DNS 미해결·"
-             "연결 거부처럼 우리 클라이언트의 규격 준수 여부와 무관한 신호뿐이다."),
+             "연결 거부처럼 우리 클라이언트의 규격 준수 여부와 무관한 신호, 또는 그 주소가 "
+             "MCP 응답으로 돌려준 <strong>운영자 자신의 운영 종료 안내</strong>뿐이다(그때는 "
+             "그 주소만 끝났고 증상 칸에 이전 주소가 있다)."),
             (f"{STATUS_LABEL['unverified']} — 등록된 주소", strong,
              "관리자가 공식 레지스트리에 <strong>직접 등록한</strong> 주소다. 주장이 강하지만 "
              "<strong>그래도 사망 판정이 아니다</strong> — 우리가 확인하지 못했다는 뜻이다."),
@@ -1757,6 +1795,8 @@ def build_machine(ctx) -> None:
             "endpoint": rm.get("url"),
             "endpoint_source": "registry" if r.get("addr_registered") else "readme_guess",
             "measured_at": ts,
+            # 이 줄만 회차 밖에서 다시 잰 날(없으면 null). measured_at 은 회차 측정일로 고정이다.
+            "remeasured_at": rm.get("remeasured_at"),
             # 세 갈래가 정본이고 reachable은 파생값이다(T-2026W35-119).
             "status": status_of(r),
             "status_label": STATUS_LABEL[status_of(r)],
@@ -1793,6 +1833,12 @@ def build_machine(ctx) -> None:
             "operated_by_us": r["name"].startswith(OURS),
             "symptom": (rm.get("why") or None) if not rm.get("reachable") else None,
             "status_note": rm.get("status_note"),
+            # 운영자가 응답으로 알린 이 주소의 운영 종료(measure.retirement_notice). 원문에
+            # 적힌 날짜·이전 주소·운영 저장소만 싣고, operator_repo 가 이 줄의 repo_url 과
+            # 다르면 not_this_repo=true — 그 주소는 이 저장소의 서버가 아니다.
+            # 옛 측정본의 원문 발췌(evidence)는 키가 섞일 수 있어 렌더 단계에서도 뺀다.
+            "retired": ({k: v for k, v in rm["retired"].items() if k != "evidence"}
+                        if rm.get("retired") else None),
             "transport": rm.get("transport"),
             "transports_tried": rm.get("transports_tried"),
             "http_status": rm.get("http"),
@@ -1814,7 +1860,9 @@ def build_machine(ctx) -> None:
             "status 가 정본이고 reachable 은 그 파생값(status=='live')이다. "
             "status='unverified' 는 폐기 판정이 아니라 **우리 호출로 확인이 안 됐다**는 뜻이고, "
             "http_status 가 있는 줄은 서버가 살아서 상태코드를 돌려준 것이다. "
-            "status='down' 만 사망 주장이고 근거는 DNS 미해결·연결 거부뿐이다. "
+            "status='down' 만 사망 주장이고 근거는 DNS 미해결·연결 거부, 또는 운영자 "
+            "자신의 운영 종료 공지(retired 필드)뿐이다 — retired 가 있으면 그 주소만 끝난 것이고 "
+            "서버는 retired.moved_to 에서 돌 수 있다. "
             "status_vocabulary 와 client_limits 를 먼저 읽어라.",
             "retried=false 는 단 한 번 부른 결과라는 뜻이다.",
             "shared_gateway 가 있으면 그 오류는 공용 게이트웨이의 것이지 그 저장소의 결함이 "
@@ -1897,7 +1945,7 @@ def build_machine(ctx) -> None:
         "status_vocabulary": {
             "live": "살아있음 확인 — MCP 응답을 실제로 받았다",
             "unverified": "확인 못 함 — 우리 호출로 확인이 안 됐다. 죽었다는 뜻이 아니다",
-            "down": "죽음 확인 — DNS 미해결·연결 거부처럼 호스트가 없다는 직접 증거가 있다",
+            "down": "죽음 확인 — DNS 미해결·연결 거부처럼 호스트가 없다는 직접 증거가 있거나, 운영자가 응답으로 이 주소의 운영 종료를 알렸다(그때는 retired 에 날짜·이전 주소를 원문대로 싣는다)",
         },
         "client_does": [
             "initialize + notifications/initialized 핸드셰이크를 하고 Mcp-Session-Id·"

@@ -50,7 +50,7 @@ VOCAB: dict[str, str] = {
     "off_topic": "주제 밖 — 데이터를 주는 서버가 아니라고 분류됐다",
     "transport_mismatch": "전송 방식 불일치 가능 — 우리 호출에 4xx(규격 서버도 주는 코드)가 왔다",
     "unverified": "응답 확인 못 함 — 우리 호출로 확인이 안 됐다(사망 아님)",
-    "down": "죽음 확인 — DNS 미해결·연결 거부처럼 호스트가 없다는 직접 증거가 있다",
+    "down": "죽음 확인 — DNS 미해결·연결 거부처럼 호스트가 없다는 직접 증거가 있거나, 운영자가 응답으로 이 주소의 운영 종료를 알렸다(그때는 retired 에 날짜·이전 주소를 원문대로 싣는다)",
     # 아래 셋은 servers 배열 밖이다(가동을 재지 못해 상세 줄이 없다) — 건수만 낸다.
     "install_only": "설치형 — 원격 주소가 없어 우리가 부를 수 없다(배포 패키지는 있다)",
     "no_address_no_package": "주소·패키지 없음 — 원격 주소도 배포 패키지도 찾지 못했다",
@@ -214,6 +214,14 @@ class Judging:
         http = rm.get("http")
         sym = (rm.get("why") or (f"HTTP {http}" if http else "") or "").strip()
         rnd = self.round or "최근"
+        if bucket == "down" and rm.get("retired"):
+            rt = rm["retired"]
+            return ("down",
+                    f"가동 측정에서 이 주소가 MCP 응답으로 운영자 자신의 운영 종료 안내"
+                    + (f"({rt['on']})" if rt.get("on") else "")
+                    + "를 돌려줬다 — 호출이 실행되지 않는다고 서버가 밝혀 채점하지 않는다"
+                    + (f". 안내가 가리키는 현행 주소는 {rt['moved_to']}" if rt.get("moved_to") else "")
+                    + ".", "measured.json")
         if bucket == "down":
             return ("down", f"가동 측정에서 {VOCAB['down'].split(' — ')[0]}이다"
                     + (f"({sym})" if sym else "") + " — 응답을 받을 수 없어 채점하지 않는다.",

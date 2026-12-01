@@ -9955,8 +9955,8 @@
    "remote": {
     "url": "https://korean-law-mcp.fly.dev/mcp",
     "http": 200,
-    "cold_ms": 224,
-    "latency_ms": 214,
+    "cold_ms": 215,
+    "latency_ms": 215,
     "retried": false,
     "transports_tried": [
      "streamable-http"
@@ -9964,25 +9964,20 @@
     "transport": "streamable-http",
     "protocol_version": "2025-06-18",
     "server_name": "korean-law",
-    "warm_ms": 214,
-    "status": "live",
-    "status_label": "살아있음 확인",
-    "reachable": true,
-    "needs_key": false,
-    "tool_count": 10,
-    "why": "",
-    "quality": {
-     "described_pct": 100,
-     "desc_median": 325,
-     "input_schema_pct": 100,
-     "output_schema_pct": 0,
-     "annotated_pct": 100,
-     "readonly_pct": 100
+    "status": "down",
+    "status_label": "죽음 확인",
+    "reachable": false,
+    "tool_count": null,
+    "retired": {
+     "on": "2026-11-17",
+     "moved_to": "https://mcp.gomdori.app/law",
+     "operator_repo": "chrisryugj/korean-law-mcp",
+     "not_this_repo": true
     },
-    "url_source": "readme"
-   },
-   "paid_disclosure": {
-    "disclosed": false
+    "why": "운영자가 이 주소의 운영 종료를 알렸다(2026-11-17) — 현행 주소 https://mcp.gomdori.app/law. 도구 목록은 오지만 호출은 실행되지 않는다고 서버 스스로 밝힌다. 이 주소는 이 저장소의 서버가 아니다 — 응답의 종료 안내가 chrisryugj/korean-law-mcp를 가리킨다(이 저장소 README가 그 주소를 안내했다)",
+    "status_note": "운영자 자신의 운영 종료 공지가 근거다 — 우리 호출 실패가 아니다. 같은 서버의 현행 주소는 https://mcp.gomdori.app/law",
+    "url_source": "readme",
+    "remeasured_at": "2026-12-01"
    },
    "package": null,
    "self_hostable": null,

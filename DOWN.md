@@ -6,14 +6,15 @@
 
 고쳤거나 우리가 주소를 잘못 짚었다면 이슈로 알려 달라. 다음 회차에 다시 잰다.
 
-## 죽음 확인 — 호스트가 없다 — 5건
+## 죽음 확인 — 호스트가 없거나 운영 종료가 공지됐다 — 6건
 
-이 줄만 **우리가 사망을 주장하는 것**이다. 근거는 DNS 미해결·연결 거부처럼 우리 클라이언트 규격과 무관한 신호뿐이다.
+이 줄만 **우리가 사망을 주장하는 것**이다. 근거는 DNS 미해결·연결 거부처럼 우리 클라이언트 규격과 무관한 신호, 또는 운영자가 응답으로 알린 그 주소의 운영 종료뿐이다(그때는 그 주소만 끝났고 증상 칸에 이전 주소를 적는다).
 
 | 서버 | 판정 | 증상 | 주소 |
 |---|---|---|---|
 | [app.wishpool/korea-invoice-mcp](https://github.com/junter1989k-ai/korea-invoice-mcp) | 죽음 확인 | URLError: <urlopen error [Errno -2] Name or service not known> | `https://inv-kr.wishpool.app/mcp` |
 | [com.kimnchai/marine-conditions](https://mulddae.kimnchai.com) | 죽음 확인 | URLError: <urlopen error [Errno -2] Name or service not known> | `https://marine-conditions-playmcp.fly.dev/mcp` |
+| [googyosoo/korean-law-portal](https://github.com/googyosoo/korean-law-portal) | 죽음 확인 | 운영자가 이 주소의 운영 종료를 알렸다(2026-11-17) — 현행 주소 https://mcp.gomdori.app/law. | `https://korean-law-mcp.fly.dev/mcp` |
 | [hlucent/airkorea-realtime-mcp](https://github.com/hlucent/airkorea-realtime-mcp) | 죽음 확인 | URLError: <urlopen error [Errno -2] Name or service not known> | `https://airkorea-realtime-mcp.fly.dev/mcp` |
 | [io.github.namuaix/seoul-tourism](https://mcp.namu.ai.kr) | 죽음 확인 | URLError: <urlopen error [Errno -2] Name or service not known> | `https://mcp.namu.ai.kr/mcp` |
 | [kr.videocreate/free-shorts](https://videocreate.kr/) | 죽음 확인 | URLError: <urlopen error [Errno -2] Name or service not known> | `https://videocreate.kr/mcp` |
