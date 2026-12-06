@@ -1,25 +1,22 @@
 {
  "note": "판정 원자료(간추림). keep·review는 판정 사유째로, drop은 사유별 건수만 싣는다(단 한 번이라도 게시한 줄은 drop이어도 이름째로 싣는다 — 이어받은 줄이든 이번에 수집돼 필터에서 떨어진 줄이든). 전체가 필요하면 collect_candidates.py부터 직접 돌려라 — 같은 입력이면 같은 결과다.",
  "buckets": {
-  "keep": 503,
-  "drop": 68514,
-  "review": 388
+  "keep": 527,
+  "drop": 74356,
+  "review": 413
  },
  "boundaries": [
-  "github:'mcp 한국'[기타] 총 137건 중 100건만 — truncated",
-  "github:'mcp korea'[기타] 총 685건 중 100건만 — truncated",
-  "github:'mcp korean'[기타] 총 701건 중 100건만 — truncated",
+  "github:'mcp 한국'[기타] 총 142건 중 100건만 — truncated",
+  "github:'mcp korea'[기타] 총 732건 중 100건만 — truncated",
+  "github:'mcp korean'[기타] 총 748건 중 100건만 — truncated",
   "mcpmoa:Cafe24 Catalog MCP server github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Cafe24 Mall MCP server github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Insacheck MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Builderlog Connector github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:KAT (Korea AI Telecom) github_url 없음 — 병합 열쇠가 없어 건너뜀",
-  "mcpmoa:The Korean Today Speller github_url 없음 — 병합 열쇠가 없어 건너뜀",
-  "mcpmoa:Lifelaw Korean Law github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Moa (moaibuy) github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:MyKIFRS github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Prebid MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
-  "mcpmoa:Pyungyo MVNO Plans github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:XBOSS MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:DAOL MCP Trading (daol-mcp) github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:TossPayments Integration Guide MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
@@ -29,9 +26,12 @@
   "mcpmoa:ChatAd github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:HOTKER MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:InternetTrend MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
+  "mcpmoa:The Korean Today Speller github_url 없음 — 병합 열쇠가 없어 건너뜀",
+  "mcpmoa:Lifelaw Korean Law github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Memozzang MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:MyDART github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:MyFSS github_url 없음 — 병합 열쇠가 없어 건너뜀",
+  "mcpmoa:Pyungyo MVNO Plans github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Richgo MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:The Korean Today News github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:HRDK DataTalk (HRDKorea Open API MCP) github_url 없음 — 병합 열쇠가 없어 건너뜀",
@@ -43,24 +43,24 @@
   "mcpmoa:KakaoTalk Calendar MCP (PlayMCP) github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Saramin MCP (PlayMCP) github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Yeogi Travel Agent MCP (PlayMCP) github_url 없음 — 병합 열쇠가 없어 건너뜀",
-  "mcpmoa:Ninehire MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:ImageFactory AdOps github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Reevl Real Estate MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:SBChart2.0 MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:SBGrid3.0 MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Whooing MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
+  "mcpmoa:Ninehire MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Aljal Ipsi Admissions github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Korean Retail Data (Daiso, Musinsa) github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Naver Search, Map & Blog Data github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Olive Young K-Beauty Data github_url 없음 — 병합 열쇠가 없어 건너뜀",
-  "mcpmoa:Korea Festival Guide (kfestivals) github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:kkuldogu Korea Payroll & Tax github_url 없음 — 병합 열쇠가 없어 건너뜀",
-  "mcpmoa:kschoolinfo github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Korea Stay MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:StreamPick github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:find-ref github_url 없음 — 병합 열쇠가 없어 건너뜀",
+  "mcpmoa:Korea Festival Guide (kfestivals) github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:korea-mcp github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Koreanics MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
+  "mcpmoa:kschoolinfo github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:saaskr Korean SaaS Directory github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:star365 Data github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:This Weekend github_url 없음 — 병합 열쇠가 없어 건너뜀",
@@ -68,31 +68,31 @@
   "mcpmoa:Korea Flight MCP github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Korea Ground-Truth github_url 없음 — 병합 열쇠가 없어 건너뜀",
   "mcpmoa:Lawmadi OS github_url 없음 — 병합 열쇠가 없어 건너뜀",
-  "게시 이력 이어받기 27건 — 지난 게시본에 있었으나 이번 수집 원천이 안 돌려준 서버다(GitHub 검색은 질의당 상위 100건만 준다). 판정·측정은 면제되지 않는다: CNI-KaeSoon/public-rules-mcp, JIN-Z-pop/korea-ets-mcp, OneVth/danbooru-tag-rag-mcp, TheNaham/koreafood-mcp, anboyu-alt/dart-risk-mcp, antryu/kolaw, bizbell-site/bizbell-cli, capitalparser/kreports-dart-mcp, capitalparser/public-data-opportunity-mcp, clayop/korean-university-regulation-mcp, describug/patent-api-mcp, farmbit-mdk/korea-market-data-mcp, haklaekim/public-data-lens, hlucent/airkorea-realtime-mcp, hlucent/realestate-stats-mcp, hlucent/safemap-uv-index-mcp, java-jaydev/toss-invest-mcp, jeonghwanko/coffee-price-mcp, josanku/wehome-insight, leadbrain/korean-data-mcp, recastfai/lawkit, nokelan/health-fee-mcp, pjookim/mcp-visit-korea, socialkim/korea-onegov-mcp, topnotcher107-dotcom/korea-university-mcp, wnduq8/kr-mkt-mcp, wowzoo/korea-weather-mcp",
-  "게시 이력 이름 잇기 8건 — 지난 게시본의 서버가 같은 주소, 다른 이름으로 수집됐다. 옛 이름을 그 줄의 also_known_as에 남겨 이름으로 붙은 판정(분류·등수)이 따라가게 했다: MosslandOpenDevs/alpha → land.moss/alpha-mcp, biz.nunchi/nunchi → ai.gmp/nunchi, bootpay/bootpay-mcp → ai.bootpay/mcp, datagokr-dev/datagokr → dev.datagokr/datagokr, kr.xdata/xdata-mcp → kr.xdata/xboss-mcp, sallim-app/contract-compass → app.sallim/contract-compass, whdrnr2583-cmd/koreanpulse → io.github.whdrnr2583-cmd/koreanpulse, yousunjung84-edu/academyinfo-mcp → io.github.yousunjung84-edu/academyinfo",
-  "게시 이력 은퇴 1건 — 저장소 소멸을 실측으로 확인해 이어받기를 끝냈다(이 회차가 게시돼야 확정이다 — 게시 전 재실행에서는 다시 확인한다): kim-go-chon/dart-notes-mcp(HTTP 404×2)",
-  "게시 이력 개명 4건 — 옛 이름이 사라진 것처럼 보였으나 개명이고 새 이름으로 이미 수집됐다(중복 방지): JungHoonGhae/gongctl → JungHoonGhae/odeduck, hwain-hwang/Real-Estate-Location-Analyzer_MCP → hwain-ai/Real-Estate-Location-Analyzer_MCP, kkhwan1/KONEPS_sionlab → solid-hwan/nara-data-collector, risingdream/legal-kb-plugin → risingdream/peritia-plugin",
-  "게시 이력 소멸 확인 중 3건 — 저장소가 404이고 잴 주소도 없다. 공개 자격에는 비공개 전환도 404로 보이므로 연속 2회차가 같은 답일 때만 은퇴시킨다: JHP0418/taxax-legal-mcp(HTTP 404 1/2회차), jaykim429/korea-statistic-MCP-cginside(HTTP 404 1/2회차), steamnayo-ux/weather-briefing(HTTP 404 1/2회차)",
+  "게시 이력 이어받기 31건 — 지난 게시본에 있었으나 이번 수집 원천이 안 돌려준 서버다(GitHub 검색은 질의당 상위 100건만 준다). 판정·측정은 면제되지 않는다: CNI-KaeSoon/public-rules-mcp, DrFirstLee/korea-stock-mcp, DwvN-Lee/fAInancial-agent, JIN-Z-pop/korea-ets-mcp, OneVth/danbooru-tag-rag-mcp, Tech-curator/korean-patent-mcp, TheNaham/koreafood-mcp, anboyu-alt/dart-risk-mcp, antryu/kolaw, bizbell-site/bizbell-cli, capitalparser/kreports-dart-mcp, capitalparser/public-data-opportunity-mcp, describug/patent-api-mcp, farmbit-mdk/korea-market-data-mcp, haklaekim/public-data-lens, hlucent/airkorea-realtime-mcp, hlucent/realestate-stats-mcp, hlucent/safemap-uv-index-mcp, java-jaydev/toss-invest-mcp, jeonghwanko/coffee-price-mcp, josanku/wehome-insight, leadbrain/korean-data-mcp, recastfai/lawkit, nokelan/health-fee-mcp, pjookim/mcp-visit-korea, socialkim/korea-onegov-mcp, sodam-ai/Langent-MCP_One-Click_Kit, taxwoong/labor-mcp, topnotcher107-dotcom/korea-university-mcp, wnduq8/kr-mkt-mcp, wowzoo/korea-weather-mcp",
+  "게시 이력 이름 잇기 10건 — 지난 게시본의 서버가 같은 주소, 다른 이름으로 수집됐다. 옛 이름을 그 줄의 also_known_as에 남겨 이름으로 붙은 판정(분류·등수)이 따라가게 했다: MosslandOpenDevs/alpha → land.moss/alpha-mcp, biz.nunchi/nunchi → ai.gmp/nunchi, bootpay/bootpay-mcp → ai.bootpay/mcp, datagokr-dev/datagokr → dev.datagokr/datagokr, exclusiveyon-a11y/reevl-plugins → kr.co.reevl/reevl-mcp, kr.xdata/xdata-mcp → kr.xdata/xboss-mcp, patrol-jev/yangsik-law-mcp → kr.ai.patrol/yangsik-law, sallim-app/contract-compass → app.sallim/contract-compass, whdrnr2583-cmd/koreanpulse → io.github.whdrnr2583-cmd/koreanpulse, yousunjung84-edu/academyinfo-mcp → io.github.yousunjung84-edu/academyinfo",
+  "게시 이력 은퇴 3건 — 저장소 소멸을 실측으로 확인해 이어받기를 끝냈다(이 회차가 게시돼야 확정이다 — 게시 전 재실행에서는 다시 확인한다): JHP0418/taxax-legal-mcp(HTTP 404×2), jaykim429/korea-statistic-MCP-cginside(HTTP 404×2), steamnayo-ux/weather-briefing(HTTP 404×2)",
+  "게시 이력 개명 5건 — 옛 이름이 사라진 것처럼 보였으나 개명이고 새 이름으로 이미 수집됐다(중복 방지): JungHoonGhae/gongctl → JungHoonGhae/odeduck, hwain-hwang/Real-Estate-Location-Analyzer_MCP → hwain-ai/Real-Estate-Location-Analyzer_MCP, kkhwan1/KONEPS_sionlab → solid-hwan/nara-data-collector, risingdream/legal-kb-plugin → simplelabs-hq/peritia-plugin, risingdream/peritia-plugin → simplelabs-hq/peritia-plugin",
+  "게시 이력 소멸 확인 중 2건 — 저장소가 404이고 잴 주소도 없다. 공개 자격에는 비공개 전환도 404로 보이므로 연속 2회차가 같은 답일 때만 은퇴시킨다: 4thIS/hackathon_mjc_mcp(HTTP 404 1/2회차), Jihyeon012/greenwave-my-nutri-mcp(HTTP 404 1/2회차)",
   "게시 이력 미확인 5건 — 생사를 확인하지 못해 마지막 기록대로 이어받았다(없다가 아니다): haklaekim/public-data-lens(소스 저장소 HTTP 404·비공개 전환 가능, 주소로 계속 잰다), hlucent/airkorea-realtime-mcp(소스 저장소 HTTP 404·비공개 전환 가능, 주소로 계속 잰다), hlucent/realestate-stats-mcp(소스 저장소 HTTP 404·비공개 전환 가능, 주소로 계속 잰다), hlucent/safemap-uv-index-mcp(소스 저장소 HTTP 404·비공개 전환 가능, 주소로 계속 잰다), nokelan/health-fee-mcp(소스 저장소 HTTP 404·비공개 전환 가능, 주소로 계속 잰다)",
   "슬러그 병합은 마지막 경로 조각 휴리스틱이다 — 동명이인을 합칠 수 있다",
   "keep/drop 판정(축①②)은 이름·제목(레지스트리 title)·설명 문자열만 본다 — 도구 목록을 안 본다",
-  "축③(조인·계산)은 도구 목록을 본 161건만 라벨했다. 나머지 69244건은 unknown이며 **파생이 없다는 뜻이 아니다**",
+  "축③(조인·계산)은 도구 목록을 본 196건만 라벨했다. 나머지 75100건은 unknown이며 **파생이 없다는 뜻이 아니다**",
   "축③은 도구 **이름**의 동사류를 본다. 그 계산을 원천이 이미 주는지는 대조하지 않았다 — 분야별 원천을 우리가 전부 모르기 때문이다(공시 대상)",
   "축③은 후보를 떨어뜨리지 않는다 — keep/drop은 축①②만으로 결정된다",
   "슬러그 병합은 마지막 경로 조각 휴리스틱이다 — 동명이인을 합칠 수 있다",
   "keep/drop 판정(축①②)은 이름·제목(레지스트리 title)·설명 문자열만 본다 — 도구 목록을 안 본다",
-  "축③(조인·계산)은 도구 목록을 본 161건만 라벨했다. 나머지 69244건은 unknown이며 **파생이 없다는 뜻이 아니다**",
+  "축③(조인·계산)은 도구 목록을 본 196건만 라벨했다. 나머지 75100건은 unknown이며 **파생이 없다는 뜻이 아니다**",
   "축③은 도구 **이름**의 동사류를 본다. 그 계산을 원천이 이미 주는지는 대조하지 않았다 — 분야별 원천을 우리가 전부 모르기 때문이다(공시 대상)",
   "축③은 후보를 떨어뜨리지 않는다 — keep/drop은 축①②만으로 결정된다"
  ],
  "drop_reasons": [
   {
    "why": "한국 관련 신호 0 — 검색어에 우연히 걸림",
-   "n": 68466
+   "n": 74304
   },
   {
    "why": "MCP 서버가 아니다(조직 프로필·목록 저장소)",
-   "n": 14
+   "n": 15
   },
   {
    "why": "데이터 제공형이 아니다(erp)",
@@ -108,6 +108,10 @@
   },
   {
    "why": "데이터 제공형이 아니다(gateway)",
+   "n": 2
+  },
+  {
+   "why": "데이터 제공형이 아니다(proxy)",
    "n": 2
   },
   {
@@ -137,10 +141,6 @@
   {
    "why": "데이터 제공형이 아니다(orchestrat)",
    "n": 1
-  },
-  {
-   "why": "MCP 서버가 아니다(이 목록 자신)",
-   "n": 1
   }
  ],
  "items": [
@@ -155,7 +155,7 @@
    "sources": [
     "github"
    ],
-   "stars": 1,
+   "stars": 2,
    "pushed": "2026-10-24",
    "kr_domains": null,
    "carryover": null
@@ -206,22 +206,6 @@
    "kr_domains": [
     "opendart.fss.or.kr"
    ],
-   "carryover": null
-  },
-  {
-   "name": "4thIS/hackathon_mjc_mcp",
-   "repo_url": "https://github.com/4thIS/hackathon_mjc_mcp",
-   "verdict": "review",
-   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
-   "categories": [
-    "교육·문화"
-   ],
-   "sources": [
-    "github"
-   ],
-   "stars": 0,
-   "pushed": "2026-11-28",
-   "kr_domains": null,
    "carryover": null
   },
   {
@@ -426,7 +410,7 @@
     "github"
    ],
    "stars": 5,
-   "pushed": "2026-11-20",
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -459,11 +443,11 @@
    "pushed": "2026-07-02",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 10,
+    "last_published": "2026-11-29",
+    "rounds": 11,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -599,7 +583,7 @@
     "github"
    ],
    "stars": 1,
-   "pushed": "2026-11-23",
+   "pushed": "2026-11-30",
    "kr_domains": [
     "data.go.kr",
     "law.go.kr",
@@ -729,12 +713,18 @@
    "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
    "categories": [],
    "sources": [
-    "github"
+    "carryover"
    ],
    "stars": 2,
    "pushed": "2026-06-05",
    "kr_domains": null,
-   "carryover": null
+   "carryover": {
+    "last_published": "2026-11-29",
+    "rounds": 6,
+    "state": "alive",
+    "why": "HTTP 200",
+    "carried_at": "2026-12-06"
+   }
   },
   {
    "name": "DwvN-Lee/fAInancial-agent",
@@ -743,14 +733,20 @@
    "why": "한국(한국) + 데이터(조회)",
    "categories": [],
    "sources": [
-    "github"
+    "carryover"
    ],
    "stars": 0,
    "pushed": "2026-03-26",
    "kr_domains": [
     "opendart.fss.or.kr"
    ],
-   "carryover": null
+   "carryover": {
+    "last_published": "2026-11-29",
+    "rounds": 11,
+    "state": "alive",
+    "why": "HTTP 200",
+    "carried_at": "2026-12-06"
+   }
   },
   {
    "name": "Eugene-JW/krx-web-mcp",
@@ -892,16 +888,18 @@
    "carryover": null
   },
   {
-   "name": "INNO-HI/weeklaude",
-   "repo_url": "https://github.com/INNO-HI/weeklaude",
+   "name": "HooniKims/hoonikim-codingmcp-kr",
+   "repo_url": "https://github.com/HooniKims/hoonikim-codingmcp-kr",
    "verdict": "review",
    "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
-   "categories": [],
+   "categories": [
+    "한국어·언어"
+   ],
    "sources": [
     "github"
    ],
-   "stars": 3,
-   "pushed": "2026-08-24",
+   "stars": 0,
+   "pushed": "2026-12-01",
    "kr_domains": null,
    "carryover": null
   },
@@ -969,14 +967,14 @@
     "carryover"
    ],
    "stars": 1,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 6,
+    "last_published": "2026-11-29",
+    "rounds": 7,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -1039,23 +1037,6 @@
    ],
    "stars": 4,
    "pushed": "2026-09-28",
-   "kr_domains": null,
-   "carryover": null
-  },
-  {
-   "name": "Jihyeon012/greenwave-my-nutri-mcp",
-   "repo_url": "https://github.com/Jihyeon012/greenwave-my-nutri-mcp",
-   "verdict": "keep",
-   "why": "한국(공공데이터) + 데이터(데이터)",
-   "categories": [
-    "공공데이터·행정",
-    "의료·복지"
-   ],
-   "sources": [
-    "github"
-   ],
-   "stars": 0,
-   "pushed": "2026-11-26",
    "kr_domains": null,
    "carryover": null
   },
@@ -1223,14 +1204,15 @@
   {
    "name": "Kiwoom-Securities/Kiwoom-REST-API",
    "repo_url": "https://github.com/Kiwoom-Securities/Kiwoom-REST-API",
-   "verdict": "keep",
-   "why": "한국(한글 설명) + 데이터(조회)",
+   "verdict": "drop",
+   "why": "데이터 제공형이 아니다(sdk)",
    "categories": [],
    "sources": [
+    "github",
     "mcpmoa"
    ],
-   "stars": null,
-   "pushed": null,
+   "stars": 183,
+   "pushed": "2026-12-03",
    "kr_domains": null,
    "carryover": null
   },
@@ -1295,7 +1277,7 @@
     "github"
    ],
    "stars": 13,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -1309,7 +1291,7 @@
     "github"
    ],
    "stars": 4,
-   "pushed": "2026-11-09",
+   "pushed": "2026-12-01",
    "kr_domains": null,
    "carryover": null
   },
@@ -1325,8 +1307,8 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 9,
-   "pushed": "2026-11-02",
+   "stars": 10,
+   "pushed": "2026-12-02",
    "kr_domains": [
     "opendart.fss.or.kr",
     "www.gir.go.kr"
@@ -1345,12 +1327,11 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 53,
-   "pushed": "2026-11-29",
+   "stars": 55,
+   "pushed": "2026-12-06",
    "kr_domains": [
     "dart.fss.or.kr",
-    "opendart.fss.or.kr",
-    "www.law.go.kr"
+    "opendart.fss.or.kr"
    ],
    "carryover": null
   },
@@ -1484,8 +1465,8 @@
    "sources": [
     "github"
    ],
-   "stars": 35,
-   "pushed": "2026-11-26",
+   "stars": 37,
+   "pushed": "2026-12-01",
    "kr_domains": null,
    "carryover": null
   },
@@ -1571,11 +1552,11 @@
    "pushed": "2026-07-27",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 10,
+    "last_published": "2026-11-29",
+    "rounds": 11,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -1738,7 +1719,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-22",
+   "pushed": "2026-12-02",
    "kr_domains": null,
    "carryover": null
   },
@@ -1792,7 +1773,7 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 17,
+   "stars": 19,
    "pushed": "2026-04-17",
    "kr_domains": null,
    "carryover": null
@@ -1921,17 +1902,23 @@
    "name": "Tech-curator/korean-patent-mcp",
    "repo_url": "https://github.com/Tech-curator/korean-patent-mcp",
    "verdict": "review",
-   "why": "설명이 비어 자동 판정 불가 — 사람이 열어봐야 한다",
+   "why": "게시 이력은 있으나 설명을 못 읽어 자동 판정 불가 — 사람이 봐야 한다",
    "categories": [],
    "sources": [
-    "github"
+    "carryover"
    ],
    "stars": 2,
    "pushed": "2025-12-16",
    "kr_domains": [
     "plus.kipris.or.kr"
    ],
-   "carryover": null
+   "carryover": {
+    "last_published": "2026-11-29",
+    "rounds": 6,
+    "state": "alive",
+    "why": "HTTP 200",
+    "carried_at": "2026-12-06"
+   }
   },
   {
    "name": "TheNaham/koreafood-mcp",
@@ -1946,11 +1933,11 @@
    "pushed": "2026-06-12",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 9,
+    "last_published": "2026-11-29",
+    "rounds": 10,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -2075,7 +2062,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-26",
+   "pushed": "2026-12-06",
    "kr_domains": null,
    "carryover": null
   },
@@ -2120,7 +2107,7 @@
    "sources": [
     "github"
    ],
-   "stars": 1,
+   "stars": 2,
    "pushed": "2026-10-09",
    "kr_domains": null,
    "carryover": null
@@ -2246,7 +2233,7 @@
     "mcpmoa"
    ],
    "stars": 20,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -2413,6 +2400,20 @@
    "carryover": null
   },
   {
+   "name": "ai.mssj/public",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "ai.opencurrent/kr-format",
    "repo_url": "",
    "verdict": "review",
@@ -2568,8 +2569,8 @@
     "mcpmoa",
     "registry"
    ],
-   "stars": 186,
-   "pushed": "2026-11-29",
+   "stars": 196,
+   "pushed": "2026-12-03",
    "kr_domains": null,
    "carryover": null
   },
@@ -2726,14 +2727,14 @@
     "carryover"
    ],
    "stars": 1,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": {
     "last_published": "2026-09-14",
     "rounds": 6,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -2766,11 +2767,11 @@
    "pushed": "2026-05-19",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 5,
+    "last_published": "2026-11-29",
+    "rounds": 6,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -2967,6 +2968,34 @@
    "carryover": null
   },
   {
+   "name": "app.trendwidget.api/trendwidget",
+   "repo_url": "",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(search)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "app.value-up/valueup",
+   "repo_url": "",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(filing)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "app.vercel.chainshift-preview/korea-sets",
    "repo_url": "",
    "verdict": "review",
@@ -3038,7 +3067,7 @@
     "registry"
    ],
    "stars": 1,
-   "pushed": "2026-11-27",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -3192,11 +3221,11 @@
    "pushed": "2026-10-07",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 4,
+    "last_published": "2026-11-29",
+    "rounds": 5,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -3380,11 +3409,11 @@
     "opendart.fss.or.kr"
    ],
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 10,
+    "last_published": "2026-11-29",
+    "rounds": 11,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -3403,11 +3432,11 @@
     "www.data.go.kr"
    ],
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 10,
+    "last_published": "2026-11-29",
+    "rounds": 11,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -3440,8 +3469,45 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-05",
    "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "changgi/archive-bm-tools",
+   "repo_url": "https://github.com/changgi/archive-bm-tools",
+   "verdict": "keep",
+   "why": "한국(한글 설명) + 데이터(법령)",
+   "categories": [
+    "법령·판례"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-06",
+   "kr_domains": [
+    "archives.go.kr",
+    "law.go.kr"
+   ],
+   "carryover": null
+  },
+  {
+   "name": "changgi/korea-archive-mcp",
+   "repo_url": "https://github.com/changgi/korea-archive-mcp",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(검색)",
+   "categories": [
+    "한국어·언어"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 1,
+   "pushed": "2026-12-06",
+   "kr_domains": [
+    "data.go.kr"
+   ],
    "carryover": null
   },
   {
@@ -3456,7 +3522,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-06",
    "kr_domains": [
     "open.go.kr"
    ],
@@ -3507,6 +3573,36 @@
    "carryover": null
   },
   {
+   "name": "choiyounggi/korea-data-suite",
+   "repo_url": "https://github.com/choiyounggi/korea-data-suite",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(data)",
+   "categories": [],
+   "sources": [
+    "mcpmoa"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "chonghg22/sweeply",
+   "repo_url": "https://github.com/chonghg22/sweeply",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [
+    "한국어·언어"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-03",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "choyeonkyu/mcp-ai-agent",
    "repo_url": "https://github.com/choyeonkyu/mcp-ai-agent",
    "verdict": "review",
@@ -3535,7 +3631,7 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 80,
+   "stars": 81,
    "pushed": "2026-10-17",
    "kr_domains": [
     "cloud.eais.go.kr",
@@ -3556,7 +3652,7 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 128,
+   "stars": 130,
    "pushed": "2026-10-26",
    "kr_domains": [
     "dart.fss.or.kr",
@@ -3574,7 +3670,7 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 65,
+   "stars": 68,
    "pushed": "2026-11-17",
    "kr_domains": [
     "data.go.kr",
@@ -3611,8 +3707,8 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 51,
-   "pushed": "2026-10-26",
+   "stars": 52,
+   "pushed": "2026-12-03",
    "kr_domains": [
     "open.neis.go.kr",
     "www.schoolinfo.go.kr"
@@ -3631,7 +3727,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-24",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -3645,7 +3741,7 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 25,
+   "stars": 26,
    "pushed": "2026-06-11",
    "kr_domains": null,
    "carryover": null
@@ -3654,21 +3750,29 @@
    "name": "clayop/korean-university-regulation-mcp",
    "repo_url": "https://github.com/clayop/korean-university-regulation-mcp",
    "verdict": "review",
-   "why": "게시 이력은 있으나 설명을 못 읽어 자동 판정 불가 — 사람이 봐야 한다",
+   "why": "설명이 비어 자동 판정 불가 — 사람이 열어봐야 한다",
    "categories": [],
    "sources": [
-    "carryover"
+    "github"
    ],
-   "stars": 2,
+   "stars": 3,
    "pushed": "2026-04-06",
    "kr_domains": null,
-   "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 5,
-    "state": "alive",
-    "why": "HTTP 200",
-    "carried_at": "2026-11-29"
-   }
+   "carryover": null
+  },
+  {
+   "name": "cloud.itda/itda",
+   "repo_url": "",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(data)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
   },
   {
    "name": "codus1111/pension-salary",
@@ -3682,7 +3786,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-27",
+   "pushed": "2026-12-02",
    "kr_domains": [
     "data.go.kr"
    ],
@@ -3829,7 +3933,7 @@
     "registry"
    ],
    "stars": 0,
-   "pushed": "2026-11-15",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -3855,6 +3959,20 @@
    "categories": [],
    "sources": [
     "mcpmoa",
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "com.bidbada/auctions-mcp",
+   "repo_url": "https://github.com/grabada-ai/bidbada-mcp",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(auction)",
+   "categories": [],
+   "sources": [
     "registry"
    ],
    "stars": null,
@@ -3919,6 +4037,34 @@
    "carryover": null
   },
   {
+   "name": "com.curafystudio/reply-desk",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "com.dadaforum/dada-knowledge",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "com.dartai/dart",
    "repo_url": "",
    "verdict": "review",
@@ -3945,7 +4091,7 @@
     "registry"
    ],
    "stars": 3,
-   "pushed": "2026-11-28",
+   "pushed": "2026-11-30",
    "kr_domains": null,
    "carryover": null
   },
@@ -4146,6 +4292,20 @@
    "carryover": null
   },
   {
+   "name": "com.gujo-ai/kds",
+   "repo_url": "",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(search)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "com.hankookilbo.mcp/hankookilbo-mcp",
    "repo_url": "https://github.com/hkilbo/hankookilbo-mcp",
    "verdict": "keep",
@@ -4207,6 +4367,20 @@
    "repo_url": "",
    "verdict": "review",
    "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "com.jigumbuy/price",
+   "repo_url": "https://github.com/suhany558-cmd/jigumbuy1",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(lookup)",
    "categories": [],
    "sources": [
     "registry"
@@ -4514,7 +4688,7 @@
    "name": "com.oilpicker/oilpicker",
    "repo_url": "",
    "verdict": "keep",
-   "why": "한국(korea) + 데이터(search)",
+   "why": "한국(korea) + 데이터(data)",
    "categories": [],
    "sources": [
     "registry"
@@ -4553,6 +4727,20 @@
    "carryover": null
   },
   {
+   "name": "com.peopleasso/hwpx-forms",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "com.pyungyo/mvno-plans",
    "repo_url": "",
    "verdict": "keep",
@@ -4581,6 +4769,20 @@
    "carryover": null
   },
   {
+   "name": "com.safetyfolio/osha-compliance-tools",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "com.selectbnbs/verify",
    "repo_url": "",
    "verdict": "keep",
@@ -4596,6 +4798,20 @@
   },
   {
    "name": "com.seoapi/naverbot",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "com.seouldocs/seouldocs",
    "repo_url": "",
    "verdict": "review",
    "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
@@ -4932,7 +5148,7 @@
     "github"
    ],
    "stars": 2,
-   "pushed": "2026-08-23",
+   "pushed": "2026-12-03",
    "kr_domains": [
     "www.data.go.kr"
    ],
@@ -5015,14 +5231,14 @@
     "carryover"
    ],
    "stars": 0,
-   "pushed": "2026-10-28",
+   "pushed": "2026-12-01",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 4,
+    "last_published": "2026-11-29",
+    "rounds": 5,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -5319,8 +5535,8 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 228,
-   "pushed": "2026-11-28",
+   "stars": 229,
+   "pushed": "2026-12-04",
    "kr_domains": [
     "opendart.fss.or.kr"
    ],
@@ -5426,20 +5642,6 @@
    "carryover": null
   },
   {
-   "name": "exclusiveyon-a11y/reevl-plugins",
-   "repo_url": "https://github.com/exclusiveyon-a11y/reevl-plugins",
-   "verdict": "keep",
-   "why": "한국(한국) + 데이터(조회)",
-   "categories": [],
-   "sources": [
-    "github"
-   ],
-   "stars": 0,
-   "pushed": "2026-08-25",
-   "kr_domains": null,
-   "carryover": null
-  },
-  {
    "name": "ez2sarang/kstock-mcp",
    "repo_url": "https://github.com/ez2sarang/kstock-mcp",
    "verdict": "keep",
@@ -5470,12 +5672,44 @@
    "pushed": "2026-06-20",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 10,
+    "last_published": "2026-11-29",
+    "rounds": 11,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
+  },
+  {
+   "name": "fashion-agent-team/fashion-agent",
+   "repo_url": "https://github.com/fashion-agent-team/fashion-agent",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [
+    "날씨·환경"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-11-26",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "fashion-agent-team/fashion-agent-agent",
+   "repo_url": "https://github.com/fashion-agent-team/fashion-agent-agent",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [
+    "날씨·환경"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-11-25",
+   "kr_domains": null,
+   "carryover": null
   },
   {
    "name": "finalchild/law-mcp",
@@ -5494,6 +5728,22 @@
    "kr_domains": [
     "open.law.go.kr"
    ],
+   "carryover": null
+  },
+  {
+   "name": "flaviofpestana/router-web",
+   "repo_url": "https://github.com/flaviofpestana/router-web",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [
+    "한국어·언어"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-06",
+   "kr_domains": null,
    "carryover": null
   },
   {
@@ -5546,6 +5796,20 @@
     "schoolinfo.go.kr",
     "www.schoolinfo.go.kr"
    ],
+   "carryover": null
+  },
+  {
+   "name": "gift.giver/wreath",
+   "repo_url": "https://github.com/simpler2023/giver-mcp",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
    "carryover": null
   },
   {
@@ -5760,7 +6024,7 @@
     "rounds": 1,
     "state": "unknown",
     "why": "소스 저장소 HTTP 404",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -5788,8 +6052,8 @@
    "sources": [
     "github"
    ],
-   "stars": 10,
-   "pushed": "2026-11-29",
+   "stars": 13,
+   "pushed": "2026-12-02",
    "kr_domains": [
     "law.go.kr",
     "open.law.go.kr"
@@ -5809,6 +6073,26 @@
    "stars": 9,
    "pushed": "2025-08-12",
    "kr_domains": [
+    "www.data.go.kr"
+   ],
+   "carryover": null
+  },
+  {
+   "name": "havaplants/local-life-mcp",
+   "repo_url": "https://github.com/havaplants/local-life-mcp",
+   "verdict": "keep",
+   "why": "한국(공공데이터) + 데이터(데이터)",
+   "categories": [
+    "공공데이터·행정"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-05",
+   "kr_domains": [
+    "api.data.go.kr",
+    "apis.data.go.kr",
     "www.data.go.kr"
    ],
    "carryover": null
@@ -5860,7 +6144,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-26",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -5893,7 +6177,7 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 85,
+   "stars": 86,
    "pushed": "2026-10-07",
    "kr_domains": [
     "data.go.kr",
@@ -5913,8 +6197,8 @@
    "sources": [
     "github"
    ],
-   "stars": 12,
-   "pushed": "2026-11-26",
+   "stars": 13,
+   "pushed": "2026-12-02",
    "kr_domains": [
     "data.go.kr",
     "open.assembly.go.kr",
@@ -5937,11 +6221,11 @@
    "pushed": null,
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 5,
+    "last_published": "2026-11-29",
+    "rounds": 6,
     "state": "unknown",
     "why": "소스 저장소 HTTP 404",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -5961,7 +6245,7 @@
     "rounds": 10,
     "state": "unknown",
     "why": "소스 저장소 HTTP 404",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -5981,7 +6265,7 @@
     "rounds": 9,
     "state": "unknown",
     "why": "소스 저장소 HTTP 404",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -6014,8 +6298,8 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 354,
-   "pushed": "2026-11-28",
+   "stars": 357,
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -6089,6 +6373,36 @@
    "carryover": null
   },
   {
+   "name": "hyeonsangjeon/kobert-sentiment-api",
+   "repo_url": "https://github.com/hyeonsangjeon/kobert-sentiment-api",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "github"
+   ],
+   "stars": 4,
+   "pushed": "2026-12-02",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "hyomin001/suwon-run-weather-mcp",
+   "repo_url": "https://github.com/hyomin001/suwon-run-weather-mcp",
+   "verdict": "keep",
+   "why": "한국(한글 설명) + 데이터(weather)",
+   "categories": [
+    "날씨·환경"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-05",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "hyosei75-sys/pykrx-mcp",
    "repo_url": "https://github.com/hyosei75-sys/pykrx-mcp",
    "verdict": "keep",
@@ -6135,7 +6449,7 @@
     "github"
    ],
    "stars": 2,
-   "pushed": "2026-09-18",
+   "pushed": "2026-12-01",
    "kr_domains": null,
    "carryover": null
   },
@@ -6392,7 +6706,7 @@
     "github",
     "registry"
    ],
-   "stars": 4,
+   "stars": 6,
    "pushed": "2026-11-04",
    "kr_domains": null,
    "carryover": null
@@ -6666,6 +6980,20 @@
    "carryover": null
   },
   {
+   "name": "io.github.RionHwang0/korean-docs-mcp",
+   "repo_url": "https://github.com/RionHwang0/korean-docs-mcp",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(search)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "io.github.RosieOh/korean-notice-mcp",
    "repo_url": "https://github.com/RosieOh/korean-notice-mcp",
    "verdict": "review",
@@ -6706,7 +7034,7 @@
     "github",
     "registry"
    ],
-   "stars": 1,
+   "stars": 2,
    "pushed": "2026-11-08",
    "kr_domains": null,
    "carryover": null
@@ -6725,7 +7053,7 @@
     "github",
     "registry"
    ],
-   "stars": 1,
+   "stars": 2,
    "pushed": "2026-11-08",
    "kr_domains": null,
    "carryover": null
@@ -6742,7 +7070,7 @@
     "github",
     "registry"
    ],
-   "stars": 0,
+   "stars": 1,
    "pushed": "2026-11-08",
    "kr_domains": null,
    "carryover": null
@@ -6773,8 +7101,8 @@
     "mcpmoa",
     "registry"
    ],
-   "stars": 26,
-   "pushed": "2026-11-17",
+   "stars": 27,
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -6789,8 +7117,8 @@
     "mcpmoa",
     "registry"
    ],
-   "stars": 102,
-   "pushed": "2026-11-27",
+   "stars": 103,
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -6805,8 +7133,8 @@
     "mcpmoa",
     "registry"
    ],
-   "stars": 13,
-   "pushed": "2026-11-27",
+   "stars": 14,
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -6851,7 +7179,7 @@
     "mcpmoa",
     "registry"
    ],
-   "stars": 9,
+   "stars": 10,
    "pushed": "2026-11-19",
    "kr_domains": null,
    "carryover": null
@@ -7057,13 +7385,40 @@
    "carryover": null
   },
   {
-   "name": "io.github.choiyounggi/korea-data-mcp",
-   "repo_url": "https://github.com/choiyounggi/korea-data-suite",
-   "verdict": "keep",
-   "why": "한국(korea) + 데이터(data)",
+   "name": "io.github.buenosiempre-cmd/dongguk-rule-mcp",
+   "repo_url": "https://github.com/buenosiempre-cmd/dongguk-rule-mcp",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
    "categories": [],
    "sources": [
-    "mcpmoa",
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.chahwa00/bearbus",
+   "repo_url": "",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(price)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.chahwa00/dtpack",
+   "repo_url": "",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(price)",
+   "categories": [],
+   "sources": [
     "registry"
    ],
    "stars": null,
@@ -7082,8 +7437,8 @@
     "mcpmoa",
     "registry"
    ],
-   "stars": 3168,
-   "pushed": "2026-11-29",
+   "stars": 3242,
+   "pushed": "2026-12-06",
    "kr_domains": null,
    "carryover": null
   },
@@ -7100,8 +7455,8 @@
     "mcpmoa",
     "registry"
    ],
-   "stars": 2945,
-   "pushed": "2026-11-29",
+   "stars": 2968,
+   "pushed": "2026-12-03",
    "kr_domains": null,
    "carryover": null
   },
@@ -7395,7 +7750,7 @@
     "registry"
    ],
    "stars": 1,
-   "pushed": "2026-11-29",
+   "pushed": "2026-12-06",
    "kr_domains": null,
    "carryover": null
   },
@@ -7412,7 +7767,7 @@
     "registry"
    ],
    "stars": 0,
-   "pushed": "2026-11-29",
+   "pushed": "2026-12-03",
    "kr_domains": null,
    "carryover": null
   },
@@ -7518,6 +7873,20 @@
    "carryover": null
   },
   {
+   "name": "io.github.hundori/korea-trip-check",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "io.github.hycore220/k-work-trust",
    "repo_url": "https://github.com/hycore220/k-work-trust-public-demo",
    "verdict": "review",
@@ -7580,6 +7949,20 @@
    "repo_url": "https://github.com/jink9428-source/smartdocs-mcp",
    "verdict": "review",
    "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.jjual28-cpu/cafe24-mall-gateway",
+   "repo_url": "",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(search)",
    "categories": [],
    "sources": [
     "registry"
@@ -7674,6 +8057,23 @@
    "carryover": null
   },
   {
+   "name": "io.github.kjahyuk-wq/beopje-biseo",
+   "repo_url": "https://github.com/kjahyuk-wq/beopje-biseo",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [
+    "법령·판례"
+   ],
+   "sources": [
+    "github",
+    "registry"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-04",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "io.github.kokogo100/ragalgo",
    "repo_url": "https://github.com/kokogo100/ragalgo-mcp-server",
    "verdict": "review",
@@ -7730,10 +8130,41 @@
    "carryover": null
   },
   {
+   "name": "io.github.kyu7002/korea-egroup-mcp",
+   "repo_url": "https://github.com/kyu7002/korea-egroup-mcp",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(disclosure)",
+   "categories": [
+    "금융·증시"
+   ],
+   "sources": [
+    "github",
+    "registry"
+   ],
+   "stars": 1,
+   "pushed": "2026-11-30",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "io.github.laplacetec/ecommerce-analytics",
    "repo_url": "",
    "verdict": "review",
    "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.laughedelic/koreader",
+   "repo_url": "https://github.com/laughedelic/mcp.koplugin",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(search)",
    "categories": [],
    "sources": [
     "registry"
@@ -7846,6 +8277,21 @@
    "carryover": null
   },
   {
+   "name": "io.github.lruhig8534/kr-dev-tax-mcp",
+   "repo_url": "https://github.com/lruhig8534/kr-dev-tax-mcp",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "github",
+    "registry"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-05",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "io.github.mascari4615/karmolab-mcp",
    "repo_url": "https://github.com/mascari4615/mascari4615.github.io",
    "verdict": "review",
@@ -7915,7 +8361,7 @@
     "mcpmoa",
     "registry"
    ],
-   "stars": 2,
+   "stars": 3,
    "pushed": "2026-11-01",
    "kr_domains": null,
    "carryover": null
@@ -8017,7 +8463,7 @@
     "registry"
    ],
    "stars": 0,
-   "pushed": "2026-11-29",
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -8031,8 +8477,8 @@
     "github",
     "registry"
    ],
-   "stars": 3,
-   "pushed": "2026-11-29",
+   "stars": 5,
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -8049,7 +8495,7 @@
     "registry"
    ],
    "stars": 0,
-   "pushed": "2026-11-29",
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -8108,7 +8554,7 @@
     "registry"
    ],
    "stars": 0,
-   "pushed": "2026-11-29",
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -8199,8 +8645,8 @@
   {
    "name": "io.github.overstarry/submitnow",
    "repo_url": "https://github.com/overstarry/submitnow",
-   "verdict": "keep",
-   "why": "한국(naver) + 데이터(search)",
+   "verdict": "drop",
+   "why": "한국 관련 신호 0 — 검색어에 우연히 걸림",
    "categories": [],
    "sources": [
     "registry"
@@ -8301,8 +8747,36 @@
    "carryover": null
   },
   {
+   "name": "io.github.pipeworx-io/kr-cris",
+   "repo_url": "https://github.com/pipeworx-io/mcp-kr-cris",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(search)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "io.github.pipeworx-io/kr-equities",
    "repo_url": "https://github.com/pipeworx-io/mcp-kr-equities",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.pipeworx-io/kr-ftc-actions",
+   "repo_url": "https://github.com/pipeworx-io/mcp-kr-ftc-actions",
    "verdict": "review",
    "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
    "categories": [],
@@ -8329,6 +8803,48 @@
    ],
    "stars": 0,
    "pushed": "2026-11-09",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.pipeworx-io/kr-pipc-actions",
+   "repo_url": "https://github.com/pipeworx-io/mcp-kr-pipc-actions",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.pipeworx-io/kr-recalls",
+   "repo_url": "https://github.com/pipeworx-io/mcp-kr-recalls",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.pipeworx-io/mfds-drugs",
+   "repo_url": "https://github.com/pipeworx-io/mcp-mfds-drugs",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
    "kr_domains": null,
    "carryover": null
   },
@@ -8531,7 +9047,7 @@
     "registry"
    ],
    "stars": 4,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -8548,7 +9064,7 @@
     "registry"
    ],
    "stars": 0,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -8767,7 +9283,7 @@
     "mcpmoa",
     "registry"
    ],
-   "stars": 15,
+   "stars": 16,
    "pushed": "2026-11-12",
    "kr_domains": null,
    "carryover": null
@@ -8867,6 +9383,48 @@
    "carryover": null
   },
   {
+   "name": "io.github.tello-ai/tello-mcp",
+   "repo_url": "https://github.com/tello-ai/tello-mcp",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.theluckystrike/pubdev-dart-flutter-ecosystem-mcp",
+   "repo_url": "https://github.com/theluckystrike/pubdev-dart-flutter-ecosystem-mcp",
+   "verdict": "keep",
+   "why": "한국(dart) + 데이터(search)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "io.github.therealkimc/homelan",
+   "repo_url": "",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(price)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "io.github.therealkimc/ideukon",
    "repo_url": "",
    "verdict": "review",
@@ -8935,7 +9493,7 @@
     "registry"
    ],
    "stars": 3,
-   "pushed": "2026-10-25",
+   "pushed": "2026-12-03",
    "kr_domains": null,
    "carryover": null,
    "also_known_as": [
@@ -9129,6 +9687,20 @@
    "carryover": null
   },
   {
+   "name": "io.github.yuli3/oiyo-kr-tax-research",
+   "repo_url": "https://github.com/yuli3/oiyo-skills",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(search)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "io.github.yuli3/oiyo-news",
    "repo_url": "https://github.com/yuli3/news-oiyo",
    "verdict": "keep",
@@ -9170,7 +9742,7 @@
     "registry"
    ],
    "stars": 0,
-   "pushed": "2026-11-18",
+   "pushed": "2026-12-03",
    "kr_domains": null,
    "carryover": null
   },
@@ -9200,6 +9772,26 @@
    "stars": null,
    "pushed": null,
    "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "ionaryu/korea-mcp-map",
+   "repo_url": "https://github.com/ionaryu/korea-mcp-map",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(데이터)",
+   "categories": [
+    "공공데이터·행정"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-05",
+   "kr_domains": [
+    "openapi.hrdkorea.or.kr",
+    "www.law.go.kr",
+    "www.seoul.go.kr"
+   ],
    "carryover": null
   },
   {
@@ -9325,11 +9917,11 @@
    "pushed": "2026-08-20",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 10,
+    "last_published": "2026-11-29",
+    "rounds": 11,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -9427,11 +10019,11 @@
    "pushed": "2026-06-22",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 10,
+    "last_published": "2026-11-29",
+    "rounds": 11,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -9602,7 +10194,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-08-02",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -9752,6 +10344,22 @@
    "carryover": null
   },
   {
+   "name": "johunsang/stock-replay",
+   "repo_url": "https://github.com/johunsang/stock-replay",
+   "verdict": "keep",
+   "why": "한국(한글 설명) + 데이터(데이터)",
+   "categories": [
+    "금융·증시"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 7,
+   "pushed": "2026-11-30",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "joowonhyun/dart-mcp",
    "repo_url": "https://github.com/joowonhyun/dart-mcp",
    "verdict": "keep",
@@ -9763,7 +10371,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-26",
+   "pushed": "2026-11-29",
    "kr_domains": [
     "dart.fss.or.kr",
     "opendart.fss.or.kr"
@@ -9785,11 +10393,11 @@
     "www.kogl.or.kr"
    ],
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 9,
+    "last_published": "2026-11-29",
+    "rounds": 10,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -9919,7 +10527,7 @@
     "github"
    ],
    "stars": 12,
-   "pushed": "2026-08-24",
+   "pushed": "2026-12-06",
    "kr_domains": null,
    "carryover": null
   },
@@ -10106,6 +10714,22 @@
    "carryover": null
   },
   {
+   "name": "khpark10/my-mcp-server",
+   "repo_url": "https://github.com/khpark10/my-mcp-server",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [
+    "날씨·환경"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-11-30",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "kimduksoo/naver-land-mcp",
    "repo_url": "https://github.com/kimduksoo/naver-land-mcp",
    "verdict": "keep",
@@ -10187,7 +10811,7 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 62,
+   "stars": 63,
    "pushed": "2026-08-29",
    "kr_domains": null,
    "carryover": null
@@ -10400,8 +11024,8 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 1682,
-   "pushed": "2026-11-24",
+   "stars": 1692,
+   "pushed": "2026-11-30",
    "kr_domains": null,
    "carryover": null
   },
@@ -10479,7 +11103,7 @@
   },
   {
    "name": "kr.ai.patrol/yangsik",
-   "repo_url": "",
+   "repo_url": "https://github.com/patrol-jev/yangsik-mcp",
    "verdict": "review",
    "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
    "categories": [],
@@ -10496,6 +11120,27 @@
    "repo_url": "https://github.com/patrol-jev/yangsik-law-mcp",
    "verdict": "keep",
    "why": "한국(korea) + 데이터(법령)",
+   "categories": [
+    "공공데이터·행정",
+    "법령·판례"
+   ],
+   "sources": [
+    "github",
+    "registry"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-06",
+   "kr_domains": null,
+   "carryover": null,
+   "also_known_as": [
+    "patrol-jev/yangsik-law-mcp"
+   ]
+  },
+  {
+   "name": "kr.ai.suneng/public",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
    "categories": [],
    "sources": [
     "registry"
@@ -10644,7 +11289,35 @@
     "registry"
    ],
    "stars": 1,
-   "pushed": "2026-11-24",
+   "pushed": "2026-11-30",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "kr.co.bankapi/bankapi",
+   "repo_url": "",
+   "verdict": "keep",
+   "why": "한국(korea) + 데이터(transaction)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "kr.co.donginchurch/dongin-sermons",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
    "kr_domains": null,
    "carryover": null
   },
@@ -10764,7 +11437,7 @@
   },
   {
    "name": "kr.co.reevl/reevl-mcp",
-   "repo_url": "https://github.com/exclusiveyon-a11y/reevl-plugins",
+   "repo_url": "",
    "verdict": "keep",
    "why": "한국(korea) + 데이터(data)",
    "categories": [],
@@ -10774,7 +11447,10 @@
    "stars": null,
    "pushed": null,
    "kr_domains": null,
-   "carryover": null
+   "carryover": null,
+   "also_known_as": [
+    "exclusiveyon-a11y/reevl-plugins"
+   ]
   },
   {
    "name": "kr.co.softbowl/sbchart2",
@@ -11116,7 +11792,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-06",
    "kr_domains": null,
    "carryover": null
   },
@@ -11160,7 +11836,7 @@
     "github"
    ],
    "stars": 43,
-   "pushed": "2026-11-27",
+   "pushed": "2026-12-01",
    "kr_domains": null,
    "carryover": null
   },
@@ -11205,7 +11881,7 @@
     "mcpmoa"
    ],
    "stars": 3,
-   "pushed": "2026-01-11",
+   "pushed": "2026-11-30",
    "kr_domains": [
     "www.hira.or.kr"
    ],
@@ -11259,11 +11935,11 @@
    "pushed": "2026-03-10",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 9,
+    "last_published": "2026-11-29",
+    "rounds": 10,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -11376,6 +12052,26 @@
    "pushed": "2026-06-16",
    "kr_domains": [
     "open.law.go.kr"
+   ],
+   "carryover": null
+  },
+  {
+   "name": "lovedlim/law-guide",
+   "repo_url": "https://github.com/lovedlim/law-guide",
+   "verdict": "keep",
+   "why": "한국(법제처) + 데이터(법령)",
+   "categories": [
+    "법령·판례"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-04",
+   "kr_domains": [
+    "open.law.go.kr",
+    "www.law.go.kr",
+    "www.moleg.go.kr"
    ],
    "carryover": null
   },
@@ -11793,7 +12489,7 @@
    "sources": [
     "github"
    ],
-   "stars": 13,
+   "stars": 14,
    "pushed": "2026-09-08",
    "kr_domains": null,
    "carryover": null
@@ -11875,6 +12571,20 @@
    "repo_url": "",
    "verdict": "keep",
    "why": "한국(korea) + 데이터(auction)",
+   "categories": [],
+   "sources": [
+    "registry"
+   ],
+   "stars": null,
+   "pushed": null,
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
+   "name": "net.waitfor/community",
+   "repo_url": "",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
    "categories": [],
    "sources": [
     "registry"
@@ -11996,7 +12706,7 @@
     "rounds": 6,
     "state": "unknown",
     "why": "소스 저장소 HTTP 404",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -12274,20 +12984,21 @@
    "carryover": null
   },
   {
-   "name": "patrol-jev/yangsik-law-mcp",
-   "repo_url": "https://github.com/patrol-jev/yangsik-law-mcp",
+   "name": "partrita/kr-dart-mcp",
+   "repo_url": "https://github.com/partrita/kr-dart-mcp",
    "verdict": "keep",
-   "why": "한국(한글 설명) + 데이터(법령)",
+   "why": "한국(korea) + 데이터(disclosure)",
    "categories": [
-    "법령·판례"
+    "금융·증시"
    ],
    "sources": [
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-29",
+   "pushed": "2026-12-04",
    "kr_domains": [
-    "law.go.kr"
+    "dart.fss.or.kr",
+    "opendart.fss.or.kr"
    ],
    "carryover": null
   },
@@ -12386,11 +13097,11 @@
    "pushed": "2025-04-10",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 5,
+    "last_published": "2026-11-29",
+    "rounds": 6,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -12436,7 +13147,7 @@
    "sources": [
     "github"
    ],
-   "stars": 5,
+   "stars": 6,
    "pushed": "2026-10-01",
    "kr_domains": [
     "opendart.fss.or.kr"
@@ -12578,14 +13289,14 @@
     "carryover"
    ],
    "stars": 0,
-   "pushed": "2026-11-27",
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": {
     "last_published": "2026-11-01",
     "rounds": 2,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -12621,22 +13332,6 @@
    ],
    "stars": 1,
    "pushed": "2026-03-17",
-   "kr_domains": null,
-   "carryover": null
-  },
-  {
-   "name": "risingdream/peritia-plugin",
-   "repo_url": "https://github.com/risingdream/peritia-plugin",
-   "verdict": "keep",
-   "why": "한국(한국) + 데이터(판례)",
-   "categories": [
-    "법령·판례"
-   ],
-   "sources": [
-    "github"
-   ],
-   "stars": 0,
-   "pushed": "2026-11-11",
    "kr_domains": null,
    "carryover": null
   },
@@ -12685,7 +13380,7 @@
     "github"
    ],
    "stars": 1,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-05",
    "kr_domains": null,
    "carryover": null
   },
@@ -12701,7 +13396,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-05",
    "kr_domains": [
     "law.go.kr",
     "open.law.go.kr"
@@ -12733,7 +13428,7 @@
    "sources": [
     "github"
    ],
-   "stars": 4,
+   "stars": 5,
    "pushed": "2026-10-30",
    "kr_domains": null,
    "carryover": null
@@ -12890,6 +13585,22 @@
    "carryover": null
   },
   {
+   "name": "simplelabs-hq/peritia-plugin",
+   "repo_url": "https://github.com/simplelabs-hq/peritia-plugin",
+   "verdict": "keep",
+   "why": "한국(한국) + 데이터(판례)",
+   "categories": [
+    "법령·판례"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-11-11",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "site.aefact/aefact",
    "repo_url": "https://github.com/cizion/aefact-mcp",
    "verdict": "review",
@@ -12971,7 +13682,7 @@
     "github"
    ],
    "stars": 5,
-   "pushed": "2026-11-28",
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -13020,11 +13731,11 @@
    "pushed": "2026-07-27",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 9,
+    "last_published": "2026-11-29",
+    "rounds": 10,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -13034,12 +13745,18 @@
    "why": "한국(한글 설명) + 데이터(검색)",
    "categories": [],
    "sources": [
-    "github"
+    "carryover"
    ],
    "stars": 3,
    "pushed": "2026-06-16",
    "kr_domains": null,
-   "carryover": null
+   "carryover": {
+    "last_published": "2026-11-29",
+    "rounds": 11,
+    "state": "alive",
+    "why": "HTTP 200",
+    "carried_at": "2026-12-06"
+   }
   },
   {
    "name": "sodam-ai/Neon-CLI_One-Click_Kit",
@@ -13099,7 +13816,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-10-26",
+   "pushed": "2026-12-02",
    "kr_domains": null,
    "carryover": null
   },
@@ -13278,6 +13995,22 @@
    "carryover": null
   },
   {
+   "name": "studio-js/ainews-knowledge",
+   "repo_url": "https://github.com/studio-js/ainews-knowledge",
+   "verdict": "keep",
+   "why": "한국(한글 설명) + 데이터(조회)",
+   "categories": [
+    "미디어·뉴스"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-01",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "swansong80-afk/neis-mcp",
    "repo_url": "https://github.com/swansong80-afk/neis-mcp",
    "verdict": "review",
@@ -13341,7 +14074,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-10",
+   "pushed": "2026-11-29",
    "kr_domains": [
     "opendart.fss.or.kr"
    ],
@@ -13378,7 +14111,7 @@
     "github"
    ],
    "stars": 2,
-   "pushed": "2026-11-09",
+   "pushed": "2026-12-02",
    "kr_domains": null,
    "carryover": null
   },
@@ -13394,7 +14127,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-26",
+   "pushed": "2026-12-03",
    "kr_domains": [
     "open.law.go.kr"
    ],
@@ -13412,7 +14145,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-11-24",
+   "pushed": "2026-12-04",
    "kr_domains": null,
    "carryover": null
   },
@@ -13423,10 +14156,10 @@
    "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
    "categories": [],
    "sources": [
-    "github"
+    "carryover"
    ],
    "stars": 2,
-   "pushed": "2026-11-23",
+   "pushed": "2026-12-05",
    "kr_domains": [
     "data.go.kr",
     "labor.moel.go.kr",
@@ -13435,11 +14168,17 @@
     "nlrc.go.kr",
     "nps.or.kr"
    ],
-   "carryover": null
+   "carryover": {
+    "last_published": "2026-11-29",
+    "rounds": 6,
+    "state": "alive",
+    "why": "HTTP 200",
+    "carried_at": "2026-12-06"
+   }
   },
   {
    "name": "taxwoong/nts-tax-mcp",
-   "repo_url": "https://github.com/taxwoong/nts-tax-mcp",
+   "repo_url": "https://github.com/lovedlim/law-guide",
    "verdict": "keep",
    "why": "한국(korea) + 데이터(검색)",
    "categories": [
@@ -13449,7 +14188,7 @@
    "sources": [
     "github"
    ],
-   "stars": 6,
+   "stars": 14,
    "pushed": "2026-11-29",
    "kr_domains": [
     "file.scourt.go.kr",
@@ -13562,6 +14301,26 @@
    "carryover": null
   },
   {
+   "name": "tkddls8848/chronicle",
+   "repo_url": "https://github.com/tkddls8848/chronicle",
+   "verdict": "keep",
+   "why": "한국(공공데이터) + 데이터(data)",
+   "categories": [
+    "공공데이터·행정"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-06",
+   "kr_domains": [
+    "api.data.go.kr",
+    "apis.data.go.kr",
+    "data.go.kr"
+   ],
+   "carryover": null
+  },
+  {
    "name": "tlee0818/data-go-kr-realestate-mcp",
    "repo_url": "https://github.com/tlee0818/data-go-kr-realestate-mcp",
    "verdict": "keep",
@@ -13622,6 +14381,22 @@
    "carryover": null
   },
   {
+   "name": "tony0055/snapprice",
+   "repo_url": "https://github.com/tony0055/snapprice",
+   "verdict": "keep",
+   "why": "한국(한국) + 데이터(price)",
+   "categories": [
+    "한국어·언어"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-06",
+   "kr_domains": null,
+   "carryover": null
+  },
+  {
    "name": "topnotcher107-dotcom/korea-university-mcp",
    "repo_url": "https://github.com/topnotcher107-dotcom/korea-university-mcp",
    "verdict": "keep",
@@ -13634,11 +14409,11 @@
    "pushed": "2026-08-11",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 2,
+    "last_published": "2026-11-29",
+    "rounds": 3,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -13665,7 +14440,7 @@
     "github",
     "mcpmoa"
    ],
-   "stars": 110,
+   "stars": 115,
    "pushed": "2026-11-19",
    "kr_domains": null,
    "carryover": null
@@ -13700,7 +14475,7 @@
     "github"
    ],
    "stars": 0,
-   "pushed": "2026-08-07",
+   "pushed": "2026-12-03",
    "kr_domains": null,
    "carryover": null
   },
@@ -13781,6 +14556,22 @@
    "pushed": "2026-04-22",
    "kr_domains": [
     "opendart.fss.or.kr"
+   ],
+   "carryover": null
+  },
+  {
+   "name": "vescape-ai/korean-tax-plugin",
+   "repo_url": "https://github.com/hany202507/finance-ai-skills",
+   "verdict": "review",
+   "why": "한국 관련은 맞으나 데이터 제공형 신호가 없다",
+   "categories": [],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-05",
+   "kr_domains": [
+    "taxlaw.nts.go.kr"
    ],
    "carryover": null
   },
@@ -13914,12 +14705,30 @@
    "pushed": "2026-05-05",
    "kr_domains": null,
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 5,
+    "last_published": "2026-11-29",
+    "rounds": 6,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
+  },
+  {
+   "name": "wongang2/daejang-mcp",
+   "repo_url": "https://github.com/wongang2/daejang-mcp",
+   "verdict": "keep",
+   "why": "한국(한글 설명) + 데이터(조회)",
+   "categories": [
+    "부동산"
+   ],
+   "sources": [
+    "github"
+   ],
+   "stars": 0,
+   "pushed": "2026-12-05",
+   "kr_domains": [
+    "apis.data.go.kr"
+   ],
+   "carryover": null
   },
   {
    "name": "woongaro/korean-law-mcp",
@@ -13991,11 +14800,11 @@
     "www.data.go.kr"
    ],
    "carryover": {
-    "last_published": "2026-11-15",
-    "rounds": 6,
+    "last_published": "2026-11-29",
+    "rounds": 7,
     "state": "alive",
     "why": "HTTP 200",
-    "carried_at": "2026-11-29"
+    "carried_at": "2026-12-06"
    }
   },
   {
@@ -14363,7 +15172,7 @@
     "github"
    ],
    "stars": 1,
-   "pushed": "2026-11-24",
+   "pushed": "2026-12-02",
    "kr_domains": null,
    "carryover": null
   },
