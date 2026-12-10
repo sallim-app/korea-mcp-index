@@ -63,3 +63,49 @@ def test_protocol_logs_the_verdict_change():
     p = (pathlib.Path(__file__).resolve().parent.parent / "PROTOCOL.md").read_text(encoding="utf-8")
     rows = [ln for ln in p.split("## 개정 이력", 1)[1].splitlines() if ln.startswith("| 2026-12-11 |")]
     assert any("WWW-Authenticate" in r and "2026-12-13" in r for r in rows)
+
+
+# ── predeploy codex 2026-12-11 지적분 ───────────────────────────────────────
+def test_plain_api_json_error_is_not_an_mcp_wall():
+    """일반 HTTP API의 `{"error":{"code":401}}`는 JSON-RPC가 아니다."""
+    r = {"status": 401, "headers": {"content-type": "application/json"},
+         "raw": '{"error":{"code":401,"message":"unauthorized"}}'}
+    assert measure.mcp_auth_wall(r) is False
+    r2 = {**r, "raw": '{"error":{"code":-32001,"message":"Unauthorized"}}'}
+    assert measure.mcp_auth_wall(r2) is True
+
+
+def test_tools_list_html_403_after_handshake_is_not_needs_key(monkeypatch):
+    from test_mcp_probe import FakeResponse, rpc_ok, INIT_RESULT
+
+    def handler(c):
+        m = (c["body"] or {}).get("method") if isinstance(c["body"], dict) else None
+        if m == "initialize":
+            return rpc_ok(1, INIT_RESULT)
+        if m == "notifications/initialized":
+            return FakeResponse(202, b"")
+        raise http_error(c["url"], 403, {"Content-Type": "text/html"}, WAF_HTML)
+
+    install(monkeypatch, handler)
+    out = measure.measure_remote("https://z.example/mcp")
+    assert out["status"] == measure.LIVE        # initialize가 됐으니 살아있음은 확인됐다
+    assert out["needs_key"] is False and out["tool_count"] is None
+    assert "MCP 응답이 아닌" in out["why"]
+
+
+def test_legacy_sse_keeps_server_info_when_tools_list_fails(monkeypatch):
+    info = {"name": "korean-law", "title": "Korean Law MCP (주소 이전 안내)", "version": "moved-1"}
+    import io
+    monkeypatch.setattr(measure, "_sse_open", lambda u: (io.BytesIO(), u + "/msg", {"status": 200}))
+    monkeypatch.setattr(measure, "_jsonrpc", lambda *a, **k: {"status": 202})
+    waits = iter([{"result": {"serverInfo": info, "instructions": "운영을 마쳤습니다."}}, None])
+    monkeypatch.setattr(measure, "_sse_wait", lambda s, i: next(waits))
+    r = measure._probe_legacy_sse("https://old.example/sse")
+    assert r["ok"] is True and r["tool_count"] is None
+    assert r["session"]["server_info"] == info
+
+
+def test_title_only_notice_with_future_date_in_body_is_not_retired():
+    assert measure.retirement_notice(
+        "https://x.example/mcp", {"name": "x", "title": "운영 종료 안내", "version": "1"},
+        "이 서버는 2099-01-01에 운영을 종료합니다.", today="2026-12-11") is None

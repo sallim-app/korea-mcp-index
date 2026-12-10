@@ -328,7 +328,12 @@ def mcp_auth_wall(r: dict) -> bool:
     if (r.get("headers") or {}).get("www-authenticate"):
         return True
     for d in _rpc_messages(r.get("raw") or ""):
-        if d.get("jsonrpc") == "2.0" or isinstance(d.get("error"), dict) and "code" in d["error"]:
+        # 일반 HTTP API의 `{"error":{"code":401}}`는 JSON-RPC가 아니다 — `jsonrpc: "2.0"`이나
+        # JSON-RPC 규격의 음수 오류 코드(-32xxx 등)가 있을 때만 MCP 본문으로 본다(predeploy codex).
+        err = d.get("error")
+        if d.get("jsonrpc") == "2.0" or (isinstance(err, dict) and isinstance(err.get("code"), int)
+                                         and not isinstance(err.get("code"), bool)
+                                         and err["code"] < 0):
             return True
     return False
 
@@ -394,8 +399,14 @@ def _probe_streamable(url: str) -> dict:
                  "raw": t.get("raw") or "", "session": sess,
                  "body_truncated": t.get("body_truncated")})
     if t.get("status") in (401, 403):
-        return {**base, "ok": True, "needs_key": True, "tool_count": None,
-                "why": "핸드셰이크는 됐지만 도구 목록에 키가 필요하다"}
+        if mcp_auth_wall(t):
+            return {**base, "ok": True, "needs_key": True, "tool_count": None,
+                    "why": "핸드셰이크는 됐지만 도구 목록에 키가 필요하다"}
+        # initialize가 된 것만으로 살아있음은 확인됐다. 다만 tools/list의 403이 MCP 인증 벽이
+        # 아니면(앞단 차단 페이지 등) '키가 필요하다'고 단정하지 않는다(predeploy codex).
+        return {**base, "ok": True, "needs_key": False, "tool_count": None,
+                "why": (f"initialize는 됐는데 tools/list가 MCP 응답이 아닌 HTTP {t.get('status')}"
+                        "(WWW-Authenticate·JSON-RPC 본문 없음)를 받았다 — 도구 수·키 필요 여부 미확인")}
     tools = _tools_from(t.get("raw") or "") if t.get("status") == 200 else None
     if tools is None:
         # **핸드셰이크가 됐다는 것만으로 이미 살아있음이 확인됐다.** 도구 목록을 못 얻은 것은
@@ -532,11 +543,16 @@ def _probe_legacy_sse(url: str) -> dict:
                             "params": {}})
         msg = _sse_wait(stream, 2)
         tools = ((msg or {}).get("result") or {}).get("tools")
-        if not isinstance(tools, list):
-            return {**base, "ok": True, "needs_key": False, "tool_count": None,
-                    "why": "구 SSE 전송으로 핸드셰이크는 됐는데 tools/list를 못 읽었다"}
         res = (init or {}).get("result") if isinstance(init, dict) else None
         res = res if isinstance(res, dict) else {}
+        if not isinstance(tools, list):
+            # 도구 목록을 못 읽어도 initialize 자기소개는 넘긴다 — 운영 종료 안내 판정이
+            # 이 갈래에서 사라지면 종료를 공지한 주소가 살아있음으로 게시된다(predeploy codex).
+            return {**base, "ok": True, "needs_key": False, "tool_count": None,
+                    "why": "구 SSE 전송으로 핸드셰이크는 됐는데 tools/list를 못 읽었다",
+                    "session": {"server_info": res.get("serverInfo") or {},
+                                "instructions": res.get("instructions")
+                                if isinstance(res.get("instructions"), str) else ""}}
         return {**base, "ok": True, "needs_key": False, "tool_count": len(tools),
                 "tools": tools, "why": "" if tools else "도구 0개 — 껍데기",
                 # 종료 안내 판정이 구 SSE에서도 서도록 initialize 자기소개를 넘긴다.
@@ -620,7 +636,9 @@ def retirement_notice(url: str, server_info: dict | None, instructions: str | No
                  or [len(instr)])
         m = _DATE.search(instr[st:en + 1])
     else:
-        m = _DATE.search(title_ver)
+        # 완료형 문구 없이 제목 표지만 있으면 본문 날짜도 본다 — '2099-01-01에 운영을
+        # 종료합니다' 같은 예고를 즉시 종료로 읽지 않게(predeploy codex).
+        m = _DATE.search(title_ver) or _DATE.search(instr)
     on = None
     if m:
         try:

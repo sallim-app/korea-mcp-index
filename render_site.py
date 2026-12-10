@@ -1068,7 +1068,7 @@ def build_index(ctx) -> None:
     # 한 글자도 없었다. 그 48%에는 우리가 주소를 잘못 짚었을 수 있는 건이 섞여 있다.
     desc = (f"한국 MCP 서버 목록 — 공공데이터·법령·금융·부동산 등 한국 데이터를 다루는 MCP "
             f"서버를 직접 붙여서 잰 목록. {ts} 기준 주소를 확인한 "
-            f"{len(rem)}건 중 {len(dead)}건이 우리 호출에 도구 목록을 주지 않았다 — 다만 그중 "
+            f"{len(rem)}건 중 {len(dead)}건이 우리 호출에 쓸 수 있는 도구 목록을 주지 않았다 — 다만 그중 "
             f"{answered}건은 HTTP 상태코드를 돌려줬고, 관리자가 직접 등록한 주소만 세면 "
             f"{len(reg_dead)}/{len(reg_all)}({reg_pct}%)다. 도구 수·응답 지연·설명 비율과 "
             f"실제 질문 채점 결과를 분야별로 공개한다.")
@@ -1100,7 +1100,9 @@ def build_index(ctx) -> None:
       f'<a href="{e(site.url_of(ALL_SERVERS))}">전체 서버 {len(ctx["probed"])}개 이름순 목록</a>.</p>')
     W(f'<p>다른 목록은 “있다”를 말한다. 이 목록은 <strong>지금 되냐</strong>를 잰다. '
       f'{e(ts)} 기준 주소를 확인한 {len(rem)}건 중 '
-      f'<strong>{len(dead)}건({pct}%)이 우리 호출에 도구 목록을 주지 않았다</strong>.</p>',
+      f'<strong>{len(dead)}건({pct}%)이 우리 호출에 쓸 수 있는 도구 목록을 주지 않았다</strong>'
+      + (f'(운영 종료를 알린 {n_ret}건은 목록은 줬지만 호출을 실행하지 않는다고 스스로 밝혔다)'
+         if (n_ret := sum(1 for r in dead if r["remote"].get("retired"))) else '') + '.</p>',
       f'<p>그 {len(dead)}건을 그대로 “죽었다”로 읽으면 안 된다 — '
       f'<strong>{len(ctx["downs"])}건만 {e(STATUS_LABEL["down"])}</strong>이고 나머지 '
       f'{len(ctx["unver"])}건은 <strong>{e(STATUS_LABEL["unverified"])}</strong>다. '
