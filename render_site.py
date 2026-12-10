@@ -1101,7 +1101,7 @@ def build_index(ctx) -> None:
     W(f'<p>다른 목록은 “있다”를 말한다. 이 목록은 <strong>지금 되냐</strong>를 잰다. '
       f'{e(ts)} 기준 주소를 확인한 {len(rem)}건 중 '
       f'<strong>{len(dead)}건({pct}%)이 우리 호출에 쓸 수 있는 도구 목록을 주지 않았다</strong>'
-      + (f'(운영 종료를 알린 {n_ret}건은 목록은 줬지만 호출을 실행하지 않는다고 스스로 밝혔다)'
+      + (f'(운영 종료를 알린 {n_ret}건 포함 — 서버가 스스로 호출을 실행하지 않는다고 밝힌 주소)'
          if (n_ret := sum(1 for r in dead if r["remote"].get("retired"))) else '') + '.</p>',
       f'<p>그 {len(dead)}건을 그대로 “죽었다”로 읽으면 안 된다 — '
       f'<strong>{len(ctx["downs"])}건만 {e(STATUS_LABEL["down"])}</strong>이고 나머지 '

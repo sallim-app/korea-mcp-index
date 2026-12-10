@@ -325,15 +325,16 @@ def mcp_auth_wall(r: dict) -> bool:
     ②JSON-RPC 오류 본문(예: `{"jsonrpc":"2.0","error":{"code":-32001,…}}`, SSE `data:` 포함).
     둘 다 없으면 MCP 응답을 받은 것이 아니므로 '확인 못 함'이다 — 죽었다는 뜻도 아니다.
     """
-    if (r.get("headers") or {}).get("www-authenticate"):
+    # 헤더는 **Bearer** 도전만 센다 — MCP 인가 규격이 쓰는 방식이고, 앞단 프록시의
+    # `Basic realm=…`은 MCP 서버가 응답했다는 표지가 아니다(predeploy codex 2026-12-11).
+    if re.search(r"\bbearer\b", (r.get("headers") or {}).get("www-authenticate") or "", re.I):
         return True
     for d in _rpc_messages(r.get("raw") or ""):
         # 일반 HTTP API의 `{"error":{"code":401}}`는 JSON-RPC가 아니다 — `jsonrpc: "2.0"`이나
-        # JSON-RPC 규격의 음수 오류 코드(-32xxx 등)가 있을 때만 MCP 본문으로 본다(predeploy codex).
+        # JSON-RPC 예약 오류 코드 구간(-32768…-32000)이 있을 때만 MCP 본문으로 본다.
         err = d.get("error")
-        if d.get("jsonrpc") == "2.0" or (isinstance(err, dict) and isinstance(err.get("code"), int)
-                                         and not isinstance(err.get("code"), bool)
-                                         and err["code"] < 0):
+        code = err.get("code") if isinstance(err, dict) else None
+        if d.get("jsonrpc") == "2.0" or (type(code) is int and -32768 <= code <= -32000):
             return True
     return False
 
@@ -545,6 +546,8 @@ def _probe_legacy_sse(url: str) -> dict:
         tools = ((msg or {}).get("result") or {}).get("tools")
         res = (init or {}).get("result") if isinstance(init, dict) else None
         res = res if isinstance(res, dict) else {}
+        if not isinstance(res.get("serverInfo"), dict):   # 규격 이탈 serverInfo에 measure_remote가 죽지 않게
+            res = {**res, "serverInfo": {}}
         if not isinstance(tools, list):
             # 도구 목록을 못 읽어도 initialize 자기소개는 넘긴다 — 운영 종료 안내 판정이
             # 이 갈래에서 사라지면 종료를 공지한 주소가 살아있음으로 게시된다(predeploy codex).
@@ -636,9 +639,9 @@ def retirement_notice(url: str, server_info: dict | None, instructions: str | No
                  or [len(instr)])
         m = _DATE.search(instr[st:en + 1])
     else:
-        # 완료형 문구 없이 제목 표지만 있으면 본문 날짜도 본다 — '2099-01-01에 운영을
-        # 종료합니다' 같은 예고를 즉시 종료로 읽지 않게(predeploy codex).
-        m = _DATE.search(title_ver) or _DATE.search(instr)
+        # 완료형 문구 없이 제목 표지만 있으면 본문 날짜를 먼저 본다 — '2099-01-01에 운영을
+        # 종료합니다' 같은 예고를 즉시 종료로 읽지 않게, 버전 문자열의 날짜보다 앞세운다(predeploy codex).
+        m = _DATE.search(instr) or _DATE.search(title_ver)
     on = None
     if m:
         try:
@@ -669,13 +672,14 @@ def retirement_notice(url: str, server_info: dict | None, instructions: str | No
     return {"on": on, "moved_to": moved_to, "operator_repo": op}
 
 
-def retired_why(note: dict) -> str:
+def retired_why(note: dict, listed: bool = True) -> str:
     """운영 종료 안내를 사람이 읽는 한 줄로. 원문에 없는 값은 쓰지 않는다."""
     # 현행 주소를 앞에 둔다 — 명단 표의 증상 칸은 앞 80자만 싣는다.
     s = "운영자가 이 주소의 운영 종료를 알렸다" + (f"({note['on']})" if note.get("on") else "")
     if note.get("moved_to"):
         s += f" — 현행 주소 {note['moved_to']}"
-    return s + ". 도구 목록은 오지만 호출은 실행되지 않는다고 서버 스스로 밝힌다"
+    return s + (". 도구 목록은 오지만 호출은 실행되지 않는다고 서버 스스로 밝힌다" if listed else
+                ". 호출은 실행되지 않는다고 서버 스스로 밝힌다")
 
 
 def attribute_retired(rec: dict) -> None:
@@ -767,7 +771,8 @@ def measure_remote(url: str) -> dict:
     if retired:
         return {**out, "transport": out["transport"], "status": DOWN,
                 "status_label": STATUS_LABEL[DOWN], "reachable": False,
-                "tool_count": None, "retired": retired, "why": retired_why(retired),
+                "tool_count": None, "retired": retired,
+                "why": retired_why(retired, listed=r.get("tool_count") is not None),
                 "status_note": ("운영자 자신의 운영 종료 공지가 근거다 — 우리 호출 실패가 아니다"
                                 + (f". 같은 서버의 현행 주소는 {retired['moved_to']}"
                                    if retired.get("moved_to") else ""))}

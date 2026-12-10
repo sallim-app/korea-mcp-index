@@ -109,3 +109,34 @@ def test_title_only_notice_with_future_date_in_body_is_not_retired():
     assert measure.retirement_notice(
         "https://x.example/mcp", {"name": "x", "title": "운영 종료 안내", "version": "1"},
         "이 서버는 2099-01-01에 운영을 종료합니다.", today="2026-12-11") is None
+
+
+# ── predeploy codex 2차 ─────────────────────────────────────────────────────
+def test_basic_challenge_and_non_reserved_codes_are_not_walls():
+    html = {"status": 403, "headers": {"www-authenticate": 'Basic realm="proxy"',
+                                       "content-type": "text/html"}, "raw": "<html></html>"}
+    assert measure.mcp_auth_wall(html) is False
+    assert measure.mcp_auth_wall({"headers": {}, "raw": '{"error":{"code":-1}}'}) is False
+    assert measure.mcp_auth_wall({"headers": {"www-authenticate": 'Bearer resource_metadata="x"'},
+                                  "raw": ""}) is True
+
+
+def test_legacy_sse_non_dict_server_info_does_not_crash(monkeypatch):
+    import io
+    monkeypatch.setattr(measure, "_sse_open", lambda u: (io.BytesIO(), u + "/msg", {"status": 200}))
+    monkeypatch.setattr(measure, "_jsonrpc", lambda *a, **k: {"status": 202})
+    waits = iter([{"result": {"serverInfo": "weird", "instructions": ""}}, None])
+    monkeypatch.setattr(measure, "_sse_wait", lambda s, i: next(waits))
+    r = measure._probe_legacy_sse("https://old.example/sse")
+    assert r["session"]["server_info"] == {}
+
+
+def test_version_date_does_not_override_future_body_date():
+    assert measure.retirement_notice(
+        "https://x.example/mcp", {"name": "x", "title": "운영 종료 안내", "version": "2026.12.01"},
+        "이 서버는 2099-01-01에 운영을 종료합니다.", today="2026-12-11") is None
+
+
+def test_retired_why_without_tool_list_does_not_claim_list():
+    assert "도구 목록은 오지만" not in measure.retired_why({"on": "2026-11-17"}, listed=False)
+    assert "도구 목록은 오지만" in measure.retired_why({"on": "2026-11-17"})
