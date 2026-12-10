@@ -314,6 +314,25 @@ def _tools_from(raw: str) -> list | None:
     return None
 
 
+def mcp_auth_wall(r: dict) -> bool:
+    """401/403이 **MCP 서버의 인증 벽**인가, 앞단(CDN·WAF)의 차단 페이지인가.
+
+    PROTOCOL은 `live` = 'MCP 응답을 실제로 받았다'다. 종전엔 initialize의 401/403을 본문·헤더
+    검사 없이 살아있음·키 필요로 쳐서, Cloudflare WAF의 HTML 'Access Restricted' 403
+    (WWW-Authenticate 없음·JSON-RPC 아님, `com.empresskorea/kbeauty-agent-commons`)까지
+    '살아있음 확인·인증 필요'로 게시했다(2026-12-11 야간 감사). MCP 인증 벽의 표지는 둘이다:
+    ①`WWW-Authenticate` 헤더(MCP 인가 규격의 `Bearer resource_metadata=…` 등)
+    ②JSON-RPC 오류 본문(예: `{"jsonrpc":"2.0","error":{"code":-32001,…}}`, SSE `data:` 포함).
+    둘 다 없으면 MCP 응답을 받은 것이 아니므로 '확인 못 함'이다 — 죽었다는 뜻도 아니다.
+    """
+    if (r.get("headers") or {}).get("www-authenticate"):
+        return True
+    for d in _rpc_messages(r.get("raw") or ""):
+        if d.get("jsonrpc") == "2.0" or isinstance(d.get("error"), dict) and "code" in d["error"]:
+            return True
+    return False
+
+
 def _handshake(url: str, timeout: int = TIMEOUT) -> tuple[dict | None, dict]:
     """`initialize` → `notifications/initialized`. `(세션정보, 원응답)`.
 
@@ -356,9 +375,17 @@ def _probe_streamable(url: str) -> dict:
             "body_truncated": r0.get("body_truncated")}
     if sess is None:
         # 인증 벽은 **살아있음의 증거다** — 키가 없어 도구 목록을 못 볼 뿐이다.
+        # 단 **MCP 서버가 세운 벽일 때만**이다(2026-12-11 야간 감사, 다음 주간 회차 2026-12-13부터).
         if r0.get("status") in (401, 403):
-            return {**base, "ok": True, "needs_key": True, "tool_count": None,
-                    "why": "인증 필요 — 키 없이는 도구 목록도 못 본다"}
+            if mcp_auth_wall(r0):
+                return {**base, "ok": True, "needs_key": True, "tool_count": None,
+                        "why": "인증 필요 — 키 없이는 도구 목록도 못 본다"}
+            ctype = ((r0.get("headers") or {}).get("content-type") or "").split(";")[0].strip()
+            return {**base, "ok": False,
+                    "why": (f"HTTP {r0.get('status')} — 인증 요구처럼 보이지만 MCP 응답이 아니다"
+                            f"(WWW-Authenticate 없음·JSON-RPC 본문 아님"
+                            f"{', ' + ctype if ctype else ''}). CDN·방화벽의 차단 페이지일 수 있어 "
+                            "서버가 살아 있는지 확인하지 못했다")}
         return {**base, "ok": False}
     t = _jsonrpc(sess["endpoint"], {"jsonrpc": "2.0", "id": 2, "method": "tools/list",
                                     "params": {}},

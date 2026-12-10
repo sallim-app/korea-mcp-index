@@ -283,9 +283,11 @@ def test_5xx_is_unverified_not_death(monkeypatch):
 
 
 def test_auth_wall_is_proof_of_life(monkeypatch):
-    """401/403은 **살아있음의 증거**다 — 키가 없어 도구 목록을 못 볼 뿐이다."""
+    """401/403은 **살아있음의 증거**다 — 키가 없어 도구 목록을 못 볼 뿐이다.
+    단 MCP 서버의 벽(WWW-Authenticate 또는 JSON-RPC 본문)일 때만 — 2026-12-11부터
+    표지 없는 401/403은 '확인 못 함'이다(tests/test_auth_wall_evidence.py)."""
     def handler(c):
-        raise http_error(c["url"], 401)
+        raise http_error(c["url"], 401, {"WWW-Authenticate": 'Bearer realm="mcp"'})
 
     install(monkeypatch, handler)
     out = measure.measure_remote("https://example.test/mcp")

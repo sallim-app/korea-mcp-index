@@ -1,0 +1,65 @@
+"""401/403이 MCP 서버의 인증 벽일 때만 '살아있음·인증 필요'로 친다 (2026-12-11 감사 F8).
+
+계기: `com.empresskorea/kbeauty-agent-commons`는 Cloudflare WAF의 HTML 'Access Restricted'
+403(WWW-Authenticate 없음·JSON-RPC 아님)을 줬는데 measure.py가 본문·헤더를 안 보고
+'살아있음 확인·인증 필요'로 게시했다. PROTOCOL의 live = 'MCP 응답을 실제로 받았다'.
+나머지 401/403 살아있음 39건은 WWW-Authenticate: Bearer resource_metadata 또는
+JSON-RPC -32001 본문이라 그대로 live여야 한다 — 양쪽을 다 고정한다.
+
+바깥을 두드리지 않는다 — 전송은 전부 목이다.
+"""
+import json
+import pathlib
+import sys
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+
+import measure  # noqa: E402
+from test_mcp_probe import http_error, install  # noqa: E402
+
+WAF_HTML = (b"<!DOCTYPE html><html><head><title>Access Restricted</title></head>"
+            b"<body><h1>Access Restricted</h1><p>Cloudflare Ray ID: 8f00</p></body></html>")
+
+
+@pytest.fixture(autouse=True)
+def _no_sleep(monkeypatch):
+    monkeypatch.setattr(measure.time, "sleep", lambda *_a: None)
+
+
+def test_waf_html_403_is_unverified_not_live(monkeypatch):
+    install(monkeypatch, lambda c: (_ for _ in ()).throw(
+        http_error(c["url"], 403, {"Content-Type": "text/html; charset=UTF-8"}, WAF_HTML)))
+    out = measure.measure_remote("https://empresskorea.example/kb-agent-network/mcp")
+    assert out["status"] == measure.UNVERIFIED, out
+    assert out["reachable"] is False
+    assert not out.get("needs_key")
+    assert "MCP 응답이 아니다" in out["why"] and "text/html" in out["why"]
+
+
+def test_bearer_resource_metadata_401_stays_live(monkeypatch):
+    hdr = {"WWW-Authenticate": 'Bearer resource_metadata="https://x.example/.well-known/'
+                               'oauth-protected-resource"', "Content-Type": "application/json"}
+    install(monkeypatch, lambda c: (_ for _ in ()).throw(
+        http_error(c["url"], 401, hdr, b'{"error":"invalid_token"}')))
+    out = measure.measure_remote("https://x.example/mcp")
+    assert out["status"] == measure.LIVE, out
+    assert out["needs_key"] is True
+
+
+def test_jsonrpc_32001_403_stays_live(monkeypatch):
+    body = json.dumps({"jsonrpc": "2.0", "id": 1,
+                       "error": {"code": -32001, "message": "Unauthorized"}}).encode()
+    install(monkeypatch, lambda c: (_ for _ in ()).throw(
+        http_error(c["url"], 403, {"Content-Type": "application/json"}, body)))
+    out = measure.measure_remote("https://y.example/mcp")
+    assert out["status"] == measure.LIVE, out
+    assert out["needs_key"] is True
+
+
+def test_protocol_logs_the_verdict_change():
+    p = (pathlib.Path(__file__).resolve().parent.parent / "PROTOCOL.md").read_text(encoding="utf-8")
+    rows = [ln for ln in p.split("## 개정 이력", 1)[1].splitlines() if ln.startswith("| 2026-12-11 |")]
+    assert any("WWW-Authenticate" in r and "2026-12-13" in r for r in rows)
