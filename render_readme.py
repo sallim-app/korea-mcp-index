@@ -55,6 +55,20 @@ STATUS_LABEL = {"live": "살아있음 확인", "unverified": "확인 못 함", "
 from measure import DNS_TRANSIENT_SIGNS, _down_evidence
 
 
+def protocol_revisions(path: str = "PROTOCOL.md") -> int:
+    """PROTOCOL.md 「개정 이력」 표에서 최초 고정 행을 뺀 개정 행 수.
+
+    종전엔 README·사이트가 '바꾼 적이 있으면 그 이력도 거기 있다 — 한 번 있다'를 손으로
+    박아 두었는데, 표는 그 뒤로 계속 늘었다(2026-12-11 감사 시점 13행). 횟수는 표에서 센다.
+    """
+    import pathlib
+    text = (pathlib.Path(__file__).resolve().parent / path).read_text(encoding="utf-8")
+    sec = text.split("## 개정 이력", 1)[1]
+    sec = re.split(r"\n#{2,3} ", sec, maxsplit=1)[0]
+    rows = [ln for ln in sec.splitlines() if re.match(r"\|\s*\d{4}-\d{2}-\d{2}\s*\|", ln)]
+    return sum(1 for ln in rows if "최초 고정" not in ln)
+
+
 def addr_registered(rec: dict, s0: dict | None = None) -> bool:
     """측정한 주소가 관리자가 등록한 주소인가(README 추정이 아니라).
 
@@ -544,8 +558,9 @@ def main() -> int:
       "안 없어진다 — 축을 하나 넣고 빼는 것만으로 등수는 바뀌고, 그 선택권을 쥔 쪽이 "
       "순위에 자기 제품을 올린 쪽이다. 그래서 이 문장을 각주가 아니라 소유 공시 바로 "
       "옆에 둔다. 무엇을 재기로 했는지는 결과를 보기 전에 "
-      "[신뢰 규약](PROTOCOL.md)에 고정해 두었고, 바꾼 적이 있으면 그 이력도 거기 있다 "
-      "— **한 번 있다.**")
+      "[신뢰 규약](PROTOCOL.md)에 고정해 두었고, 바꾼 이력도 전부 거기 있다 "
+      f"— **최초 고정 뒤 {protocol_revisions()}번 바꿨다**(개정 이력 표의 행 수, 결과를 본 뒤 "
+      "순위 방식을 바꾼 2026-08-19 개정 포함).")
     A("")
 
     # ── 한눈에 ──

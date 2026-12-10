@@ -45,6 +45,7 @@ from render_readme import (
     clip,
     dedupe_by_endpoint,
     disp,
+    protocol_revisions,
     q,
     status_of,
 )
@@ -1206,8 +1207,9 @@ def build_index(ctx) -> None:
       '안 없어진다 — 축을 하나 넣고 빼는 것만으로 등수는 바뀌고, 그 선택권을 쥔 쪽이 순위에 '
       '자기 제품을 올린 쪽이다. 그래서 이 문장을 각주가 아니라 소유 공시 바로 옆에 둔다. '
       '무엇을 재기로 했는지는 결과를 보기 전에 '
-      f'<a href="{REPO}/blob/main/PROTOCOL.md">신뢰 규약</a>에 고정해 두었고, 바꾼 적이 있으면 '
-      '그 이력도 거기 있다 — <strong>한 번 있다.</strong></p>')
+      f'<a href="{REPO}/blob/main/PROTOCOL.md">신뢰 규약</a>에 고정해 두었고, 바꾼 이력도 '
+      f'전부 거기 있다 — <strong>최초 고정 뒤 {protocol_revisions()}번 바꿨다</strong>(개정 이력 '
+      '표의 행 수, 결과를 본 뒤 순위 방식을 바꾼 2026-08-19 개정 포함).</p>')
 
     pg.w(*client_limits(ctx))
     pg.w(*dead_breakdown(ctx))
