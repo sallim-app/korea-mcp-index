@@ -28,7 +28,7 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"ok":false,"error":{"code":"UNAUTHORIZED","message":"This tool needs an API key. Get one free (200 credits) then reconnect with Authorization: Bearer kgt_live_... (or x-api-key).","get_key":"curl -X POST https://kr-groundtruth-mcp.vercel.app/v1/accounts -H 'content-type: application/json' -d '{\"email\":\"you@example.com\"}'","docs":"https://kr-groundtruth-mcp.vercel.app/llms.txt"}}
+{"ok":false,"error":{"code":"UNAUTHORIZED","message":"This tool needs an API key. Get one free (200 credits) then reconnect with Authorization: Bearer kgt_live_... (or x-api-key).","get_key":"curl -X POST https://kr-groundtruth-mcp.vercel.app/v1/accounts -H 'content-type: application/json' -d '{\"email\":\"[이메일]\"}'","docs":"https://kr-groundtruth-mcp.vercel.app/llms.txt"}}
 ```
 
 ---

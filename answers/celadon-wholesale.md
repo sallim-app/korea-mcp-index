@@ -31,7 +31,7 @@
 
 개별 상품으로는 APLB의 Ascorbyl Glucoside Peptide Ampoule Serum(세럼·앰플), APLB의 AHA BHA PHA Centella 라인(토너·미스트에센스) 등이 케이스당 60~200개까지 대량 판매 단위를 갖춘 것으로 보아 인기가 있을 것으로 예상되지만, 도구가 판매 통계를 제공하지 않으므로 추정일 뿐입니다.
 
-직접 판매량이나 인기 정보가 필요하시면 celadonbeauty.com 웹사이트를 방문하거나 hello@celadonbeauty.com으로 문의하시기 바랍니다.
+직접 판매량이나 인기 정보가 필요하시면 celadonbeauty.com 웹사이트를 방문하거나 [이메일] 문의하시기 바랍니다.
 
 ### 근거로 쓴 응답 발췌
 
@@ -92,7 +92,7 @@
 
 **주문 프로세스:**
 - 상품 선택 후 celadonbeauty.com에서 즉시 결제 (예약이 아니라 선결제)
-- 주문 후 6시간 이내 취소 가능 (이메일: hello@celadonbeauty.com)
+- 주문 후 6시간 이내 취소 가능 (이메일: [이메일])
 - 5 영업일 내 배송 (미국·캐나다 주소만)
 - $150 이상 주문 시 배송비 무료
 
@@ -105,10 +105,10 @@
   "url": "https://celadonbeauty.com/pages/wholesale-terms",
   "who_can_buy": "Any business or individual in the United States or Canada. No application or account is required.",
   "payment": "Full payment at checkout on celadonbeauty.com.",
-  "cancellation": "Orders can be cancelled within 6 hours of placing them by emailing hello@celadonbeauty.com; after that they cannot be cancelled or changed.",
+  "cancellation": "Orders can be cancelled within 6 hours of placing them by emailing [이메일]; after that they cannot be cancelled or changed.",
   "delivery": "Delivered within 5 business days after the cancellation window closes. US and Canadian addresses only.",
   "starter_kits": "Ready-made kits for spas (facial kit), salons (retail shelf) and barbershops (men's skincare), each over $150 so shipping is free",
-  "contact": "hello@celadonbeauty.com"
+  "contact": "[이메일]"
 }
 ```
 
@@ -192,7 +192,7 @@ VT: 26개 상품
 
 "case_packs": "Every product is sold by the case; the case size is shown per product."
 
-"cancellation": "Orders can be cancelled within 6 hours of placing them by emailing hello@celadonbeauty.com; after that they cannot be cancelled or changed."
+"cancellation": "Orders can be cancelled within 6 hours of placing them by emailing [이메일]; after that they cannot be cancelled or changed."
 
 "delivery": "Delivered within 5 business days after the cancellation window closes. US and Canadian addresses only. For Canadian orders Celadon pays Canadian import duties and GST/HST, so nothing is due on delivery."
 
@@ -319,7 +319,7 @@ Celadon의 도매 카탈로그에 현재 489개 상품이 있습니다. 판매�
 "pricing": "Prices are in USD and include import duties. Shipping to a US or Canadian address is free on wholesale orders of $150 or more; orders below $150 pay a flat $39.90 shipping fee.",
 "case_packs": "Every product is sold by the case; the case size is shown per product.",
 "payment": "Full payment at checkout on celadonbeauty.com.",
-"cancellation": "Orders can be cancelled within 6 hours of placing them by emailing hello@celadonbeauty.com; after that they cannot be cancelled or changed.",
+"cancellation": "Orders can be cancelled within 6 hours of placing them by emailing [이메일]; after that they cannot be cancelled or changed.",
 "delivery": "Delivered within 5 business days after the cancellation window closes. US and Canadian addresses only.",
 "starter_kits": "Ready-made kits for spas (facial kit), salons (retail shelf) and barbershops (men's skincare), each over $150 so shipping is free"
 ```

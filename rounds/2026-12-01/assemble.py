@@ -1,5 +1,8 @@
 import os,sys
-D='/tmp/mcpidx-1201'; A='/data/apps/mcp-index-kr/answers'
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0,ROOT)
+from privacy import mask  # 공개 저장소에 옮겨 적기 전 개인정보 패턴을 가린다(LICENSE 약속, 2026-12-11)
+D=os.environ.get('MCPIDX_ROUND_DIR','/tmp/mcpidx-1201'); A=os.environ.get('MCPIDX_ANSWERS_DIR',ROOT+'/answers')
 skip=set(open(D+'/skip.txt').read().split())
 why={'apick-business':'도구가 API 키를 요구해 키 없이는 답하지 않았다 — 1회차에서 멈췄다',
      'apick-finance':'두 질문에 맞는 도구가 목록에 없어 답변자가 도구를 부르지 않았다 — 1회차에서 멈췄다',
@@ -26,5 +29,5 @@ for l in open(D+'/names.tsv'):
         head=(f"# {name}\n\n> 2026-12-01 정규 월간 채점 회차 · 답변자 Haiku · 같은 질문을 서로 못 보는 독립 세션으로 "
               f"**{k}회** 물었다({'·'.join(map(str,rs))}회차). 호출 주소 `{url}`.{alias}\n")
     body="\n\n---\n\n".join(open(f'{D}/runs/{slug}/r{r}.md').read().strip() for r in rs)
-    open(f'{A}/{slug}.md','w').write(head+"\n\n---\n\n"+body+"\n"); n+=1
+    open(f'{A}/{slug}.md','w').write(mask(head+"\n\n---\n\n"+body+"\n")); n+=1
 print('wrote',n)

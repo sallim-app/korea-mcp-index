@@ -38,20 +38,13 @@ MAX_CALLS = 6          # 서버당(①재시도 2 + ④ + ②)
 PAUSE = 1.5
 NONSENSE = "존재하지않는항목ZZZ9999"
 PROBE_DIR = pathlib.Path("probes")
-# 발췌에서 지우는 것 — 경매·부동산 응답에 개인정보가 섞일 수 있다
-MASK = [(re.compile(r"01[016-9]-?\d{3,4}-?\d{4}"), "[전화]"),
-        (re.compile(r"\d{6}-?[1-4]\d{6}"), "[주민번호]"),
-        (re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), "[이메일]")]
+# 발췌에서 지우는 것 — 경매·부동산 응답에 개인정보가 섞일 수 있다. 정본은 privacy.py
+# (answers/를 만드는 회차 조립도 같은 함수를 쓴다).
+from privacy import MASK, mask  # noqa: E402,F401
 
 
 def slug(name: str) -> str:
     return hashlib.sha256(name.encode()).hexdigest()[:10]
-
-
-def mask(t: str) -> str:
-    for rx, rep in MASK:
-        t = rx.sub(rep, t)
-    return t
 
 
 def call(url: str, method: str, params: dict | None = None) -> dict:
