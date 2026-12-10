@@ -47,7 +47,7 @@ DOUBLE_EMPH = re.compile(r'\*{4,}')
 # 우리 결함으로 사망 선고를 한 셈이다. 어휘를 셋으로 가른다.
 #   live       살아있음 확인 — MCP 응답을 실제로 받았다
 #   unverified 확인 못 함   — 우리 호출로 확인이 안 됐다. **죽었다는 뜻이 아니다**
-#   down       죽음 확인    — 호스트가 없다는 직접 증거(DNS 미해결·연결 거부)가 있다
+#   down       죽음 확인    — 호스트가 없다는 직접 증거(DNS 미해결·연결 거부)가 있거나 운영자가 운영 종료를 공지했다
 # 라벨 정본은 measure.STATUS_LABEL이고 tests/test_mcp_probe.py가 둘이 어긋나면 실패한다.
 STATUS_LABEL = {"live": "살아있음 확인", "unverified": "확인 못 함", "down": "죽음 확인"}
 # '죽음 확인' 증거 판정은 measure._down_evidence 하나뿐이다 — 종전엔 신호 목록이 여기에
