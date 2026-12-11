@@ -235,3 +235,14 @@ def test_repeated_end_words_stay_linear():
     measure.retirement_notice("https://x.example/mcp", {"name": "x", "version": "1"}, instr,
                               today="2026-12-11")
     assert time.time() - t < 2
+
+
+def test_codex_round3_cases():
+    # 괄호 속 예고일은 제목 표지와 같은 토막이다.
+    assert _on({"name": "x", "title": "운영 종료 안내 (2099-01-01)", "version": "1"}, "") == "NOT_RETIRED"
+    # '[Moved]' 머리표만 있고 날짜는 예고문에 있으면 예고일을 읽는다.
+    assert _on({"name": "x", "version": "1"},
+               "[Moved]\nThis endpoint will be retired on 2099-01-01.") == "NOT_RETIRED"
+    # 미래형 'will move'의 날짜도 읽는다.
+    assert _on({"name": "x", "title": "Endpoint moved", "version": "1"},
+               "This endpoint will move on 2099-01-01.") == "NOT_RETIRED"

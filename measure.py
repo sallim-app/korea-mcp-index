@@ -645,7 +645,7 @@ def _strip_query(u: str) -> str:
 # 예고형까지 포함한 종료·이전 어휘 — 날짜를 **이 문장에 붙은 것만** 읽기 위한 연결용(판정용 아님).
 _END_WORDS = re.compile(r"운영\s*(?:을|이)?\s*(?:마(?:치|쳤|쳐|침|칩)|종료)|서비스\s*(?:를|가)?\s*종료|"
                         r"주소\s*(?:가|를)?\s*(?:이전|변경|바뀌)|\b(?:retir(?:e[sd]?|ing)|moved|decommission(?:ed|ing)?|shut(?:s|ting)?\s*down|"
-                        r"sunset|no\s+longer)", re.I)
+                        r"sunset|no\s+longer)|\bwill\s+(?:be\s+)?move\b|\bmoving\s+to\b", re.I)
 
 
 def _sentence_bounds(text: str) -> list[int]:
@@ -717,9 +717,10 @@ def retirement_notice(url: str, server_info: dict | None, instructions: str | No
     title = str(si.get("title") or "")
     version = str(si.get("version") or "")
     m = None
-    # 제목은 표지가 든 **토막**('·|,;()[]'·' - '로 나눈 것)의 날짜만 — '2025-01-02 출시 · 운영 종료 안내'의
-    # 출시일을 종료일로 읽지 않는다.
-    for seg in re.split(r"[·|,;()\[\]]|\s[-–—]\s", title):
+    # 제목은 표지가 든 **토막**('·|,;'·' - '로 나눈 것 — 괄호는 같은 토막)의 날짜만 —
+    # '2025-01-02 출시 · 운영 종료 안내'의 출시일을 종료일로 읽지 않고, '운영 종료 안내 (2099-01-01)'의
+    # 예고일은 읽는다.
+    for seg in re.split(r"[·|,;]|\s[-–—]\s", title):
         if TITLE_SIGNS.search(seg):
             m = _DATE.search(seg)
             if m:
@@ -727,13 +728,11 @@ def retirement_notice(url: str, server_info: dict | None, instructions: str | No
     if not m and (re.match(r"^(?:moved|retired)\b", version, re.I) or TITLE_SIGNS.search(version)):
         m = _DATE.search(version)
     if not m:
+        # 완료형 문장의 날짜가 먼저, 없으면 종료·이전 문장(예고형 포함)의 날짜 — '[Moved]' 머리표만
+        # 있고 날짜는 다음 줄 예고문에 있는 경우를 읽는다. _END_WORDS는 'move tool' 같은 업무 낱말을
+        # 받지 않으므로 날짜 없는 선언 뒤의 업무 문장 날짜로 종료를 무르지 않는다.
         b = _sentence_bounds(instr)
-        if RETIRE_SIGNS.search(instr):
-            # 완료형 선언이 있으면 그 문장의 날짜만 — 없으면 종료일 미상. 뒤따르는 업무 문장의
-            # 날짜('move 도구 2099-01-01 도입')로 이미 선언된 종료를 무르지 않는다.
-            m = _sentence_date(instr, RETIRE_SIGNS, b)
-        else:
-            m = _sentence_date(instr, _END_WORDS, b)
+        m = _sentence_date(instr, RETIRE_SIGNS, b) or _sentence_date(instr, _END_WORDS, b)
     on = None
     if m:
         try:
