@@ -181,3 +181,57 @@ def test_round3_edges():
                                   "운영을 마쳤습니다. 예제 https://github.com/a/korean-law-examples",
                                   today="2026-12-01")
     assert n["operator_repo"] is None
+
+
+# ── predeploy codex debt afc8a96c measure.py:644 (T-2026W50-66) ───────────────
+def _on(info, instr):
+    n = measure.retirement_notice("https://x.example/mcp", info, instr, today="2026-12-11")
+    return n["on"] if n else "NOT_RETIRED"
+
+
+def test_title_notice_reads_date_from_end_sentence_not_first_body_date():
+    # 출시일(과거)이 예고일(미래)보다 먼저 나와도 종료 문장의 날짜를 읽는다 → 예고는 종료가 아니다.
+    info = {"name": "x", "title": "운영 종료 안내", "version": "1"}
+    assert _on(info, "2025-01-01 출시했습니다. 이 서버는 2099-01-01에 운영을 종료합니다.") == "NOT_RETIRED"
+    assert _on(info, "Released 2025-01-01. Will be retired on 2099-01-01.") == "NOT_RETIRED"
+
+
+def test_marker_date_beats_unrelated_future_body_date():
+    # 제목·버전 자기표지의 지난 종료일이 본문의 다음 점검일(미래)보다 우선한다.
+    assert _on({"name": "x", "title": "운영 종료 안내 2026-11-17", "version": "1"},
+               "다음 점검일 2099-01-01 입니다.") == "2026-11-17"
+    assert _on({"name": "x", "version": "moved-2026.11.17"},
+               "Next maintenance 2099-01-01. [Moved] see the new address.") == "2026-11-17"
+
+
+def test_marker_future_date_is_still_a_notice_not_retirement():
+    assert _on({"name": "x", "version": "moved-2099-01-01"},
+               "[Moved] This endpoint was retired.") == "NOT_RETIRED"
+
+
+def test_korean_dotted_date_stays_in_its_sentence():
+    assert _on({"name": "x", "version": "1"},
+               "[안내] 이 주소는 2026. 11. 17. 운영을 마쳤습니다. 문의") == "2026-11-17"
+    assert _on({"name": "x", "version": "1"},
+               "v2 2099-01-02 배포. 이 주소는 2026-11-17 운영을 종료했습니다.") == "2026-11-17"
+
+
+def test_codex_round2_cases():
+    # 제목의 출시일 토막은 종료일이 아니다 → 본문의 미래 예고를 읽는다.
+    assert _on({"name": "x", "title": "2025-01-02 출시 · 운영 종료 안내", "version": "1"},
+               "2099-01-01에 운영을 종료합니다.") == "NOT_RETIRED"
+    # 점 날짜가 영문 문장을 끝맺으면 경계다.
+    assert _on({"name": "x", "title": "운영 종료 안내", "version": "1"},
+               "Released 2025. 1. 2. This endpoint will be retired on 2099-01-01.") == "NOT_RETIRED"
+    # 날짜 없는 완료형 선언 뒤의 업무 문장 날짜로 종료를 무르지 않는다.
+    assert _on({"name": "x", "version": "1"},
+               "This endpoint was retired. Use the move tool introduced on 2099-01-01.") is None
+
+
+def test_repeated_end_words_stay_linear():
+    import time
+    instr = "[Moved] 안내\n" + "운영을 종료 예정\n" * 20000
+    t = time.time()
+    measure.retirement_notice("https://x.example/mcp", {"name": "x", "version": "1"}, instr,
+                              today="2026-12-11")
+    assert time.time() - t < 2

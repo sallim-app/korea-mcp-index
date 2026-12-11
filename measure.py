@@ -29,6 +29,7 @@
 실행: python3 measure.py [--limit N]
 """
 import argparse
+import bisect
 import collections
 import http.client
 import ipaddress
@@ -643,32 +644,47 @@ def _strip_query(u: str) -> str:
 
 # 예고형까지 포함한 종료·이전 어휘 — 날짜를 **이 문장에 붙은 것만** 읽기 위한 연결용(판정용 아님).
 _END_WORDS = re.compile(r"운영\s*(?:을|이)?\s*(?:마(?:치|쳤|쳐|침|칩)|종료)|서비스\s*(?:를|가)?\s*종료|"
-                        r"주소\s*(?:가|를)?\s*(?:이전|변경|바뀌)|\b(?:retire|moved?|decommission|shut\s*down|"
-                        r"sunset|no\s+longer)\w*", re.I)
+                        r"주소\s*(?:가|를)?\s*(?:이전|변경|바뀌)|\b(?:retir(?:e[sd]?|ing)|moved|decommission(?:ed|ing)?|shut(?:s|ting)?\s*down|"
+                        r"sunset|no\s+longer)", re.I)
 
 
 def _sentence_bounds(text: str) -> list[int]:
-    """문장 경계 위치(다음 문장 시작) 목록 — 줄바꿈·'다.'·문장부호+공백.
+    """문장 경계 위치(다음 문장 시작) 목록(정렬) — 줄바꿈·'다.'·문장부호+공백.
 
-    '2026. 11. 17.'처럼 숫자 뒤의 점은 경계가 아니다(한국식 날짜). 단 '2026-11-17.'처럼
-    하이픈·빗금 날짜를 끝맺는 점은 경계다.
+    숫자 뒤의 점은 보통 경계가 아니다('2026. 11. 17. 운영을' — 한국식 날짜 중간·끝). 다만 온전한
+    날짜를 끝맺는 점은 경계다: 하이픈·빗금 날짜('2026-11-17.') 뒤, 또는 점 날짜('2025. 1. 2.')
+    뒤에 영문 대문자로 새 문장이 시작될 때.
     """
     out = [i + 1 for i, ch in enumerate(text) if ch == "\n"]
     out += [x.end() for x in re.finditer(r"다\.", text)]
     for x in re.finditer(r"[.!?]\s+", text):
-        head = text[:x.start()]
-        if re.search(r"\d\s*$", head) and not re.search(r"\d{4}[-/]\d{1,2}[-/]\d{1,2}$", head):
-            continue
+        head = text[max(0, x.start() - 16):x.start()]
+        if re.search(r"\d\s*$", head):
+            dashed = re.search(r"\d{4}[-/]\d{1,2}[-/]\d{1,2}$", head)
+            dotted = (re.search(r"\d{4}\.\s*\d{1,2}\.\s*\d{1,2}$", head)
+                      and re.match(r"[A-Z]", text[x.end():x.end() + 1]))
+            if not (dashed or dotted):
+                continue
         out.append(x.end())
     return sorted(set(out))
 
 
-def _sentence_date(text: str, pat: re.Pattern):
-    """`pat`이 걸린 문장들을 앞에서부터 보며 그 문장 안의 첫 날짜 매치를 돌려준다(없으면 None)."""
-    bounds = _sentence_bounds(text)
+def _sentence_date(text: str, pat: re.Pattern, bounds: list[int] | None = None):
+    """`pat`이 걸린 문장들을 앞에서부터 보며 그 문장 안의 첫 날짜 매치를 돌려준다(없으면 None).
+
+    같은 문장의 매치는 한 번만 본다 — 원격 안내문이 표현을 반복해도 선형으로 끝난다.
+    """
+    if bounds is None:
+        bounds = _sentence_bounds(text)
+    seen = set()
     for sig in pat.finditer(text):
-        st = max([b for b in bounds if b <= sig.start()] or [0])
-        en = min([b for b in bounds if b > sig.end()] or [len(text)])
+        i = bisect.bisect_right(bounds, sig.start())
+        if i in seen:
+            continue
+        seen.add(i)
+        st = bounds[i - 1] if i else 0
+        j = bisect.bisect_right(bounds, sig.end())
+        en = bounds[j] if j < len(bounds) else len(text)
         m = _DATE.search(text, st, en)
         if m:
             return m
@@ -701,12 +717,23 @@ def retirement_notice(url: str, server_info: dict | None, instructions: str | No
     title = str(si.get("title") or "")
     version = str(si.get("version") or "")
     m = None
-    if TITLE_SIGNS.search(title):
-        m = _DATE.search(title)
+    # 제목은 표지가 든 **토막**('·|,;()[]'·' - '로 나눈 것)의 날짜만 — '2025-01-02 출시 · 운영 종료 안내'의
+    # 출시일을 종료일로 읽지 않는다.
+    for seg in re.split(r"[·|,;()\[\]]|\s[-–—]\s", title):
+        if TITLE_SIGNS.search(seg):
+            m = _DATE.search(seg)
+            if m:
+                break
     if not m and (re.match(r"^(?:moved|retired)\b", version, re.I) or TITLE_SIGNS.search(version)):
         m = _DATE.search(version)
     if not m:
-        m = _sentence_date(instr, RETIRE_SIGNS) or _sentence_date(instr, _END_WORDS)
+        b = _sentence_bounds(instr)
+        if RETIRE_SIGNS.search(instr):
+            # 완료형 선언이 있으면 그 문장의 날짜만 — 없으면 종료일 미상. 뒤따르는 업무 문장의
+            # 날짜('move 도구 2099-01-01 도입')로 이미 선언된 종료를 무르지 않는다.
+            m = _sentence_date(instr, RETIRE_SIGNS, b)
+        else:
+            m = _sentence_date(instr, _END_WORDS, b)
     on = None
     if m:
         try:
