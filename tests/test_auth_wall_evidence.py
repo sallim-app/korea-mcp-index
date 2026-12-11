@@ -156,3 +156,12 @@ def test_bearer_inside_basic_param_is_not_bearer_challenge(monkeypatch):
     out = measure.measure_remote("https://proxy.example/mcp")
     assert out["status"] == measure.UNVERIFIED, out
     assert "WWW-Authenticate 없음" not in out["why"] and "Basic" in out["why"], out["why"]
+
+
+def test_quoted_comma_and_odd_scheme_text():
+    """따옴표 안 쉼표를 도전 구분자로 읽지 않고, 방식명은 토큰 문법일 때만 공개 문구에 옮긴다(predeploy codex 2026-12-11)."""
+    assert measure.mcp_auth_wall({"headers": {"www-authenticate": 'Basic realm="Proxy, Bearer login"'},
+                                  "raw": ""}) is False
+    assert "Basic" in measure._auth_hdr_desc({"headers": {"www-authenticate": ', Basic realm="Proxy"'}})
+    odd = measure._auth_hdr_desc({"headers": {"www-authenticate": "<b>x</b>"}})
+    assert "<b>" not in odd and "Bearer 도전이 아님" in odd

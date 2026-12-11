@@ -193,3 +193,12 @@ def test_classify_reads_only_what_the_grader_asserted():
     # '인증·결제' 상투구만으로는 결제로 옮기지 않는다(키 서버를 결제로 오분류하지 않는다)
     assert c("키 없이 불러 도구가 인증·결제를 요구했다. 모든 도구가 UNAUTHORIZED였다.",
              "x") == "credential_required"
+
+
+def test_html_403_after_handshake_is_not_credential_required():
+    """측정이 인증 벽이 아니라고 판정한 403(needs_key=False)을 HTTP 상태만으로 '키 필요'라 분류하지 않는다
+    (predeploy codex 2026-12-11 unranked.py:252). 판정 칸이 없는 옛 측정은 종전대로 상태로 본다."""
+    j = unranked.Judging(ROOT)
+    assert j.reason("x/y", "unmeasurable", {"http": 403, "needs_key": False}, "부동산")[0] == "no_tools"
+    assert j.reason("x/y", "unmeasurable", {"http": 403, "needs_key": True}, "부동산")[0] == "credential_required"
+    assert j.reason("x/y", "unmeasurable", {"http": 403}, "부동산")[0] == "credential_required"

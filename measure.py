@@ -315,6 +315,13 @@ def _tools_from(raw: str) -> list | None:
 
 
 _BEARER_SCHEME = re.compile(r'(?:^|,)\s*bearer(?:\s|,|$)', re.I)
+_QUOTED = re.compile(r'"(?:[^"\\]|\\.)*"')
+_AUTH_TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9!#$%&'*+.^_`|~-]{0,19}")
+
+
+def _unquote_challenges(h: str) -> str:
+    """따옴표 값을 비워 둔다 — `realm="Proxy, Bearer login"`의 쉼표·낱말을 도전 구분자로 읽지 않게."""
+    return _QUOTED.sub('""', h or "")
 
 
 def _auth_hdr_desc(r: dict) -> str:
@@ -322,8 +329,10 @@ def _auth_hdr_desc(r: dict) -> str:
     h = ((r.get("headers") or {}).get("www-authenticate") or "").strip()
     if not h:
         return "WWW-Authenticate 없음"
-    scheme = h.split(None, 1)[0].split(",")[0][:20]
-    return f"WWW-Authenticate가 Bearer가 아닌 {scheme} 방식"
+    # 방식명은 토큰 문법(RFC 9110 token)에 맞을 때만 옮긴다 — 서버가 보낸 임의 문자열을 공개 문구에 싣지 않는다.
+    m = _AUTH_TOKEN.match(_unquote_challenges(h).lstrip(" ,\t"))
+    return (f"WWW-Authenticate가 Bearer가 아닌 {m.group(0)} 방식" if m
+            else "WWW-Authenticate가 Bearer 도전이 아님")
 
 
 def mcp_auth_wall(r: dict) -> bool:
@@ -341,7 +350,7 @@ def mcp_auth_wall(r: dict) -> bool:
     # `Basic realm=…`은 MCP 서버가 응답했다는 표지가 아니다(predeploy codex 2026-12-11).
     # 인증 **방식** 자리만 본다 — 헤더 맨 앞이나 쉼표 뒤의 첫 낱말. 매개변수 값 속 낱말
     # (`Basic realm="Bearer Proxy"`)을 Bearer 도전으로 읽지 않는다(predeploy codex debt afc8a96c).
-    if _BEARER_SCHEME.search((r.get("headers") or {}).get("www-authenticate") or ""):
+    if _BEARER_SCHEME.search(_unquote_challenges((r.get("headers") or {}).get("www-authenticate") or "")):
         return True
     for d in _rpc_messages(r.get("raw") or ""):
         # 일반 HTTP API의 `{"error":{"code":401}}`는 JSON-RPC가 아니다 — `jsonrpc: "2.0"`이나

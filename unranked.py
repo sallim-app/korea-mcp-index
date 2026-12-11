@@ -249,7 +249,9 @@ class Judging:
                 return ("payment_required", "키 없이 부르자 HTTP 402와 결제 요구 본문으로 도구 목록을 "
                         "받지 못했다 — 우리는 결제·키 없이 재므로 비교할 값이 없다(서버 결함 판정 "
                         "아님).", "measured.json")
-            if http in (401, 403) or rm.get("needs_key"):
+            # 측정이 인증 벽이 아니라고 판정했으면(needs_key=False — 앞단 차단 페이지 등) HTTP 상태만으로
+            # 키 필요라 분류하지 않는다(predeploy codex 2026-12-11). 판정 칸이 없는 옛 측정만 상태로 본다.
+            if rm.get("needs_key") or (http in (401, 403) and "needs_key" not in rm):
                 return ("credential_required",
                         f"키 없이 부르자 {('HTTP ' + str(http)) if http else '인증 요구'}로 도구 "
                         "목록을 보지 못했다 — 우리는 키 없이 재므로 비교할 값이 없다(서버 결함 "
