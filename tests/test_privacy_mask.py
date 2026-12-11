@@ -28,7 +28,7 @@ def test_answers_have_no_mobile_numbers():
 
 
 def test_mask_hides_phone_but_not_long_numbers():
-    assert privacy.mask("홍길동 010-1234-5678") == "홍길동 [전화]"
+    assert privacy.mask("010-1234-5678") == "[전화]"
     assert privacy.mask("01098765432") == "[전화]"
     # 시가총액·밀리초 타임스탬프 한가운데를 전화번호로 잘라 먹지 않는다
     for n in ("142019702931000", "1783382400000", "2280081850368"):
@@ -54,4 +54,54 @@ def test_assemble_paths_go_through_mask(tmp_path):
         r = subprocess.run([sys.executable, str(script)], env=env, capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
         text = (out / "srv.md").read_text()
-        assert "이순신 [전화]" in text and not PHONE.search(text), script
+        assert "[성명] [전화]" in text and "이순신" not in text and not PHONE.search(text), script
+
+
+# ── 연락처 문맥의 성명(2026-12-11 · T-2026W50-64) ─────────────────────────────
+# 계기: 번호만 가려 answers/golftop-booking.md에 '담당 매니저 전화 — <실명> [전화]' 5줄이 공개 main에 남았다.
+
+
+def test_mask_hides_name_next_to_contact():
+    assert privacy.mask("예약: 담당 매니저 전화 — 이순신 010-9876-5432") == "예약: 담당 매니저 전화 — [성명] [전화]"
+    assert privacy.mask("김민수 매니저 010-1111-2222") == "[성명] 매니저 [전화]"
+    assert privacy.mask("담당자: 홍길동(010-1234-5678)") == "담당자: [성명]([전화])"
+    assert privacy.mask("문의 010-1234-5678 (강감찬)") == "문의 [전화] ([성명])"
+    assert privacy.mask("남궁민수: a@b.kr") == "[성명]: [이메일]"
+    # 이미 번호가 가려진 파일에 재적용해도 성명을 잡는다(멱등)
+    assert privacy.mask("전화 — 이순신 [전화]") == "전화 — [성명] [전화]"
+    assert privacy.mask(privacy.mask("이순신 010-9876-5432")) == "[성명] [전화]"
+    # predeploy codex 지적(2026-12-11): 붙여 쓴 호칭·마크다운 강조·연락처 뒤 콜론
+    assert privacy.mask("홍길동매니저 010-1234-5678") == "[성명]매니저 [전화]"
+    assert privacy.mask("**홍길동**: 010-1234-5678") == "**[성명]**: [전화]"
+    assert privacy.mask("010-1234-5678: 홍길동") == "[전화]: [성명]"
+    assert privacy.mask("담당자 김민수\n010-1234-5678") == "담당자 [성명]\n[전화]"   # 이름·번호가 연속된 두 줄
+    assert privacy.mask("- 담당: 김민수\n- 전화: 010-1234-5678") == "- 담당: [성명]\n- 전화: [전화]"
+    assert privacy.mask("김청 010-1234-5678") == "[성명] [전화]"
+    assert privacy.mask("김민역 010-1234-5678") == "[성명] [전화]"
+    assert privacy.mask("(010-1234-5678) 홍길동") == "([전화]) [성명]"
+    assert privacy.mask("전화 010-1234-5678 홍길동매니저") == "전화 [전화] [성명]매니저"
+    assert privacy.mask("홍길동\n-- 전화: 010-1234-5678") == "[성명]\n-- 전화: [전화]"   # 2자 실명은 장소 접미사 규칙에 안 걸린다
+
+
+def test_mask_keeps_non_name_words_and_distant_names():
+    for s in ("고객센터 010-1234-5678", "대표 010-1234-5678", "문의는 a@b.kr 로",
+              "연락처로 010-1234-5678", "[전화] 문의 바랍니다",
+              "서울 010-1234-5678", "강남점 010-1234-5678", "평일 010-1234-5678",
+              "시청 010-1234-5678", "안양시청 010-1234-5678", "예약 마감 010-1234-5678", "전화: 010-1234-5678\n* 강수량 10mm"):   # 줄바꿈 너머 항목은 안 가린다
+        assert "[성명]" not in privacy.mask(s), s
+    # 연락처와 떨어진 이름(뉴스 제목의 공인 등)은 그대로
+    t = '"김민석 이겼지만…" 정청래 뒤끝에 박지원'
+    assert privacy.mask(t) == t
+    # 구분자 정규식이 긴 공백에서 역추적 폭주하지 않는다(predeploy codex 2026-12-11)
+    import time
+    t0 = time.perf_counter()
+    privacy.mask("홍길동" + " " * 20000 + "끝")
+    assert time.perf_counter() - t0 < 1.0
+    assert privacy.mask(t) == t
+
+
+def test_answers_have_no_name_next_to_masked_contact():
+    """answers/ 전체에 mask()를 다시 걸어도 바뀌는 게 없어야 한다 — 성명 규칙 이후 재적용 누락 감지."""
+    changed = [str(f.relative_to(ROOT)) for f in sorted((ROOT / "answers").rglob("*.md"))
+               if privacy.mask(t := f.read_text(encoding="utf-8")) != t]
+    assert not changed, f"answers/에 마스킹 미적용 파일: {changed[:5]}"
