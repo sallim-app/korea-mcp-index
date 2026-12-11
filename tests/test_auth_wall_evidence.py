@@ -140,3 +140,19 @@ def test_version_date_does_not_override_future_body_date():
 def test_retired_why_without_tool_list_does_not_claim_list():
     assert "도구 목록은 오지만" not in measure.retired_why({"on": "2026-11-17"}, listed=False)
     assert "도구 목록은 오지만" in measure.retired_why({"on": "2026-11-17"})
+
+
+def test_bearer_inside_basic_param_is_not_bearer_challenge(monkeypatch):
+    """`Basic realm="Bearer Proxy"`의 매개변수 속 낱말을 Bearer 도전으로 읽지 않고, 헤더가 있으면
+    '없음'이라 쓰지 않는다(predeploy codex debt afc8a96c — measure.py:330·392)."""
+    basic = {"status": 403, "headers": {"www-authenticate": 'Basic realm="Bearer Proxy"'}, "raw": "<html></html>"}
+    assert measure.mcp_auth_wall(basic) is False
+    assert measure.mcp_auth_wall({"headers": {"www-authenticate": 'Basic realm="x", Bearer error="y"'},
+                                  "raw": ""}) is True
+    assert measure.mcp_auth_wall({"headers": {"www-authenticate": "bearer"}, "raw": ""}) is True
+    install(monkeypatch, lambda c: (_ for _ in ()).throw(
+        http_error(c["url"], 403, {"Content-Type": "text/html", "WWW-Authenticate": 'Basic realm="Bearer Proxy"'},
+                   WAF_HTML)))
+    out = measure.measure_remote("https://proxy.example/mcp")
+    assert out["status"] == measure.UNVERIFIED, out
+    assert "WWW-Authenticate 없음" not in out["why"] and "Basic" in out["why"], out["why"]

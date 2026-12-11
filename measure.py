@@ -314,6 +314,18 @@ def _tools_from(raw: str) -> list | None:
     return None
 
 
+_BEARER_SCHEME = re.compile(r'(?:^|,)\s*bearer(?:\s|,|$)', re.I)
+
+
+def _auth_hdr_desc(r: dict) -> str:
+    """MCP 인증 벽이 아니라고 본 응답의 헤더 사정을 사실대로 — 헤더가 있는데 '없음'이라 쓰지 않는다."""
+    h = ((r.get("headers") or {}).get("www-authenticate") or "").strip()
+    if not h:
+        return "WWW-Authenticate 없음"
+    scheme = h.split(None, 1)[0].split(",")[0][:20]
+    return f"WWW-Authenticate가 Bearer가 아닌 {scheme} 방식"
+
+
 def mcp_auth_wall(r: dict) -> bool:
     """401/403이 **MCP 서버의 인증 벽**인가, 앞단(CDN·WAF)의 차단 페이지인가.
 
@@ -327,7 +339,9 @@ def mcp_auth_wall(r: dict) -> bool:
     """
     # 헤더는 **Bearer** 도전만 센다 — MCP 인가 규격이 쓰는 방식이고, 앞단 프록시의
     # `Basic realm=…`은 MCP 서버가 응답했다는 표지가 아니다(predeploy codex 2026-12-11).
-    if re.search(r"\bbearer\b", (r.get("headers") or {}).get("www-authenticate") or "", re.I):
+    # 인증 **방식** 자리만 본다 — 헤더 맨 앞이나 쉼표 뒤의 첫 낱말. 매개변수 값 속 낱말
+    # (`Basic realm="Bearer Proxy"`)을 Bearer 도전으로 읽지 않는다(predeploy codex debt afc8a96c).
+    if _BEARER_SCHEME.search((r.get("headers") or {}).get("www-authenticate") or ""):
         return True
     for d in _rpc_messages(r.get("raw") or ""):
         # 일반 HTTP API의 `{"error":{"code":401}}`는 JSON-RPC가 아니다 — `jsonrpc: "2.0"`이나
@@ -389,7 +403,7 @@ def _probe_streamable(url: str) -> dict:
             ctype = ((r0.get("headers") or {}).get("content-type") or "").split(";")[0].strip()
             return {**base, "ok": False,
                     "why": (f"HTTP {r0.get('status')} — 인증 요구처럼 보이지만 MCP 응답이 아니다"
-                            f"(WWW-Authenticate 없음·JSON-RPC 본문 아님"
+                            f"({_auth_hdr_desc(r0)}·JSON-RPC 본문 아님"
                             f"{', ' + ctype if ctype else ''}). CDN·방화벽의 차단 페이지일 수 있어 "
                             "서버가 살아 있는지 확인하지 못했다")}
         return {**base, "ok": False}
@@ -407,7 +421,7 @@ def _probe_streamable(url: str) -> dict:
         # 아니면(앞단 차단 페이지 등) '키가 필요하다'고 단정하지 않는다(predeploy codex).
         return {**base, "ok": True, "needs_key": False, "tool_count": None,
                 "why": (f"initialize는 됐는데 tools/list가 MCP 응답이 아닌 HTTP {t.get('status')}"
-                        "(WWW-Authenticate·JSON-RPC 본문 없음)를 받았다 — 도구 수·키 필요 여부 미확인")}
+                        f"({_auth_hdr_desc(t)}·JSON-RPC 본문 없음)를 받았다 — 도구 수·키 필요 여부 미확인")}
     tools = _tools_from(t.get("raw") or "") if t.get("status") == 200 else None
     if tools is None:
         # **핸드셰이크가 됐다는 것만으로 이미 살아있음이 확인됐다.** 도구 목록을 못 얻은 것은
