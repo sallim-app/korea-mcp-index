@@ -641,6 +641,40 @@ def _strip_query(u: str) -> str:
         return ""
 
 
+# 예고형까지 포함한 종료·이전 어휘 — 날짜를 **이 문장에 붙은 것만** 읽기 위한 연결용(판정용 아님).
+_END_WORDS = re.compile(r"운영\s*(?:을|이)?\s*(?:마(?:치|쳤|쳐|침|칩)|종료)|서비스\s*(?:를|가)?\s*종료|"
+                        r"주소\s*(?:가|를)?\s*(?:이전|변경|바뀌)|\b(?:retire|moved?|decommission|shut\s*down|"
+                        r"sunset|no\s+longer)\w*", re.I)
+
+
+def _sentence_bounds(text: str) -> list[int]:
+    """문장 경계 위치(다음 문장 시작) 목록 — 줄바꿈·'다.'·문장부호+공백.
+
+    '2026. 11. 17.'처럼 숫자 뒤의 점은 경계가 아니다(한국식 날짜). 단 '2026-11-17.'처럼
+    하이픈·빗금 날짜를 끝맺는 점은 경계다.
+    """
+    out = [i + 1 for i, ch in enumerate(text) if ch == "\n"]
+    out += [x.end() for x in re.finditer(r"다\.", text)]
+    for x in re.finditer(r"[.!?]\s+", text):
+        head = text[:x.start()]
+        if re.search(r"\d\s*$", head) and not re.search(r"\d{4}[-/]\d{1,2}[-/]\d{1,2}$", head):
+            continue
+        out.append(x.end())
+    return sorted(set(out))
+
+
+def _sentence_date(text: str, pat: re.Pattern):
+    """`pat`이 걸린 문장들을 앞에서부터 보며 그 문장 안의 첫 날짜 매치를 돌려준다(없으면 None)."""
+    bounds = _sentence_bounds(text)
+    for sig in pat.finditer(text):
+        st = max([b for b in bounds if b <= sig.start()] or [0])
+        en = min([b for b in bounds if b > sig.end()] or [len(text)])
+        m = _DATE.search(text, st, en)
+        if m:
+            return m
+    return None
+
+
 def retirement_notice(url: str, server_info: dict | None, instructions: str | None,
                       today: str | None = None) -> dict | None:
     """서버가 **스스로** 이 주소의 운영 종료·이전을 알렸으면 그 내용을, 아니면 None.
@@ -657,18 +691,22 @@ def retirement_notice(url: str, server_info: dict | None, instructions: str | No
             or re.match(r"^(?:moved|retired)\b", str(si.get("version") or ""), re.I)):
         return None
     full = f"{title_ver} {instr}"
-    # 종료일은 **종료 문구가 있는 문장**의 날짜만 쓴다 — 앞선 버전 날짜를 종료일로 읽지 않는다.
-    sig = RETIRE_SIGNS.search(instr)
-    if sig:
-        # 문장 경계는 줄바꿈·'다.'만 — '2026. 11. 17.'의 점은 경계가 아니다.
-        st = max(instr.rfind(c, 0, sig.start()) for c in ("\n", "다.")) + 1
-        en = min([x for x in (instr.find(c, sig.end()) for c in ("\n", "다.")) if x >= 0]
-                 or [len(instr)])
-        m = _DATE.search(instr[st:en + 1])
-    else:
-        # 완료형 문구 없이 제목 표지만 있으면 본문 날짜를 먼저 본다 — '2099-01-01에 운영을
-        # 종료합니다' 같은 예고를 즉시 종료로 읽지 않게, 버전 문자열의 날짜보다 앞세운다(predeploy codex).
-        m = _DATE.search(instr) or _DATE.search(title_ver)
+    # 종료일 우선순위(predeploy codex debt afc8a96c measure.py:644):
+    # ① serverInfo **자기표지에 붙은 날짜** — title이 '이전/종료 안내'면 title의 날짜, version이
+    #    'moved-…'/'retired-…'면 version의 날짜. 본문에 '다음 점검일' 같은 다른 날짜가 먼저 나와도
+    #    표지 날짜를 이긴다. 표지가 없는 버전 문자열('2026.12.01')의 날짜는 종료일이 아니다.
+    # ② 완료형 종료 문구가 있는 **문장**의 날짜.
+    # ③ 완료형이 없으면 **종료·이전을 말하는 문장**(예고형 포함)의 날짜 — 본문 첫 날짜(출시일 등)를
+    #    종료일로 읽지 않는다. 그런 문장에 날짜가 없으면 종료일 미상(None)으로 둔다.
+    title = str(si.get("title") or "")
+    version = str(si.get("version") or "")
+    m = None
+    if TITLE_SIGNS.search(title):
+        m = _DATE.search(title)
+    if not m and (re.match(r"^(?:moved|retired)\b", version, re.I) or TITLE_SIGNS.search(version)):
+        m = _DATE.search(version)
+    if not m:
+        m = _sentence_date(instr, RETIRE_SIGNS) or _sentence_date(instr, _END_WORDS)
     on = None
     if m:
         try:
