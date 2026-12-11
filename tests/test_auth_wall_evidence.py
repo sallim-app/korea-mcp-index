@@ -165,3 +165,10 @@ def test_quoted_comma_and_odd_scheme_text():
     assert "Basic" in measure._auth_hdr_desc({"headers": {"www-authenticate": ', Basic realm="Proxy"'}})
     odd = measure._auth_hdr_desc({"headers": {"www-authenticate": "<b>x</b>"}})
     assert "<b>" not in odd and "Bearer 도전이 아님" in odd
+
+
+def test_scheme_name_is_ours_not_servers():
+    """방식명은 알려진 방식일 때만 우리 표기로 — 서버 문자열(`ProxyBlocked/invalid`·긴 값)을 복사하지 않는다."""
+    for h in ("ProxyBlocked/invalid", "X" * 40, "Basic/evil"):
+        assert measure._auth_hdr_desc({"headers": {"www-authenticate": h}}) == "WWW-Authenticate가 Bearer 도전이 아님"
+    assert measure._auth_hdr_desc({"headers": {"www-authenticate": 'digest realm="a"'}}).endswith("Digest 방식")

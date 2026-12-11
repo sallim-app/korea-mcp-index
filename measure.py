@@ -316,6 +316,7 @@ def _tools_from(raw: str) -> list | None:
 
 _BEARER_SCHEME = re.compile(r'(?:^|,)\s*bearer(?:\s|,|$)', re.I)
 _QUOTED = re.compile(r'"(?:[^"\\]|\\.)*"')
+_KNOWN_SCHEMES = {k.lower(): k for k in ("Basic", "Digest", "Negotiate", "NTLM", "HOBA", "Mutual", "AWS4-HMAC-SHA256")}
 _AUTH_TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9!#$%&'*+.^_`|~-]{0,19}")
 
 
@@ -329,10 +330,13 @@ def _auth_hdr_desc(r: dict) -> str:
     h = ((r.get("headers") or {}).get("www-authenticate") or "").strip()
     if not h:
         return "WWW-Authenticate 없음"
-    # 방식명은 토큰 문법(RFC 9110 token)에 맞을 때만 옮긴다 — 서버가 보낸 임의 문자열을 공개 문구에 싣지 않는다.
+    # 방식명은 **알려진 방식일 때만** 우리 표기로 옮긴다 — 서버가 보낸 문자열을 공개 문구에 복사하지 않는다(predeploy codex).
     m = _AUTH_TOKEN.match(_unquote_challenges(h).lstrip(" ,\t"))
-    return (f"WWW-Authenticate가 Bearer가 아닌 {m.group(0)} 방식" if m
-            else "WWW-Authenticate가 Bearer 도전이 아님")
+    name = _KNOWN_SCHEMES.get(m.group(0).lower()) if m and len(m.group(0)) < 20 else None
+    rest = _unquote_challenges(h).lstrip(" ,\t")[len(m.group(0)):] if m else ""
+    if name and (not rest or rest[0] in " \t,"):
+        return f"WWW-Authenticate가 Bearer가 아닌 {name} 방식"
+    return "WWW-Authenticate가 Bearer 도전이 아님"
 
 
 def mcp_auth_wall(r: dict) -> bool:
