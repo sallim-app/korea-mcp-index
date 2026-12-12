@@ -243,6 +243,32 @@ def test_codex_round3_cases():
     # '[Moved]' 머리표만 있고 날짜는 예고문에 있으면 예고일을 읽는다.
     assert _on({"name": "x", "version": "1"},
                "[Moved]\nThis endpoint will be retired on 2099-01-01.") == "NOT_RETIRED"
+    # 표지가 뒤에 붙은 version('2026-11-17 (retired notice)')의 날짜는 제목 예고일을 못 이긴다.
+    assert _on({"name": "x", "title": "운영 종료 안내 (2099-01-01)",
+                "version": "2026-11-17 (retired notice)"}, "") == "NOT_RETIRED"
+    # 300자 뒤의 날짜 없는 완료형 선언도 다른 주소의 예고일로 무르지 않는다.
+    assert _on({"name": "x", "version": "1"},
+               "[Moved]\n" + "설명 " * 200 + "\nThis endpoint has been retired.\n"
+               "The replacement endpoint will move on 2099-01-01.") is None
     # 미래형 'will move'의 날짜도 읽는다.
     assert _on({"name": "x", "title": "Endpoint moved", "version": "1"},
                "This endpoint will move on 2099-01-01.") == "NOT_RETIRED"
+
+
+def test_codex_round4_cases():
+    # version 자기표지 날짜가 제목 괄호 속 출시일보다 먼저다(predeploy codex 61b14096 :723).
+    assert _on({"name": "x", "title": "MCP (2099-01-01 출시) 운영 종료 안내",
+                "version": "retired-2026-11-17"}, "") == "2026-11-17"
+    # 날짜 없는 완료형 선언은 다른 주소의 예고일로 무르지 않는다(:735) — 종료, 날짜 미상.
+    assert _on({"name": "x", "version": "1"},
+               "This endpoint has been retired.\nThe replacement endpoint will move on 2099-01-01.") is None
+    # 머리표 '[Moved]'만 있으면 종전대로 예고문 날짜를 읽는다(3회차 회귀 유지).
+    assert _on({"name": "x", "version": "1"},
+               "[Moved]\nThis endpoint will be retired on 2099-01-01.") == "NOT_RETIRED"
+    # 다른 주소를 주어로 한 날짜 없는 완료형은 이 주소의 예고일을 막지 않는다(4회차 :747).
+    assert _on({"name": "x", "title": "운영 종료 안내", "version": "1"},
+               "This endpoint will be retired on 2099-01-01.\n" + "설명 " * 200 +
+               "\nThe legacy endpoint has been retired.") == "NOT_RETIRED"
+    # 'The endpoint has been retired.'는 이 주소의 선언이다(5회차 :753).
+    assert _on({"name": "x", "version": "1"},
+               "The endpoint has been retired.\nThe replacement will be retired on 2099-01-01.") is None

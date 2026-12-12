@@ -78,6 +78,11 @@ def test_mask_hides_name_next_to_contact():
     assert privacy.mask("- 담당: 김민수\n- 전화: 010-1234-5678") == "- 담당: [성명]\n- 전화: [전화]"
     assert privacy.mask("김청 010-1234-5678") == "[성명] [전화]"
     assert privacy.mask("김민역 010-1234-5678") == "[성명] [전화]"
+    # predeploy codex 61b14096: 조사를 떼면 제외어가 되는 실명('이상은'→'이상')도 가린다
+    assert privacy.mask("이상은 010-1234-5678") == "[성명] [전화]"
+    assert privacy.mask("이상은: a@b.kr") == "[성명]: [이메일]"
+    # predeploy codex 05ddcaf5: 이름과 '전화번호' 표지가 연속된 두 줄
+    assert privacy.mask("담당자 김민수\n전화번호 010-1234-5678") == "담당자 [성명]\n전화번호 [전화]"
     assert privacy.mask("(010-1234-5678) 홍길동") == "([전화]) [성명]"
     assert privacy.mask("전화 010-1234-5678 홍길동매니저") == "전화 [전화] [성명]매니저"
     assert privacy.mask("홍길동\n-- 전화: 010-1234-5678") == "[성명]\n-- 전화: [전화]"   # 2자 실명은 장소 접미사 규칙에 안 걸린다
@@ -87,7 +92,8 @@ def test_mask_keeps_non_name_words_and_distant_names():
     for s in ("고객센터 010-1234-5678", "대표 010-1234-5678", "문의는 a@b.kr 로",
               "연락처로 010-1234-5678", "[전화] 문의 바랍니다",
               "서울 010-1234-5678", "강남점 010-1234-5678", "평일 010-1234-5678",
-              "시청 010-1234-5678", "안양시청 010-1234-5678", "예약 마감 010-1234-5678", "전화: 010-1234-5678\n* 강수량 10mm"):   # 줄바꿈 너머 항목은 안 가린다
+              "시청 010-1234-5678", "안양시청 010-1234-5678",
+              "강남역 010-1234-5678", "부산역 [전화]", "010-1234-5678 지역담당자", "예약 마감 010-1234-5678", "전화: 010-1234-5678\n* 강수량 10mm"):   # 줄바꿈 너머 항목은 안 가린다
         assert "[성명]" not in privacy.mask(s), s
     # 연락처와 떨어진 이름(뉴스 제목의 공인 등)은 그대로
     t = '"김민석 이겼지만…" 정청래 뒤끝에 박지원'
@@ -97,6 +103,10 @@ def test_mask_keeps_non_name_words_and_distant_names():
     t0 = time.perf_counter()
     privacy.mask("홍길동" + " " * 20000 + "끝")
     assert time.perf_counter() - t0 < 1.0
+    # 이름 다음 줄 '전화' 표지 뒤 긴 공백(연락처 없음)에서도 제곱 시간이 안 난다(predeploy codex 61b14096 :45)
+    t0 = time.perf_counter()
+    privacy.mask("김민수\n전화" + " " * 40000 + "x")
+    assert time.perf_counter() - t0 < 0.5
     assert privacy.mask(t) == t
 
 

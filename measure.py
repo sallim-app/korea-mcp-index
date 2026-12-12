@@ -717,22 +717,43 @@ def retirement_notice(url: str, server_info: dict | None, instructions: str | No
     title = str(si.get("title") or "")
     version = str(si.get("version") or "")
     m = None
+    # version 자기표지('retired-2026-11-17')의 날짜가 제목 날짜보다 먼저다 — 제목 토막에 괄호로 든
+    # 출시일('MCP (2099-01-01 출시) 운영 종료 안내')을 종료일로 읽지 않는다(predeploy codex 61b14096 :723).
+    # 단 version이 표지로 **시작할 때만**('2026-11-17 (retired notice)'처럼 날짜가 표지 앞이면 출시일일
+    # 수 있으니 제목 다음으로 미룬다).
+    vprefix = re.match(r"^(?:moved|retired)\b", version, re.I)
+    if vprefix:
+        m = _DATE.search(version)
     # 제목은 표지가 든 **토막**('·|,;'·' - '로 나눈 것 — 괄호는 같은 토막)의 날짜만 —
     # '2025-01-02 출시 · 운영 종료 안내'의 출시일을 종료일로 읽지 않고, '운영 종료 안내 (2099-01-01)'의
     # 예고일은 읽는다.
-    for seg in re.split(r"[·|,;]|\s[-–—]\s", title):
+    for seg in ([] if m else re.split(r"[·|,;]|\s[-–—]\s", title)):
         if TITLE_SIGNS.search(seg):
             m = _DATE.search(seg)
             if m:
                 break
-    if not m and (re.match(r"^(?:moved|retired)\b", version, re.I) or TITLE_SIGNS.search(version)):
+    if not m and not vprefix and TITLE_SIGNS.search(version):
         m = _DATE.search(version)
     if not m:
         # 완료형 문장의 날짜가 먼저, 없으면 종료·이전 문장(예고형 포함)의 날짜 — '[Moved]' 머리표만
         # 있고 날짜는 다음 줄 예고문에 있는 경우를 읽는다. _END_WORDS는 'move tool' 같은 업무 낱말을
         # 받지 않으므로 날짜 없는 선언 뒤의 업무 문장 날짜로 종료를 무르지 않는다.
+        # 단, 머리표가 아닌 **완료형 문장**('This endpoint has been retired.')이 있으면 그 문장에 날짜가
+        # 없어도 예고형 문장으로 넘어가지 않는다 — 다른 주소의 '… will move on 2099-01-01'이 이 주소의
+        # 종료 선언을 무르지 않게(predeploy codex 61b14096 :735).
         b = _sentence_bounds(instr)
-        m = _sentence_date(instr, RETIRE_SIGNS, b) or _sentence_date(instr, _END_WORDS, b)
+        m = _sentence_date(instr, RETIRE_SIGNS, b)
+        # 다른 주소를 주어로 한 완료형('The legacy endpoint has been retired.')은 이 주소의 선언이 아니다 —
+        # 'endpoint' 앞에 'this·the·our' 아닌 영어 낱말이 붙으면 빼고 본다(predeploy codex 4·5회차 :747·:753).
+        def _self_decl(x):
+            if re.fullmatch(r"\s*\[moved\]", x.group(0), re.I):
+                return False
+            if re.match(r"endpoint\b", x.group(0), re.I):
+                prev = re.search(r"([A-Za-z]+)[ \t]+$", instr[max(0, x.start() - 40):x.start()])
+                return not prev or prev.group(1).lower() in ("this", "the", "our")
+            return True
+        if not m and not any(_self_decl(x) for x in RETIRE_SIGNS.finditer(instr)):
+            m = _sentence_date(instr, _END_WORDS, b)
     on = None
     if m:
         try:
