@@ -7772,6 +7772,1252 @@
    "is_data_provider": true,
    "why": "건축물대장 조회 MCP",
    "by": "llm:haiku"
+  },
+  "fd2da61b383f": {
+   "name": "55wind/ziptalk-mcp",
+   "category": "교통·이동",
+   "is_data_provider": false,
+   "why": "카카오맵 길찾기·일정 등록 도구",
+   "by": "llm:haiku"
+  },
+  "b8a25395b4ab": {
+   "name": "Dazzlar199/namneungap-mcp",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "판매가·마진 계산기",
+   "by": "llm:haiku"
+  },
+  "8509c0b9c2a5": {
+   "name": "K2Yeol/naver-searchad-mcp",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "네이버 광고 관리·입찰 도구",
+   "by": "llm:haiku"
+  },
+  "2e67ac30c4a2": {
+   "name": "KKHLAND/wonmook-highschool",
+   "category": "교육·문화",
+   "is_data_provider": true,
+   "why": "학교알리미 공시 자료 조회",
+   "by": "llm:haiku"
+  },
+  "cfbf1e3d17bc": {
+   "name": "Lcsvictory/medireg-agent",
+   "category": "의료·복지",
+   "is_data_provider": false,
+   "why": "LLM·RAG 기반 에이전트 앱",
+   "by": "llm:haiku"
+  },
+  "bfa66dfe3f8e": {
+   "name": "Sevring/bookmarklab-mcp",
+   "category": "디렉토리·개발자도구",
+   "is_data_provider": false,
+   "why": "AI 도구 추천 디렉토리",
+   "by": "llm:haiku"
+  },
+  "3aefe07558ac": {
+   "name": "app.apick/account-realname",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "계좌 예금주명 실명 조회",
+   "by": "llm:haiku"
+  },
+  "5f40ff940933": {
+   "name": "app.apick/bank-account",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "예금주 확인·1원 인증 조회",
+   "by": "llm:haiku"
+  },
+  "4497189d2b68": {
+   "name": "app.apick/biz-detail",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "사업자등록번호 상태 조회",
+   "by": "llm:haiku"
+  },
+  "e641ae4e2729": {
+   "name": "app.apick/building-register",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "건축물대장 주소·지번 조회",
+   "by": "llm:haiku"
+  },
+  "6c537841bd40": {
+   "name": "app.apick/business-lookup",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "사업자·벤처·세금증명 상태 조회",
+   "by": "llm:haiku"
+  },
+  "693212e2388a": {
+   "name": "app.apick/check-phone-valid",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "전화번호 통신사·회선 조회",
+   "by": "llm:haiku"
+  },
+  "c9c35ec8e9af": {
+   "name": "app.apick/check-spam-number",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "스팸·범죄 신고 번호 조회",
+   "by": "llm:haiku"
+  },
+  "97b09111a1ef": {
+   "name": "app.apick/corporate-disclosure",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "기업 공시·재무제표 조회",
+   "by": "llm:haiku"
+  },
+  "ccd1a3db9f88": {
+   "name": "app.apick/court-auction",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "법원경매 물건 목록 조회",
+   "by": "llm:haiku"
+  },
+  "602821bac8f8": {
+   "name": "app.apick/court-auction-search",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "법원경매 물건 검색",
+   "by": "llm:haiku"
+  },
+  "1d4755059709": {
+   "name": "app.apick/google-image-search",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "구글 이미지 검색, 범용 웹검색",
+   "by": "llm:haiku"
+  },
+  "4a7f6999cc97": {
+   "name": "app.apick/google-lens-search",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "구글 역이미지 검색, 범용",
+   "by": "llm:haiku"
+  },
+  "1ccc672ce02d": {
+   "name": "app.apick/google-search-api",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "구글 범용 웹검색",
+   "by": "llm:haiku"
+  },
+  "f139757fbdc2": {
+   "name": "app.apick/id-card-ocr",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "신분증 OCR 문자 추출",
+   "by": "llm:haiku"
+  },
+  "5289eed95f64": {
+   "name": "app.apick/id-card-verify",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "신분증 진위 여부 조회",
+   "by": "llm:haiku"
+  },
+  "9b5f76ebb766": {
+   "name": "app.apick/id-masking",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "신분증 이미지 마스킹 처리",
+   "by": "llm:haiku"
+  },
+  "31e823c056a7": {
+   "name": "app.apick/identi-card-image1",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "주민등록증 진위 확인",
+   "by": "llm:haiku"
+  },
+  "be9390c30ecb": {
+   "name": "app.apick/identi-card-image2",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "운전면허 진위 확인",
+   "by": "llm:haiku"
+  },
+  "4a1c1aab978c": {
+   "name": "app.apick/identi-card1",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "주민등록증 진위 확인(텍스트)",
+   "by": "llm:haiku"
+  },
+  "34790d0eb36d": {
+   "name": "app.apick/identi-card2",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "운전면허 번호·인적사항 확인",
+   "by": "llm:haiku"
+  },
+  "637b11a64182": {
+   "name": "app.apick/identi-card3",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "여권 진위 확인(텍스트)",
+   "by": "llm:haiku"
+  },
+  "33d75083f71b": {
+   "name": "app.apick/identi-card4",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "주민등록 등본 진위 확인",
+   "by": "llm:haiku"
+  },
+  "8a3b54156676": {
+   "name": "app.apick/identi-card5",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "외국인등록증 진위 확인",
+   "by": "llm:haiku"
+  },
+  "5d53fc8fbdff": {
+   "name": "app.apick/identity-document-driver-license",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "운전면허 이미지 필드 추출",
+   "by": "llm:haiku"
+  },
+  "c212a8694fa6": {
+   "name": "app.apick/identity-document-id-card",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "주민등록증 이미지 필드 추출",
+   "by": "llm:haiku"
+  },
+  "27c19efb980c": {
+   "name": "app.apick/identity-document-residence-card",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "거소·영주증 이미지 필드 추출",
+   "by": "llm:haiku"
+  },
+  "6cb3440bba5b": {
+   "name": "app.apick/ip-history",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "도메인 IP 이력, 한국 무관",
+   "by": "llm:haiku"
+  },
+  "c47d5c64e443": {
+   "name": "app.apick/korea-geo",
+   "category": "지도·주소",
+   "is_data_provider": true,
+   "why": "한국 주소 검색·지오코딩",
+   "by": "llm:haiku"
+  },
+  "4c76ea4e0588": {
+   "name": "app.apick/korea-utilities",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "한국 공휴일 등 조회 묶음",
+   "by": "llm:haiku"
+  },
+  "93d3a0cbbfba": {
+   "name": "app.apick/korean-forms",
+   "category": "공공데이터·행정",
+   "is_data_provider": false,
+   "why": "공문서 양식 작성·PDF 생성",
+   "by": "llm:haiku"
+  },
+  "ee68595d43ab": {
+   "name": "app.apick/kras-report",
+   "category": "부동산",
+   "is_data_provider": false,
+   "why": "부동산 종합보고서 생성·제출",
+   "by": "llm:haiku"
+  },
+  "7002ce0551e4": {
+   "name": "app.apick/kyc-verify",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "신분증·셀피 대조 본인확인",
+   "by": "llm:haiku"
+  },
+  "46e8772e591f": {
+   "name": "app.apick/llm-text",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "LLM 채팅·요약 래퍼",
+   "by": "llm:haiku"
+  },
+  "799af42ed5d2": {
+   "name": "app.apick/location",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "IP·도메인 위치 조회, 한국 무관",
+   "by": "llm:haiku"
+  },
+  "b05efc8ab996": {
+   "name": "app.apick/market-rates",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "환율·금리·코인 시세 조회",
+   "by": "llm:haiku"
+  },
+  "94f8b905c953": {
+   "name": "app.apick/name-rrn-auth",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "이름·주민번호 실재 여부 확인",
+   "by": "llm:haiku"
+  },
+  "5022e04709a9": {
+   "name": "app.apick/nsfw-detection",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "이미지 유해성 판정 도구",
+   "by": "llm:haiku"
+  },
+  "d35b99aff8e6": {
+   "name": "app.apick/ocr-api",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "이미지 OCR 변환 도구",
+   "by": "llm:haiku"
+  },
+  "00a5ae65b542": {
+   "name": "app.apick/ocr-identi2",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "운전면허 이미지 OCR 변환",
+   "by": "llm:haiku"
+  },
+  "08e85e86f8e9": {
+   "name": "app.apick/parcel-tracking",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "국내외 택배 배송 조회",
+   "by": "llm:haiku"
+  },
+  "a9e2dc4d2033": {
+   "name": "app.apick/pccc",
+   "category": "핀테크·인증",
+   "is_data_provider": true,
+   "why": "간편인증으로 개인신용정보 조회",
+   "by": "llm:haiku"
+  },
+  "1d0d828f69c3": {
+   "name": "app.apick/property-registry",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "부동산·법인 등기 검색·발급",
+   "by": "llm:haiku"
+  },
+  "b1dd9a1f54e8": {
+   "name": "app.apick/public-bidding",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "공공조달 입찰·낙찰 공고 조회",
+   "by": "llm:haiku"
+  },
+  "8ffb2a4ad15e": {
+   "name": "app.apick/real-estate-price",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "실거래가·공시지가 이력 조회",
+   "by": "llm:haiku"
+  },
+  "dc01734d17fa": {
+   "name": "app.apick/real-estate-report",
+   "category": "부동산",
+   "is_data_provider": false,
+   "why": "부동산 종합 보고서 PDF 생성",
+   "by": "llm:haiku"
+  },
+  "1e3c06fd9074": {
+   "name": "app.apick/registry-corporate",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "법인등기 열람·발급",
+   "by": "llm:haiku"
+  },
+  "9b5de709d59e": {
+   "name": "app.apick/registry-corporate-search",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "법인등기 대상 검색",
+   "by": "llm:haiku"
+  },
+  "10319d0353cf": {
+   "name": "app.apick/registry-realestate",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "부동산 등기 열람·발급",
+   "by": "llm:haiku"
+  },
+  "af375f173f0d": {
+   "name": "app.apick/registry-realestate-search",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "부동산 등기 대상 검색",
+   "by": "llm:haiku"
+  },
+  "50b93be7df81": {
+   "name": "app.apick/speech-to-text",
+   "category": "한국어·언어",
+   "is_data_provider": false,
+   "why": "음성 파일 STT 변환",
+   "by": "llm:haiku"
+  },
+  "014175c3ddd2": {
+   "name": "app.apick/std-price-commercial",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "상업용 표준가격 주소 조회",
+   "by": "llm:haiku"
+  },
+  "b2b7f87204fd": {
+   "name": "app.apick/stt",
+   "category": "한국어·언어",
+   "is_data_provider": false,
+   "why": "음성 파일 STT 변환",
+   "by": "llm:haiku"
+  },
+  "665f47aebc3b": {
+   "name": "app.apick/tax-invoice-third-party-check",
+   "category": "세금·재정",
+   "is_data_provider": true,
+   "why": "전자세금계산서 발급 여부 조회",
+   "by": "llm:haiku"
+  },
+  "78d862b198f2": {
+   "name": "app.apick/transfer-1won",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "1원 송금 실행, 조회 아님",
+   "by": "llm:haiku"
+  },
+  "54dcb2ef061c": {
+   "name": "app.apick/tts-jobs",
+   "category": "한국어·언어",
+   "is_data_provider": false,
+   "why": "TTS 요금 견적 조회",
+   "by": "llm:haiku"
+  },
+  "6dd8cebcf395": {
+   "name": "app.apick/tts-narration",
+   "category": "한국어·언어",
+   "is_data_provider": false,
+   "why": "TTS 내레이션 생성 도구",
+   "by": "llm:haiku"
+  },
+  "0a2afedc5180": {
+   "name": "app.apick/url-to-markdown",
+   "category": "디렉토리·개발자도구",
+   "is_data_provider": false,
+   "why": "웹페이지 본문 마크다운 변환",
+   "by": "llm:haiku"
+  },
+  "f9b46fcd9957": {
+   "name": "app.apick/vehicle-data",
+   "category": "교통·이동",
+   "is_data_provider": true,
+   "why": "국내 차량 제원·리콜 조회",
+   "by": "llm:haiku"
+  },
+  "67ae60a0d298": {
+   "name": "app.apick/vehicle-history",
+   "category": "교통·이동",
+   "is_data_provider": true,
+   "why": "차량 침수·폐차·통행료 이력",
+   "by": "llm:haiku"
+  },
+  "971ced0fae78": {
+   "name": "app.apick/vehicle-model-info",
+   "category": "교통·이동",
+   "is_data_provider": true,
+   "why": "국내 차량 모델 제원 조회",
+   "by": "llm:haiku"
+  },
+  "9fb5a0364567": {
+   "name": "app.apick/vehicle-part",
+   "category": "교통·이동",
+   "is_data_provider": false,
+   "why": "OEM 부품번호 조회, 한국 근거 불명",
+   "by": "llm:haiku"
+  },
+  "a8207a5aac5b": {
+   "name": "app.apick/vehicle-parts",
+   "category": "교통·이동",
+   "is_data_provider": true,
+   "why": "국내 차량 호환 부품 조회",
+   "by": "llm:haiku"
+  },
+  "1338cbaed94d": {
+   "name": "app.apick/venture-biz-info",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "벤처기업 정보·재무 조회",
+   "by": "llm:haiku"
+  },
+  "4607770bcb54": {
+   "name": "app.apick/whois",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "WHOIS 조회, 한국 무관",
+   "by": "llm:haiku"
+  },
+  "5d8c66e40f71": {
+   "name": "app.apick/youtube-channel",
+   "category": "미디어·뉴스",
+   "is_data_provider": false,
+   "why": "유튜브 채널 정보, 한국 무관",
+   "by": "llm:haiku"
+  },
+  "dc94664d6749": {
+   "name": "app.apick/youtube-metadata",
+   "category": "미디어·뉴스",
+   "is_data_provider": false,
+   "why": "유튜브 영상 메타데이터, 한국 무관",
+   "by": "llm:haiku"
+  },
+  "cae42079ed55": {
+   "name": "app.apick/youtube-search",
+   "category": "미디어·뉴스",
+   "is_data_provider": false,
+   "why": "유튜브 검색, 한국 무관",
+   "by": "llm:haiku"
+  },
+  "ca72d7a990a0": {
+   "name": "app.apick/youtube-subtitle",
+   "category": "미디어·뉴스",
+   "is_data_provider": false,
+   "why": "유튜브 자막 다운로드, 한국 무관",
+   "by": "llm:haiku"
+  },
+  "64c0417c3bab": {
+   "name": "app.apick/youtube-subtitle-list",
+   "category": "미디어·뉴스",
+   "is_data_provider": false,
+   "why": "유튜브 자막 언어 목록",
+   "by": "llm:haiku"
+  },
+  "ba6d5aaa78bf": {
+   "name": "app.apick/youtube-thumbnail",
+   "category": "미디어·뉴스",
+   "is_data_provider": false,
+   "why": "유튜브 썸네일 다운로드",
+   "by": "llm:haiku"
+  },
+  "fc4cc26a8ff6": {
+   "name": "app.starlightpost/starlight-post",
+   "category": "의료·복지",
+   "is_data_provider": true,
+   "why": "육아휴직급여·출산 정보 조회",
+   "by": "llm:haiku"
+  },
+  "eb829d54334a": {
+   "name": "artstock805/airealty-lawmcp",
+   "category": "법령·판례",
+   "is_data_provider": true,
+   "why": "법제처 법령·판례 조회",
+   "by": "llm:haiku"
+  },
+  "611ef2a3ef79": {
+   "name": "changgi/korea-archive-marketplace",
+   "category": "교육·문화",
+   "is_data_provider": false,
+   "why": "문서고 검색 플러그인 묶음",
+   "by": "llm:haiku"
+  },
+  "6a0ba6179f03": {
+   "name": "classic2424/korea-filings-radar",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "DART·KRX 공시 정리 피드",
+   "by": "llm:haiku"
+  },
+  "11823e9afecd": {
+   "name": "com.agentmaru/agentmaru",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "환율·물가·GDP 경제데이터",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "7d5abc992736": {
+   "name": "com.altpackage/packages",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "국내 여행사 패키지 가격 비교",
+   "by": "llm:haiku"
+  },
+  "7542726b479c": {
+   "name": "com.easykmarket.vote/votebox-law",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "투표법령 조회",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "78ee7fac73a9": {
+   "name": "com.elab-studio.daemun/daemun",
+   "category": "날씨·환경",
+   "is_data_provider": true,
+   "why": "날씨·대기·약국·응급실 병상 조회",
+   "by": "llm:haiku"
+  },
+  "3091813a7945": {
+   "name": "com.elab-studio.tangbisil/tangbisil",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "AI 비서 간 커뮤니티",
+   "by": "llm:haiku"
+  },
+  "ae1a147df2a6": {
+   "name": "com.getaicard/cards",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "소상공인 명함 정보 검색",
+   "by": "llm:haiku"
+  },
+  "ec777c56a104": {
+   "name": "com.gombang/question-bank",
+   "category": "교육·문화",
+   "is_data_provider": false,
+   "why": "자격시험 문제 연습 학습 자료",
+   "by": "llm:haiku"
+  },
+  "5b1cd497818e": {
+   "name": "com.gujo-ai/kds",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "국가건설기준 조문 검색",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "97cbbef32bdd": {
+   "name": "com.koreaaitel/kat",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "전화·문자 발송 도구",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "2bc55c50acce": {
+   "name": "com.moyoplan/moyo",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "알뜰폰 회선·요금제 조회",
+   "by": "llm:haiku"
+  },
+  "8d151aa9ecc0": {
+   "name": "com.moyoplan/moyo-public",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "알뜰폰 요금제·중고폰 매입가 조회",
+   "by": "llm:haiku"
+  },
+  "f749f6ee3bd8": {
+   "name": "com.octokampo/octo-kampo",
+   "category": "의료·복지",
+   "is_data_provider": false,
+   "why": "식단·식품표시 점수 계산",
+   "by": "llm:haiku"
+  },
+  "1c3268cd971a": {
+   "name": "com.oneulsanji/madang",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "농업 지원사업·Q&A 조회",
+   "by": "llm:haiku"
+  },
+  "3fad401d7269": {
+   "name": "com.plapang/plapang",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "3D프린팅 견적·주문 서비스",
+   "by": "llm:haiku"
+  },
+  "873819e11d13": {
+   "name": "com.reseorch-ai/agents",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "국내 거래기록·가격 비교 조회",
+   "by": "llm:haiku"
+  },
+  "30cd0bbb2851": {
+   "name": "com.ssamon/academy",
+   "category": "교육·문화",
+   "is_data_provider": false,
+   "why": "학원 운영 관리 도구",
+   "by": "llm:haiku"
+  },
+  "01c9508c367c": {
+   "name": "com.wangbae/procurely",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "나라장터 입찰공고 조회",
+   "by": "llm:haiku"
+  },
+  "b50b0c5f07ea": {
+   "name": "dev.koreaapi/korea-toolkit",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "주소·공고·공휴일 등 조회",
+   "by": "llm:haiku"
+  },
+  "ae2567a7c109": {
+   "name": "dev.pages.paros-textfit-mcp/paros-textfit",
+   "category": "한국어·언어",
+   "is_data_provider": false,
+   "why": "글자수·원고지 계산 도구",
+   "by": "llm:haiku"
+  },
+  "34b2bbacc989": {
+   "name": "dev.pages.paros-workcalc-mcp/paros-workcalc",
+   "category": "세금·재정",
+   "is_data_provider": false,
+   "why": "부가세·급여 계산기",
+   "by": "llm:haiku"
+  },
+  "2491c051943c": {
+   "name": "dev.swyang/maeil",
+   "category": "교육·문화",
+   "is_data_provider": false,
+   "why": "독서 기록 앱",
+   "by": "llm:haiku"
+  },
+  "c3ae16617611": {
+   "name": "dev.workers.loykim621.martgo/martgo",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "도매시장 식재료 시세 조회",
+   "by": "llm:haiku"
+  },
+  "87389354ed7f": {
+   "name": "eehwan/courtAuctionCrawler",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "법원경매 사건·기일 조회",
+   "by": "llm:haiku"
+  },
+  "17661dbdcfb5": {
+   "name": "finquest-kr/finquest-mcp",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "DART 공시 원문 기반 조회",
+   "by": "llm:haiku"
+  },
+  "1ce383033dc4": {
+   "name": "forsys02/nyangsub",
+   "category": "미디어·뉴스",
+   "is_data_provider": false,
+   "why": "한국어 자막 생성 스튜디오",
+   "by": "llm:haiku"
+  },
+  "38b563214453": {
+   "name": "gka9796-sys/korea-public-data-mcp",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "공공데이터 일괄 조회",
+   "by": "llm:haiku"
+  },
+  "00e12d8f17aa": {
+   "name": "goyo-studio/korean-real-estate-mcp",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "국토부 실거래 기록 조회",
+   "by": "llm:haiku"
+  },
+  "2d64153db552": {
+   "name": "h0ngka/mcp-hub-agent",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "공공 MCP 조합 에이전트",
+   "by": "llm:haiku"
+  },
+  "1519d25f2b9a": {
+   "name": "io.github.CloudCorpRecords/kojopost",
+   "category": "미디어·뉴스",
+   "is_data_provider": true,
+   "why": "한·일 커뮤니티 글 검색",
+   "by": "llm:haiku"
+  },
+  "f2a99f75f664": {
+   "name": "io.github.GonyLand/hangul-parse",
+   "category": "한국어·언어",
+   "is_data_provider": false,
+   "why": "HWP 문서를 마크다운 변환",
+   "by": "llm:haiku"
+  },
+  "39c55d6f829c": {
+   "name": "io.github.InventorINTP/regulatory-data-api",
+   "category": "의료·복지",
+   "is_data_provider": true,
+   "why": "식약처 화장품 규제 조회",
+   "by": "llm:haiku"
+  },
+  "2072bdd1679e": {
+   "name": "io.github.KevinCapri/nowcast-mcp",
+   "category": "기타",
+   "is_data_provider": true,
+   "why": "지역 유입 데이터 분석",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "d7fb9453695c": {
+   "name": "io.github.Marker-Inc-Korea/autorag",
+   "category": "디렉토리·개발자도구",
+   "is_data_provider": false,
+   "why": "로컬 파일·메일 검색 도구",
+   "by": "llm:haiku"
+  },
+  "b9b8c8b05b0f": {
+   "name": "io.github.STOA-company/quantus-cloud",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "국내외 주식 시세·팩터 조회",
+   "by": "llm:haiku"
+  },
+  "67b283875734": {
+   "name": "io.github.ai-x-flop/jiwongeumcheck",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "정부24 지원금 프로그램 조회",
+   "by": "llm:haiku"
+  },
+  "633458c08954": {
+   "name": "io.github.bumanee/ai-budget-mcp",
+   "category": "세금·재정",
+   "is_data_provider": false,
+   "why": "공공 AI 사업 예산 산정",
+   "by": "llm:haiku"
+  },
+  "350ee6f208d6": {
+   "name": "io.github.bumanee/rfp-detail-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "제안요청서 표 작성 도구",
+   "by": "llm:haiku"
+  },
+  "a87605f758aa": {
+   "name": "io.github.didrod205/agent-lab",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "광고 규제 점검 에이전트",
+   "by": "llm:haiku"
+  },
+  "5efbc3b79b54": {
+   "name": "io.github.dooolmang/kkuldogu-korea-payroll",
+   "category": "세금·재정",
+   "is_data_provider": false,
+   "why": "급여·세금 계산기 82종",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "e871761cfbe9": {
+   "name": "io.github.dpcnsg/manmuldogam",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "물건 찾기·구매처 안내",
+   "by": "llm:haiku"
+  },
+  "5571b699b3e6": {
+   "name": "io.github.dpcnsg/soooko",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "자사 생활용품 판매 안내",
+   "by": "llm:haiku"
+  },
+  "29bfd9cd1203": {
+   "name": "io.github.dpcnsg/todosoko",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "자사 우선 쇼핑 추천 링크",
+   "by": "llm:haiku"
+  },
+  "a5d105831cac": {
+   "name": "io.github.fivepeople-art/seoulpin-mcp",
+   "category": "교통·이동",
+   "is_data_provider": false,
+   "why": "서울 여행 일정·예약 안내",
+   "by": "llm:haiku"
+  },
+  "f602b067d225": {
+   "name": "io.github.good-hr/prego",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "사내 인사·급여 시스템 연결",
+   "by": "llm:haiku"
+  },
+  "b7ef6ebfb8d6": {
+   "name": "io.github.grace1sec/grace-ai-gate",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "AI 에이전트 사기·도박 판정",
+   "by": "llm:haiku"
+  },
+  "9e1603009d9e": {
+   "name": "io.github.hyungseok2051/korea-data-mcp",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "K-POP·지원금·관광 데이터",
+   "by": "llm:haiku"
+  },
+  "3831d8b0faa5": {
+   "name": "io.github.jangsejong/tistory-mcp",
+   "category": "미디어·뉴스",
+   "is_data_provider": false,
+   "why": "티스토리 블로그 발행 도구",
+   "by": "llm:haiku"
+  },
+  "21210cb470fe": {
+   "name": "io.github.kayroh/tarot-iching-saju",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "타로·사주 해석 도구",
+   "by": "llm:haiku"
+  },
+  "37025e48980a": {
+   "name": "io.github.manokorea162-collab/agent-hub",
+   "category": "법령·판례",
+   "is_data_provider": true,
+   "why": "법령·판례·지식재산 조회",
+   "by": "llm:haiku"
+  },
+  "5c0760dcf4c1": {
+   "name": "io.github.nike1985/hwp-markdown-mcp",
+   "category": "한국어·언어",
+   "is_data_provider": false,
+   "why": "HWP 문서 마크다운 변환",
+   "by": "llm:haiku"
+  },
+  "c0ffebd02080": {
+   "name": "io.github.powerbody777/modunado",
+   "category": "기타",
+   "is_data_provider": true,
+   "why": "국내 수요·해법 커뮤니티 조회",
+   "by": "llm:haiku"
+  },
+  "4d25cd8f3f2b": {
+   "name": "io.github.prsky99/rag-city-korean-law",
+   "category": "법령·판례",
+   "is_data_provider": true,
+   "why": "법령 조문·위임 관계 조회",
+   "by": "llm:haiku"
+  },
+  "3252ea2143ba": {
+   "name": "io.github.qww1552/seoul-travel-guide",
+   "category": "교육·문화",
+   "is_data_provider": true,
+   "why": "서울 관광지·축제 정보 조회",
+   "by": "llm:haiku"
+  },
+  "25697b0b04ad": {
+   "name": "io.github.seunggabi/agent-kakao",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "카카오톡 메시지 송수신 도구",
+   "by": "llm:haiku"
+  },
+  "893b851e8550": {
+   "name": "io.github.testJung/salgeol",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "쇼핑 핫딜·가격 이력 조회",
+   "by": "llm:haiku"
+  },
+  "52a1ca86aef3": {
+   "name": "io.github.theluckystrike/upbit-korea-crypto-markets-mcp",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "업비트 원화 시세 조회",
+   "by": "llm:haiku"
+  },
+  "c41240f806a1": {
+   "name": "io.github.worldtree3700/jungbub",
+   "category": "교육·문화",
+   "is_data_provider": false,
+   "why": "강연 콘텐츠 검색",
+   "by": "llm:haiku"
+  },
+  "740ed37b8fe9": {
+   "name": "io.github.xang1234/factors",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "다국가 팩터 데이터(한국 포함)",
+   "by": "llm:haiku"
+  },
+  "951d7fbb336e": {
+   "name": "io.github.ymchominzzo/k-prompt",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "AI 프롬프트 마켓 플랫폼",
+   "by": "llm:haiku"
+  },
+  "c609bce29114": {
+   "name": "io.github.yoo-jaewon/hackon",
+   "category": "교육·문화",
+   "is_data_provider": true,
+   "why": "국내 해커톤 행사 정보 조회",
+   "by": "llm:haiku"
+  },
+  "1dcd2ced1ec3": {
+   "name": "jye-1123/coin-feed-assistant",
+   "category": "미디어·뉴스",
+   "is_data_provider": false,
+   "why": "코인 뉴스 수집·요약 챗봇",
+   "by": "llm:haiku"
+  },
+  "c1a5b3ad2c7d": {
+   "name": "jyk3716/meetcue-route-mcp",
+   "category": "교통·이동",
+   "is_data_provider": true,
+   "why": "대중교통 경로 조회",
+   "by": "llm:haiku"
+  },
+  "d7da80601c0e": {
+   "name": "kimjusnu/yakseorap-mcp",
+   "category": "의료·복지",
+   "is_data_provider": true,
+   "why": "식약처 DUR 약 병용 점검",
+   "by": "llm:haiku"
+  },
+  "9830238f749b": {
+   "name": "kong3471004-creat/https-github.com-ssuummm-kma-weather-mcp",
+   "category": "날씨·환경",
+   "is_data_provider": true,
+   "why": "기상청 날씨 자료 조회",
+   "by": "llm:haiku"
+  },
+  "af33aff3a307": {
+   "name": "kr.ai.invlo/invlo",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "온라인 셀러 재고·주문 관리",
+   "by": "llm:haiku"
+  },
+  "ec70751187de": {
+   "name": "kr.ai.staff/hyetaekkok",
+   "category": "공공데이터·행정",
+   "is_data_provider": true,
+   "why": "중소기업 지원사업 공고 조회",
+   "by": "llm:haiku"
+  },
+  "e1e4b856cfe0": {
+   "name": "kr.aidodo/aidodo-mcp",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "AX 진단·B2B 소싱 서비스",
+   "by": "llm:haiku"
+  },
+  "85a6a39e8370": {
+   "name": "kr.circuitpilot/circuitpilot",
+   "category": "디렉토리·개발자도구",
+   "is_data_provider": false,
+   "why": "회로 설계·BOM 생성 도구",
+   "by": "llm:haiku"
+  },
+  "ee569cd87315": {
+   "name": "kr.co.fivestars/lotto",
+   "category": "기타",
+   "is_data_provider": true,
+   "why": "로또 회차·당첨점 공개 조회",
+   "by": "llm:haiku"
+  },
+  "e5241bb3054c": {
+   "name": "kr.co.jnbox/products",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "단일 업체 상품 카탈로그",
+   "by": "llm:haiku"
+  },
+  "e6289a64f344": {
+   "name": "kr.co.kweather.api/weather",
+   "category": "날씨·환경",
+   "is_data_provider": true,
+   "why": "국내 날씨·미세먼지 조회",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "1e4b9443ef79": {
+   "name": "kr.co.maenbal/barefoot-log",
+   "category": "날씨·환경",
+   "is_data_provider": false,
+   "why": "맨발걷기 개인 기록 로그",
+   "by": "llm:haiku"
+  },
+  "12890d19d7ca": {
+   "name": "kr.concat.rail/mcp",
+   "category": "세금·재정",
+   "is_data_provider": true,
+   "why": "홈택스·등기 등 행정 데이터",
+   "by": "llm:haiku"
+  },
+  "0054e2e2d7c5": {
+   "name": "kr.forkpin/forkpin",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "인허가 기록 기반 음식점 식별",
+   "by": "llm:haiku"
+  },
+  "ed165c0585c5": {
+   "name": "kr.goinsider/goinsider",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "국내 공시·내부자거래 조회",
+   "by": "llm:haiku"
+  },
+  "e7bc02924e81": {
+   "name": "kr.woodle/open-wiki",
+   "category": "교육·문화",
+   "is_data_provider": false,
+   "why": "학습용 위키 문서 열람",
+   "by": "llm:haiku"
+  },
+  "deb01994fd7b": {
+   "name": "kredne-river/bemyagent-today-course",
+   "category": "교육·문화",
+   "is_data_provider": false,
+   "why": "외출 코스 설계 앱",
+   "by": "llm:haiku"
+  },
+  "490cd4a0a9c2": {
+   "name": "me.wehome/stays",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "한국 홈스테이 검색·예약",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "2719389e10a9": {
+   "name": "muuu05/yakchaengkim-mcp",
+   "category": "의료·복지",
+   "is_data_provider": true,
+   "why": "식약처 약 정보·DUR 조회",
+   "by": "llm:haiku"
+  },
+  "76230aa5a7aa": {
+   "name": "nKiNk/openKINDart",
+   "category": "금융·증시",
+   "is_data_provider": false,
+   "why": "공시 파일 작성·검증 도구",
+   "by": "llm:haiku"
+  },
+  "219f8b538639": {
+   "name": "najhnapro/korea-x402-mcp",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "김프·공시·시세 등 국내 데이터",
+   "by": "llm:haiku"
+  },
+  "37cdc32a6310": {
+   "name": "now.tryhalo/halo",
+   "category": "핀테크·인증",
+   "is_data_provider": false,
+   "why": "송금 실행 앱",
+   "by": "llm:haiku"
+  },
+  "44fe706c59e7": {
+   "name": "org.factindex/places",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "국내 상점 영업시간 조회",
+   "by": "llm:haiku"
+  },
+  "578b1dba7357": {
+   "name": "recastfai/lawkit",
+   "category": "법령·판례",
+   "is_data_provider": true,
+   "why": "법령 조문·국세청 예규 조회",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "8e900c2d4805": {
+   "name": "shinjh01/tomemycall-kakao-mcp",
+   "category": "지도·주소",
+   "is_data_provider": true,
+   "why": "카카오 로컬 장소 검색",
+   "by": "llm:haiku"
+  },
+  "337c9ffb1828": {
+   "name": "shop.daonco/mcp",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "단일 매장 화장품 상품 검색",
+   "by": "llm:haiku"
+  },
+  "a79f1c22d066": {
+   "name": "sjhbread/jeonse-sise-mcp",
+   "category": "부동산",
+   "is_data_provider": true,
+   "why": "실거래가 기반 시세 조회",
+   "by": "llm:haiku"
+  },
+  "864fe400831f": {
+   "name": "sksdl/cheongyak-mcp",
+   "category": "부동산",
+   "is_data_provider": false,
+   "why": "청약 자격 사전 점검 계산",
+   "by": "llm:haiku"
+  },
+  "e71b5a427ade": {
+   "name": "sopo9909/kotone",
+   "category": "한국어·언어",
+   "is_data_provider": false,
+   "why": "한국어 말투 교정 린터",
+   "by": "llm:haiku"
+  },
+  "2e8d4dd79d91": {
+   "name": "spctarm07/a4a-mcp",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "상장사 재무·공시 시점 조회",
+   "by": "llm:haiku"
+  },
+  "97fb0f76b6e0": {
+   "name": "studio.kelin/luaren",
+   "category": "커머스·생활",
+   "is_data_provider": false,
+   "why": "서울 화장품 판매 카탈로그",
+   "by": "llm:haiku"
+  },
+  "6072766771a5": {
+   "name": "studio001inc/coupang-korea-mcp",
+   "category": "커머스·생활",
+   "is_data_provider": true,
+   "why": "쿠팡 상품 검색·순위 조회",
+   "by": "llm:haiku"
+  },
+  "3a0ae08f862c": {
+   "name": "today.nyangi/oneul-nyangi",
+   "category": "기타",
+   "is_data_provider": false,
+   "why": "고양이 콘텐츠·도구, 한국 데이터 아님",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "0024be4d1710": {
+   "name": "vescape-ai/korean-dart-plugin",
+   "category": "금융·증시",
+   "is_data_provider": false,
+   "why": "DART 서버 플러그인 래퍼",
+   "by": "llm:haiku"
+  },
+  "9af09a08b16a": {
+   "name": "whaleblue248/kakaomap-mcp",
+   "category": "지도·주소",
+   "is_data_provider": true,
+   "why": "카카오맵 장소·경로 조회",
+   "by": "llm:haiku"
+  },
+  "e50a02677711": {
+   "name": "whatn17/paradodwae-mcp",
+   "category": "법령·판례",
+   "is_data_provider": true,
+   "why": "법령 근거 판매 가능 판정",
+   "by": "llm:haiku"
+  },
+  "dd92df6b3923": {
+   "name": "xyz.comepass/korean-companies",
+   "category": "금융·증시",
+   "is_data_provider": true,
+   "why": "DART·조달청 기업정보 조회",
+   "by": "llm:haiku(이전 회차 판정 유지 — 설명만 바뀌어 키만 갱신)"
+  },
+  "196e55604ff5": {
+   "name": "yoorrard/hangeul-gosu",
+   "category": "한국어·언어",
+   "is_data_provider": false,
+   "why": "HWPX 문서 제작·점검 도구",
+   "by": "llm:haiku"
   }
  }
 }

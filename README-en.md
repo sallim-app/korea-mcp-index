@@ -4,38 +4,37 @@
 
 > We actually connect to every Korean data MCP server, measure it, and publish the numbers.
 
-Other lists tell you a server exists. This one tells you whether it **works right now**. As of 2026-12-06, of 298 addresses probed, 257 were **confirmed live**, 34 **unverified**, and only 7 **confirmed down**. Unverified is not dead — it means we could not confirm it.
+Other lists tell you a server exists. This one tells you whether it **works right now**. As of 2026-12-13, of 389 addresses probed, 322 were **confirmed live**, 56 **unverified**, and only 11 **confirmed down**. Unverified is not dead — it means we could not confirm it.
 
 > **Web edition** <https://mcp-index.sallim.app> — same numbers, one URL per category and per server. Machine-readable: [index.json](https://mcp-index.sallim.app/index.json) · [llms.txt](https://mcp-index.sallim.app/llms.txt).
 
 | | |
 |---|---|
-| 비교 가능한 서버 | **198**건 |
-| 응답했으나 못 잼(키 필요·규격 이탈) | 33건 |
-| 확인 못 함(우리 호출로 확인 실패 — **사망 아님**) | 34건 → [DOWN.md](DOWN.md) |
-| 죽음 확인(DNS 미해결·연결 거부·운영자의 운영 종료 공지) | 7건 → [DOWN.md](DOWN.md) |
-| 주제 밖(데이터 제공형 아님) | 26건 |
-| 설치형(원격 주소 없음) | 배포 확인 **126**건 · 배포판 없음 155건 · 이름을 못 읽어 미측정 25건 |
-| **이번 회차 측정 모집단**(위 줄 전부 — 112건은 주소가 없어 두드리지 못했다) | 717건 — 같은 주소 1건을 합쳐 716줄로 실린다 |
-| **재지 않은 후보**(한 번도 두드리지 않음) | 223건 |
-| **후보 전체** | 940건 |
+| 비교 가능한 서버 | **240**건 |
+| 응답했으나 못 잼(키 필요·규격 이탈) | 34건 |
+| 확인 못 함(우리 호출로 확인 실패 — **사망 아님**) | 56건 → [DOWN.md](DOWN.md) |
+| 죽음 확인(DNS 미해결·연결 거부·운영자의 운영 종료 공지) | 11건 → [DOWN.md](DOWN.md) |
+| 주제 밖(데이터 제공형 아님) | 48건 |
+| 설치형(원격 주소 없음) | 배포 확인 **129**건 · 배포판 없음 162건 · 이름을 못 읽어 미측정 27건 |
+| **이번 회차 측정 모집단**(위 줄 전부 — 122건은 주소가 없어 두드리지 못했다) | 832건 — 같은 주소 3건을 합쳐 829줄로 실린다 |
+| **재지 않은 후보**(한 번도 두드리지 않음) | 267건 |
+| **후보 전체** | 1099건 |
 
-**Why not ranked** — every probed server missing from the rankings (216) carries a reason (web edition category pages, server pages, and `unranked_reason` in index.json). Unranked is not a verdict — reasons are derived mechanically from probe results and grading records, and our own servers follow the same rule.
+**Why not ranked** — every probed server missing from the rankings (319) carries a reason (web edition category pages, server pages, and `unranked_reason` in index.json). Unranked is not a verdict — reasons are derived mechanically from probe results and grading records, and our own servers follow the same rule.
 
 | Reason (code) | Count |
 |---|---|
 | `payment_required` | 6 |
 | `credential_required` | 44 |
 | `no_tools` | 1 |
-| `category_corrected` | 23 |
-| `category_not_graded` | 56 |
-| `awaiting_round` | 16 |
+| `category_corrected` | 20 |
+| `category_not_graded` | 83 |
+| `awaiting_round` | 48 |
 | `round_skipped` | 3 |
-| `round_unmeasured` | 1 |
-| `off_topic` | 26 |
-| `transport_mismatch` | 20 |
-| `unverified` | 13 |
-| `down` | 7 |
+| `off_topic` | 48 |
+| `transport_mismatch` | 26 |
+| `unverified` | 29 |
+| `down` | 11 |
 
 * [왜 만드나](#왜-만드나)
 * [한눈에](#한눈에)
@@ -81,7 +80,7 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 |---|---|---|---|
 | [공공데이터·행정](#공공데이터행정) | [com.datawatongchal/korea-data](https://github.com/datawatongchal/korea-data-mcp) | 1건 | 인구 질문에는 KOSIS 원표를 명시한 시계열·연령 구조와 정의 단서까지 붙여 이 묶음에서 가장 완결된 답을 준다. |
 | [법령·판례](#법령판례) | [io.github.chrisryugj/korean-law-mcp](https://github.com/chrisryugj/korean-law-mcp) | 0건 | 법령·시행령 원문을 판본(현행·시행예정)과 함께 정확히 돌려주는 범용 법령 서버이고, 개정이 겹친 시기의 판본 구분은 이 묶음에서 가장 정확했습니다. |
-| [금융·증시](#금융증시) | [space.finquest/finquest](https://mcp.finquest.space/) | 1건 | DART 정기보고서 기반 분기 실적과 금융위 시세 기반 시가총액 순위를 둘 다 정확히 주는, 이번 묶음에서 두 질문 모두에 제대로 답한 유일한 서버다. |
+| [금융·증시](#금융증시) | [space.finquest/finquest](https://github.com/finquest-kr/finquest-mcp) | 1건 | DART 정기보고서 기반 분기 실적과 금융위 시세 기반 시가총액 순위를 둘 다 정확히 주는, 이번 묶음에서 두 질문 모두에 제대로 답한 유일한 서버다. |
 | [부동산](#부동산) | [com.auction-radar/auction-radar](https://github.com/auction-radar/auction-radar-mcp) | 0건 | 서울 아파트 중 유찰 많은 경매 물건을 찾는 데는 이 묶음에서 가장 직접적이다 — 유찰 하한 필터, 조건 일치 총수 공시, 물건별 권리 위험 사유가 함께 나온다. |
 | [커머스·생활](#커머스생활) | [kr.marginauto.calendar/stays](https://calendar.marginauto.kr/api/ai/) | 0건 | 마진맥스가 파는 펜션·풀빌라의 날짜별 실시간 재고·총액·결제 링크까지 주는 서버로, '이 날 예약되나'에는 이 묶음에서 가장 직접적인 답을 낸다. 판매 순위는 없고 숙소 유형은 사실상 펜션 위주다. |
 
@@ -93,8 +92,8 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 | 축 | 이 목록 전체 | 운영자(🏠) |
 |---|---|---|
-| 셀프호스팅 | 배포판 확인 163건 · 소스만 390건 · 미확인 163건 | **소스만** 2건 — 그리고 클론해도 답이 안 나온다 · **소스 비공개 1건**(korea-stay) — 이 축에서 우리가 제일 나쁘다 |
-| 오픈소스 | MIT 282건, Apache-2.0 26건, AGPL-3.0 3건, ISC 1건, MPL-2.0 1건, CC0-1.0 1건 · 라이선스 확인 못 함 402건 | MIT — **이 축에서는 우리가 지지 않는다**. 단 korea-stay는 저장소가 없어 라이선스도 없다 |
+| 셀프호스팅 | 배포판 확인 168건 · 소스만 475건 · 미확인 186건 | **소스만** 2건 — 그리고 클론해도 답이 안 나온다 · **소스 비공개 1건**(korea-stay) — 이 축에서 우리가 제일 나쁘다 |
+| 오픈소스 | MIT 351건, Apache-2.0 28건, AGPL-3.0 3건, ISC 1건, MPL-2.0 1건, MIT-0 1건, CC0-1.0 1건 · 라이선스 확인 못 함 443건 | MIT — **이 축에서는 우리가 지지 않는다**. 단 korea-stay는 저장소가 없어 라이선스도 없다 |
 | 무료 한도 | `/health`로 도구 수를 공시한 서버 1건 | 그 1건이 우리다 — 도구 57종 중 **10종 유료** |
 
 * **셀프호스팅은 우리가 제일 나쁘다.** 우리 저장소는 MIT로 열려 있지만 도구들이 우리 비공개 데이터 API를 부르므로 [클론해서 띄우면 거의 다 실패한다](https://github.com/sallim-app/korea-realty) — 우리 README가 먼저 적어 둔 것이고, 여기서도 적는다. 축의 값(`source_only`)보다 실질이 나쁘다
@@ -108,13 +107,13 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 > 두 질문에 실제로 값을 낸 곳은 소수였다 — 인구 추이는 datawatongchal이 가장 완결되게, 공공데이터포털의 대기질 자료 위치는 datagokr-dev와 kloud80이 접근 조건까지 붙여 정확히 답했고, 두 질문을 모두 덮은 서버는 없었다. 갈린 지점은 출처의 성격을 밝히느냐(kloud80의 추계 대 실측)와 질의를 인자로 쪼개는 설계가 회차마다 결과를 흔드느냐(korea-stats-mcp)였다.
 
-<sub>위 총평의 서버 수는 **분야 교정 전** 기준이다 — 이 분야에서 9건이 아래 「분야 교정」으로 빠졌다.</sub>
+<sub>위 총평의 서버 수는 **분야 교정 전** 기준이다 — 이 분야에서 7건이 아래 「분야 교정」으로 빠졌다.</sub>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [com.datawatongchal/korea-data](https://github.com/datawatongchal/korea-data-mcp) | 54 | 21 | 29 | 100% | 100% | 1 |
-| [dev.datagokr/datagokr](https://github.com/datagokr-dev/datagokr)<br><sub>Previously listed as `datagokr-dev/datagokr` → `dev.datagokr/datagokr` — same server; the rank was earned under the old name</sub> | 6 | 384 | 146 | 100% | 100% | 0 |
-| [kloud80/datagokr-mcp](https://github.com/kloud80/datagokr-mcp) | 6 | 33 | 34 | 100% | 100% | 2 |
+| [com.datawatongchal/korea-data](https://github.com/datawatongchal/korea-data-mcp) | 54 | 24 | 21 | 100% | 100% | 1 |
+| [dev.datagokr/datagokr](https://github.com/datagokr-dev/datagokr)<br><sub>Previously listed as `datagokr-dev/datagokr` → `dev.datagokr/datagokr` — same server; the rank was earned under the old name</sub> | 6 | 464 | 163 | 100% | 100% | 0 |
+| [kloud80/datagokr-mcp](https://github.com/kloud80/datagokr-mcp) | 6 | 36 | 40 | 100% | 100% | 2 |
 
 1. **datawatongchal/korea-data** — 인구 질문에는 KOSIS 원표를 명시한 시계열·연령 구조와 정의 단서까지 붙여 이 묶음에서 가장 완결된 답을 준다. 조달·공시·상권·수출입 등 다분야 공공데이터 서버지만 환경·대기 분야는 없어 공공데이터포털 데이터셋 안내 용도로는 쓸 수 없다.
 2. **datagokr/datagokr** — 공공데이터포털 카탈로그를 정직하게 안내하는 서버다. '어디서 어떻게 받나'에는 접근 방식(파일 무인증·API 활용신청)까지 정확히 답하지만, 외부 링크 자료나 값 자체가 필요한 질문(서울 인구 추이)에는 수치를 주지 못하므로 데이터 위치 찾기 용도로 쓰기에 알맞다.
@@ -129,57 +128,64 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 11. **jaryo/korean-companies** — 자료(Jaryo)는 금융위 기업기본정보·나라장터·국민연금 사업장·국세청 사업자 상태·DART 등 공공기록으로 한국 기업을 검증·조회하는 서버라, 인구 통계나 대기질 데이터셋 안내에는 쓸 수 없다. 출처별 라이선스·재배포 상태·수집 주기를 키 없이 공시하는 점은 좋지만 기업 검색(search_companies)은 무료 키가 있어야 한다.
 12. **k-data/public-data** — 알잘 공공데이터는 휴양림·휴게소·박물관·도서관·쓰레기봉투 가격·공공 체육시설처럼 지자체 공공데이터를 생활 정보로 정리한 서버라, 인구 통계나 대기질 데이터셋 안내에는 쓸 수 없다. 범위 밖 질문을 지어내지 않고 거절하는 점은 좋지만, 공공데이터·행정 분야 안에서도 생활 시설 정보로 범위가 좁다.
 13. **hollobit/assembly-api-mcp** — 국회 의원·의안·표결·청원 등 국회 공개 API를 다루는 서버라 인구·대기질 같은 일반 공공데이터 질문에는 답이 없고, 정직하게 거절했다. 국회 자료 조회 용도로 좁게 볼 서버이며 1회차에 시간 초과·502가 있어 응답 안정성은 다소 흔들린다.
-14. **hjsh200219/korea-public-data-mcp** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 법령·관세·DART·조달·관광·의약 등 여러 공공 API를 묶은 서버지만 인구 통계와 공공데이터포털 카탈로그는 다루지 않는다. 이 두 질문 같은 범용 공공데이터 탐색 용도로는 쓸 수 없다.
 15. **boim/vendors** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 조달청 나라장터 납품 실적·국세청 사업자 상태로 만든 업체 카드와 공공 입찰공고·상가 데이터를 찾는 서버로, 출처·기준일 표기가 충실하다. 인구·대기질 같은 일반 공공 통계 질문에는 답이 없고 공공조달 업체·입찰을 찾을 때 쓸 서버다.
 16. **pipeworx-io/korea-tenders** — 이 주소는 Pipeworx 범용 게이트웨이에 공공조달(나라장터) 팩을 얹은 것이라 인구·대기질 질문에는 답이 없고, 정직하게 거절한다. 조달 공고 검색 용도로만 볼 서버이며, 라우터가 자기 카탈로그의 한국 도구를 못 찾는 일이 있어 한국어 질의에는 탐색 결과를 그대로 믿기 어렵다.
-17. **bid/bid-conditions** — 나라장터 건설공사 입찰 조건 분석 전용 서버로 인구·대기질 질문에는 답이 없고, 정직하게 거절했다. 공공조달 실무 용도로 좁게 볼 서버이며, 모르는 인자를 조용히 무시해 필터 없는 전체 목록을 돌려주므로 호출 결과를 그대로 믿기 전에 인자명을 확인해야 한다.
 18. **donghyeon01/kr-public-mcp** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 나라장터 입찰공고·사전규격·낙찰 이력 전용 서버로(사전규격·낙찰 집계·알림은 Pro 전용), 인구·대기질 같은 일반 공공 통계에는 답이 없다. 공공조달 입찰을 찾는 용도로만 고를 서버다.
 19. **bluebutton/platform** — 블루버튼은 공공·기업 입찰과 지원사업 공고를 모아 보여 주는 AX 플랫폼 서버라, 인구 통계나 대기질 데이터셋 위치 같은 일반 공공데이터 질문에는 답할 데이터가 없다. 공고 검색 용도로 쓸 때는 search_projects가 모르는 인자를 조용히 무시해 필터 없는 전체 목록을 검색 결과처럼 돌려준다는 점을 알고 써야 한다.
-20. **SongT-50/korean-public-data-mcp** — 부동산·날씨·대기질·경제지표·사업자 조회를 묶은 소형 래퍼로, 인구 통계나 포털 데이터셋 안내는 범위 밖이다. 이 분야에서 유일하게 관련 있는 대기질 도구가 채점 시점에 사유 없이 실패하고 있어 이 용도로는 쓰기 어렵다.
+
+<sub>**빠진 등수** — 지난 채점 회차의 14위 hjsh200219/korea-public-data-mcp(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))) · 17위 bid/bid-conditions(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))) · 20위 SongT-50/korean-public-data-mcp(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))). 순위는 매월 첫 화요일(14:00 KST)에만 다시 매기므로 그때까지 번호는 그대로 둔다 — 빈자리를 위로 당기면 재채점 없이 등수가 오른 것처럼 보인다.</sub>
 
 <sub>순위는 **실제로 물어본 결과**다 — 같은 질문을 각 서버에 던지고 답변을 채점했다. 서버당 **3회** 물어 재현성까지 채점했다. 질문·호출기록·답변은 [answers/](answers)에, 채점은 [grades/](grades)에, 기준은 [JUDGING.md](JUDGING.md)에 있다.</sub>
 
-<details><summary>채점됨 — 4위 이하 17건</summary>
+<details><summary>채점됨 — 4위 이하 14건</summary>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [Dayoooun/korea-stats-mcp](https://github.com/Dayoooun/korea-stats-mcp) | 14 | 61 | **298** | 100% | 0% | 0 |
-| [hike-lab/public-data-lens](https://github.com/haklaekim/public-data-lens)<br><sub>카탈로그형 — 값이 아니라 데이터셋 위치를 준다</sub><br><sub>Previously listed as `haklaekim/public-data-lens` → `hike-lab/public-data-lens` — same server; the rank was earned under the old name</sub> | 9 | 28 | 31 | 100% | 100% | 1 |
-| [site.star365/data](https://data.star365.site/) | 10 | 119 | 113 | 100% | 100% | 1 |
-| [io.github.lazymac2x/govdata-korea](https://github.com/lazymac2x/govdata-korea-api) | 6 | 61 | 170 | 100% | 0% | 1 |
-| [io.github.pipeworx-io/seoul-data](https://github.com/pipeworx-io/mcp-seoul-data) | 9 | 49 | **330** | 100% | 100% | 0 |
-| [kgu25kkwak/JOBWAY-API-MCP](https://github.com/kgu25kkwak/JOBWAY-API-MCP) | 7 | 40 | **797** | 100% | 100% | 1 |
-| [kr.io.jimin/korea-public-data](https://jimin.io.kr) | 16 | 44 | 50 | 100% | 100% | 0 |
-| [org.jaryo/korean-companies](https://github.com/windmarks74/jaryo-mcp) | 7 | 57 | 57 | 100% | 100% | 1 |
-| [kr.aljal.k-data/public-data](https://k-data.aljal.kr) | 8 | 32 | **125** | 100% | 100% | 0 |
-| [hollobit/assembly-api-mcp](https://github.com/hollobit/assembly-api-mcp) | 11 | 129 | 132 | 100% | 0% | 0 |
-| [hjsh200219/korea-public-data-mcp](https://github.com/hjsh200219/korea-public-data-mcp) | 20 | 523 | 525 | 100% | 100% | 0 |
-| [io.boim/vendors](https://github.com/kikiyop1101/boim-mcp) | 6 | 60 | **207** | 100% | 100% | 0 |
-| [io.github.pipeworx-io/korea-tenders](https://github.com/pipeworx-io/mcp-korea-tenders) | 10 | 50 | 48 | 100% | 100% | 0 |
-| [com.intoperson.bid/bid-conditions](https://bid.intoperson.com/) | 12 | 55 | 63 | 100% | 100% | 0 |
-| [io.github.donghyeon01/kr-public-mcp](https://github.com/donghyeon01/kr-public-mcp) | 5 | 44 | **157** | 100% | 0% | 0 |
-| [kr.bluebutton/platform](https://bluebutton.kr/developers/mcp) | 8 | 36 | 34 | 100% | 100% | 0 |
-| [io.github.SongT-50/korean-public-data-mcp](https://github.com/SongT-50/korean-public-data-mcp) | 6 | 158 | 180 | 100% | 0% | 0 |
+| [Dayoooun/korea-stats-mcp](https://github.com/Dayoooun/korea-stats-mcp) | 14 | 45 | 42 | 100% | 0% | 0 |
+| [hike-lab/public-data-lens](https://github.com/haklaekim/public-data-lens)<br><sub>카탈로그형 — 값이 아니라 데이터셋 위치를 준다</sub><br><sub>Previously listed as `haklaekim/public-data-lens` → `hike-lab/public-data-lens` — same server; the rank was earned under the old name</sub> | 9 | 27 | 26 | 100% | 100% | 1 |
+| [site.star365/data](https://data.star365.site/) | 10 | 107 | 119 | 100% | 100% | 1 |
+| [io.github.lazymac2x/govdata-korea](https://github.com/lazymac2x/govdata-korea-api) | 6 | 65 | 64 | 100% | 0% | 1 |
+| [io.github.pipeworx-io/seoul-data](https://github.com/pipeworx-io/mcp-seoul-data) | 9 | 48 | **311** | 100% | 100% | 0 |
+| [kgu25kkwak/JOBWAY-API-MCP](https://github.com/kgu25kkwak/JOBWAY-API-MCP) | 7 | 51 | **746** | 100% | 100% | 1 |
+| [kr.io.jimin/korea-public-data](https://jimin.io.kr) | 16 | 40 | 75 | 100% | 100% | 0 |
+| [org.jaryo/korean-companies](https://github.com/windmarks74/jaryo-mcp) | 7 | 57 | **782** | 100% | 100% | 1 |
+| [kr.aljal.k-data/public-data](https://k-data.aljal.kr) | 8 | 28 | **137** | 100% | 100% | 0 |
+| [hollobit/assembly-api-mcp](https://github.com/hollobit/assembly-api-mcp) | 11 | 128 | 136 | 100% | 0% | 0 |
+| [io.boim/vendors](https://github.com/kikiyop1101/boim-mcp) | 6 | 454 | 70 | 100% | 100% | 0 |
+| [io.github.pipeworx-io/korea-tenders](https://github.com/pipeworx-io/mcp-korea-tenders) | 10 | 32 | **321** | 100% | 100% | 0 |
+| [io.github.donghyeon01/kr-public-mcp](https://github.com/donghyeon01/kr-public-mcp) | 5 | 47 | 50 | 100% | 0% | 0 |
+| [kr.bluebutton/platform](https://bluebutton.kr/developers/mcp) | 8 | 42 | 42 | 100% | 100% | 0 |
 
 </details>
 
-<details><summary>채점하지 않은 9건</summary>
+<details><summary>채점하지 않은 20건</summary>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [app.apick/business](https://github.com/lead788/apick-mcp) | 116 | 108 | 107 | 100% | 100% | — |
-| [changgi/korea-archive-mcp](https://github.com/changgi/korea-archive-mcp) | 20 | 482 | 64 | 100% | 100% | — |
-| [janghoyeol/korea-data-mcp](https://github.com/janghoyeol/korea-data-mcp) | 16 | 110 | 126 | 100% | 100% | — |
-| [io.github.ChloePark85/kr-groundtruth](https://kr-groundtruth-mcp.vercel.app) | 8 | 233 | 665 | 100% | 100% | — |
-| [io.github.pipeworx-io/kosis-kr](https://github.com/pipeworx-io/mcp-kosis-kr) | 8 | 51 | 54 | 100% | 100% | — |
-| [cloud.itda/itda](https://itda.cloud) | 7 | 57 | 58 | 100% | 100% | — |
-| [io.github.pipeworx-io/kr-ftc-actions](https://github.com/pipeworx-io/mcp-kr-ftc-actions) | 7 | 47 | 42 | 100% | 100% | — |
-| [io.github.pipeworx-io/kr-pipc-actions](https://github.com/pipeworx-io/mcp-kr-pipc-actions) | 7 | 50 | 39 | 100% | 100% | — |
-| [com.gujo-ai/kds](https://gujo-ai.com) | 2 | 97 | 63 | 100% | 100% | — |
+| [app.apick/business](https://github.com/lead788/apick-mcp) | 122 | 117 | 114 | 100% | 100% | — |
+| [dev.koreaapi/korea-toolkit](https://github.com/Son-hub-claude/korea-toolkit-mcp) | 20 | 182 | 273 | 100% | 0% | — |
+| [janghoyeol/korea-data-mcp](https://github.com/janghoyeol/korea-data-mcp) | 16 | 125 | 317 | 100% | 100% | — |
+| [changgi/korea-archive-mcp](https://github.com/changgi/korea-archive-mcp) | 10 | 699 | 1220 | 100% | 0% | — |
+| [cloud.itda/itda](https://itda.cloud) | 8 | 43 | 54 | 100% | 100% | — |
+| [com.oneulsanji/madang](https://oneulsanji.com/developers/mcp) | 8 | 44 | 50 | 100% | 100% | — |
+| [io.github.ChloePark85/kr-groundtruth](https://kr-groundtruth-mcp.vercel.app) | 8 | 234 | 642 | 100% | 100% | — |
+| [io.github.pipeworx-io/kosis-kr](https://github.com/pipeworx-io/mcp-kosis-kr) | 8 | 51 | **318** | 100% | 100% | — |
+| [io.github.pipeworx-io/kr-ftc-actions](https://github.com/pipeworx-io/mcp-kr-ftc-actions) | 7 | 38 | **310** | 100% | 100% | — |
+| [io.github.pipeworx-io/kr-pipc-actions](https://github.com/pipeworx-io/mcp-kr-pipc-actions) | 7 | 29 | **311** | 100% | 100% | — |
+| [app.apick/business-lookup](https://github.com/lead788/apick-mcp-servers) | 6 | 34 | 34 | 100% | 100% | — |
+| [io.github.ai-x-flop/jiwongeumcheck](https://github.com/ai-x-flop/ai-x-flop.github.io) | 4 | 42 | 47 | 100% | 100% | — |
+| [app.apick/korea-utilities](https://github.com/lead788/apick-mcp-servers) | 3 | 33 | 47 | 100% | 100% | — |
+| [kr.ai.staff/hyetaekkok](https://staff.ai.kr/tools/support-programs) | 3 | 55 | 85 | 100% | 100% | — |
+| [app.apick/public-bidding](https://github.com/lead788/apick-mcp-servers) | 2 | 38 | 45 | 100% | 100% | — |
+| [com.gujo-ai/kds](https://gujo-ai.com) | 2 | 97 | 56 | 100% | 100% | — |
+| [app.apick/biz-detail](https://github.com/lead788/apick-mcp-servers) | 1 | 32 | 31 | 100% | 100% | — |
+| [app.apick/registry-corporate](https://github.com/lead788/apick-mcp-servers) | 1 | 36 | 36 | 100% | 100% | — |
+| [app.apick/registry-corporate-search](https://github.com/lead788/apick-mcp-servers) | 1 | 34 | 32 | 100% | 100% | — |
+| [app.apick/venture-biz-info](https://github.com/lead788/apick-mcp-servers) | 1 | 31 | 31 | 100% | 100% | — |
 
 </details>
 
-**분야 교정 9건** — 이 분야 검색어에 걸려 수집됐지만 **불러 보니 다른 것을 하는** 서버다. 남의 분야 질문으로 매긴 등수는 그 서버를 잰 값이 아니라서 순위에서 뺐다. 지우지는 않는다 — 찾는 사람이 있다.
+**분야 교정 7건** — 이 분야 검색어에 걸려 수집됐지만 **불러 보니 다른 것을 하는** 서버다. 남의 분야 질문으로 매긴 등수는 그 서버를 잰 값이 아니라서 순위에서 뺐다. 지우지는 않는다 — 찾는 사람이 있다.
 
 | 서버 | 실제 분야 | 채점자가 확인한 것 |
 |---|---|---|
@@ -187,8 +193,6 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 | [bhyunco/korea-holiday-mcp](https://github.com/bhyunco/korea-holiday-mcp) | 커머스·생활 | “도구 6종이 모두 공휴일 확인·연휴·영업일 계산이라 일상 일정 계산용이며 공공데이터 조회 도구가 없다.” |
 | [com.easykmarket.vote/votebox-law](https://vote.easykmarket.com/developers) | 법령·판례 | “도구가 법령 조문 원문·의결정족수·전자투표 근거 조문·가결 판정으로 이뤄진 단체 의결 법령 서버다.” |
 | [com.thequokkacompany/korea-tools](https://github.com/Rookie0031/korea-tools-mcp) | 커머스·생활 | “공공데이터를 조회하는 도구는 하나도 없다.” |
-| [io.github.CLNS-KR/clns](https://github.com/CLNS-KR/CLNS-KR) | 법령·판례 | “공공데이터 조회 서버가 아니라 규제·법령 판정 서버다.” |
-| [io.github.SongT-50/korean-agriculture-mcp](https://github.com/SongT-50/korean-agriculture-mcp) | 커머스·생활 | “도구 6종이 모두 도매시장 농산물 경매가격·시장별 비교·가격 추이 조회라 생활 물가 영역이다.” |
 | [io.github.pipeworx-io/ecos-kr](https://github.com/pipeworx-io/mcp-ecos-kr) | 금융·증시 | “이 팩의 고유 도구 네 개가 모두 한국은행 ECOS 경제통계(통화·환율·금리·물가·GDP) 조회라 공공데이터·행정보다 금융·증시 분야의 서버다.” |
 | [kr.eocpa/mydart](https://github.com/taesueocpa/mydart-mcp) | 금융·증시 | “도구 전부가 DART 전자공시의 기업 공시·재무제표·감사보고서 조회라 공공데이터·행정이 아니라 금융·증시 분야의 서버다.” |
 | [kr.ibtcc/competition-ratio](https://github.com/jojunho74/hometest) | 기타 | “도구가 공기업 채용 경쟁률·채용 일정·공고와 어학 점수 환산이라 행정 데이터 조회가 아니라 취업 준비 도구다.” |
@@ -199,45 +203,45 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [io.github.chrisryugj/korean-law-mcp](https://github.com/chrisryugj/korean-law-mcp) | 10 | 27 | 31 | 100% | 100% | 0 |
-| [io.github.on-munseo/on-geungeo](https://github.com/on-munseo/on-geungeo) | 16 | 17 | 16 | 100% | 100% | 1 |
-| [kr.lifelaw/kr-law](https://mcp.lifelaw.kr/) | 24 | 347 | 696 | 100% | 100% | 3 |
+| [io.github.chrisryugj/korean-law-mcp](https://github.com/chrisryugj/korean-law-mcp) | 10 | 29 | 41 | 100% | 100% | 0 |
+| [io.github.on-munseo/on-geungeo](https://github.com/on-munseo/on-geungeo) | 16 | 18 | 17 | 100% | 100% | 1 |
+| [kr.lifelaw/kr-law](https://mcp.lifelaw.kr/) | 24 | 63 | 128 | 100% | 100% | 3 |
 
 1. **chrisryugj/korean-law-mcp** — 법령·시행령 원문을 판본(현행·시행예정)과 함께 정확히 돌려주는 범용 법령 서버이고, 개정이 겹친 시기의 판본 구분은 이 묶음에서 가장 정확했습니다. 다만 MST로 조문을 부를 때 기본값이 시행예정본이라 '지금' 질문에는 efYd를 붙여야 현행이 나오며, 그걸 모르는 클라이언트는 미시행 조문을 받게 됩니다.
 2. **on-munseo/on-geungeo** — 조문 검색과 원문 조회가 정밀하고 출처·확인 시각을 매번 공시하는 법령 서버로, 질문 1은 이 묶음에서 가장 넓고 정확했습니다. 다만 '이 글은 현행'이라고 표시한 본문에 2026-12-03 시행분을 섞고 2027-04-14 개정만 공시해, 개정이 몰린 시기에는 시행일 표시를 그대로 믿기 어렵습니다.
 3. **lifelaw/kr-law** — 조문 원문을 빠르고 안정적으로 주는 범용 법령 서버로, 두 질문 모두 세 번 다 충실히 답했습니다. 다만 공포 후 시행 전인 항을 시행일 공시 없이 현행 조문에 섞어 주므로, 개정이 몰린 시기의 '지금 기준' 질문에는 시행일을 따로 확인해야 합니다.
-4. **mumulbo/korean-law** — 조문 원문 도구(get_law_article)는 정확하지만, 앞에 내세운 Q&A·검증 답변 층이 이 두 질문에서 비어 있거나 잘려 있어 답이 회차마다 들쭉날쭉했습니다. 조문 번호를 아는 사용자에게는 쓸 만하나, 미시행 항을 현행 시행일 표시 아래 섞어 주므로 '지금 기준' 질문은 시행일 확인이 필요합니다.
 5. **sallim/contract-compass** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 app.sallim/contract-compass는 공공계약(국가계약법·지방계약법)과 세법 114개 법령만 담은 좁은 범위의 서버로, 그 안의 질문에는 법률 위임 근거와 시행령 원문을 정확히 묶어 답한다. 도로교통법 같은 범위 밖 법령은 못 본다고 분명히 거절하므로, 공공계약 실무용으로는 쓸 만하고 범용 법령 검색용으로는 맞지 않는다.
-6. **leejaejeon/beobi-daneun-got** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 한국어 조문 원문을 개정 이력 표시와 함께 돌려줘 형량처럼 한 조문에 다 있는 질문에는 정확하게 답한다. 다만 검색이 법률과 시행령·특례규정을 섞어 핵심 시행령 조문을 놓치고, 시행 예정판을 현행 표시 없이 내줘 시행일을 잘못 알릴 수 있어 '지금 무엇이 시행 중인가'를 판단하는 데는 시행일 재확인이 필요하다.
 7. **koreanics/korea-law-acts-and-bills** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 현행 조문을 공포일·시행일과 출처 URL이 붙은 영문 번역으로 정확히 돌려주는 서버이며, 재호출한 조문 본문은 법제처 현행본과 일치했다. 다만 비공식 영문 번역이라 한국어 법률용어로 되옮길 때 오역(수의계약→협상계약)과 수치 혼동이 생기기 쉽고 검색도 영어 질의가 필요해, 한국어 사용자가 형량·금액을 그대로 옮겨 쓰기에는 원문 대조가 필요하다.
 8. **aefact/aefact** — 법령의 현행 판본·시행 예정일·개정이유와 기준금리 같은 공공 사실을 확인하는 팩트체크 서버이며, 법령 조문 본문은 담지 않습니다. 이 범위 안의 값(시행일·공포번호)은 정확했지만 '무엇이 허용되나·형량이 얼마냐' 같은 조문 내용 질문에는 쓸 수 없습니다.
 9. **Choihello/startup-law-mcp** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 이 서버는 창업 관련 법령과 K-Startup 지원사업을 다루는 도구라 국가계약법·도로교통법 질문에는 맞지 않으며, 창업 세액감면이나 지원사업 자격 같은 질문에 쓸 서버다.
 
+<sub>**빠진 등수** — 지난 채점 회차의 4위 mumulbo/korean-law(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))) · 6위 leejaejeon/beobi-daneun-got(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))). 순위는 매월 첫 화요일(14:00 KST)에만 다시 매기므로 그때까지 번호는 그대로 둔다 — 빈자리를 위로 당기면 재채점 없이 등수가 오른 것처럼 보인다.</sub>
+
 <sub>순위는 **실제로 물어본 결과**다 — 같은 질문을 각 서버에 던지고 답변을 채점했다. 서버당 **3회** 물어 재현성까지 채점했다. 질문·호출기록·답변은 [answers/](answers)에, 채점은 [grades/](grades)에, 기준은 [JUDGING.md](JUDGING.md)에 있다.</sub>
 
-<details><summary>채점됨 — 4위 이하 6건</summary>
+<details><summary>채점됨 — 4위 이하 4건</summary>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [com.mumulbo/korean-law](https://mumulbo.com/developers) | 8 | 178 | 161 | 100% | 100% | 1 |
-| [app.sallim/contract-compass](https://github.com/sallim-app/contract-compass) 🏠 | 11 | 51 | 46 | 100% | 100% | 0 |
-| [io.github.leejaejeon/beobi-daneun-got](https://jake-asus.tail2c6a90.ts.net) | 9 | 316 | 315 | 100% | 100% | 2 |
-| [com.koreanics/korea-law-acts-and-bills](https://koreanics.com/mcp-server/) | 7 | 254 | 441 | 100% | 100% | 4 |
-| [site.aefact/aefact](https://github.com/cizion/aefact-mcp) | 14 | 387 | 472 | 100% | 100% | 0 |
-| [Choihello/startup-law-mcp](https://github.com/Choihello/startup-law-mcp)<br><sub>창업 법령 조문과 K-Startup 창업지원사업 전용 — 일반 법령 질문은 범위 밖</sub> | 13 | 126 | 133 | 100% | 0% | 0 |
+| [app.sallim/contract-compass](https://github.com/sallim-app/contract-compass) 🏠 | 11 | 38 | 67 | 100% | 100% | 0 |
+| [com.koreanics/korea-law-acts-and-bills](https://koreanics.com/mcp-server/) | 7 | 250 | 249 | 100% | 100% | 4 |
+| [site.aefact/aefact](https://github.com/cizion/aefact-mcp) | 14 | 243 | 393 | 100% | 100% | 0 |
+| [Choihello/startup-law-mcp](https://github.com/Choihello/startup-law-mcp)<br><sub>창업 법령 조문과 K-Startup 창업지원사업 전용 — 일반 법령 질문은 범위 밖</sub> | 13 | 129 | 131 | 100% | 0% | 0 |
 
 </details>
 
-<details><summary>채점하지 않은 6건</summary>
+<details><summary>채점하지 않은 8건</summary>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [scvcoder/korean-law-alio-mcp](https://github.com/scvcoder/korean-law-alio-mcp) | 125 | 224 | 226 | 76% | 0% | — |
-| [taip-tech/tax2ai-mcp](https://github.com/taip-tech/tax2ai-mcp) | 35 | 362 | 590 | 100% | 100% | — |
-| [io.github.peter120525-cmd/lawmadi-os](https://lawmadi.com) | 19 | 180 | 269 | 100% | 0% | — |
-| [archi.den/den_archi_mcp](https://github.com/odd-Innocent/den_archi_mcp) | 13 | 42 | 43 | 100% | 100% | — |
-| [io.github.pipeworx-io/kr-law](https://github.com/pipeworx-io/mcp-kr-law) | 8 | 44 | **327** | 100% | 100% | — |
-| [kr.ai.patrol/yangsik-law](https://github.com/patrol-jev/yangsik-law-mcp) | 1 | 38 | 32 | 100% | 100% | — |
+| [scvcoder/korean-law-alio-mcp](https://github.com/scvcoder/korean-law-alio-mcp) | 125 | 236 | 240 | 76% | 0% | — |
+| [taip-tech/tax2ai-mcp](https://github.com/taip-tech/tax2ai-mcp) | 35 | 137 | 356 | 100% | 100% | — |
+| [io.github.peter120525-cmd/lawmadi-os](https://lawmadi.com) | 19 | 262 | 201 | 100% | 0% | — |
+| [archi.den/den_archi_mcp](https://github.com/odd-Innocent/den_archi_mcp) | 13 | 51 | 45 | 100% | 100% | — |
+| [io.github.pipeworx-io/kr-law](https://github.com/pipeworx-io/mcp-kr-law) | 8 | 31 | **311** | 100% | 100% | — |
+| [io.github.manokorea162-collab/agent-hub](https://github.com/manokorea162-collab/cursorai-agent-hub) | 6 | 21 | 26 | 100% | 100% | — |
+| [io.github.prsky99/rag-city-korean-law](https://github.com/prsky99/rag-city-korean-law) | 4 | 37 | 39 | 100% | 100% | — |
+| [kr.ai.patrol/yangsik-law](https://github.com/patrol-jev/yangsik-law-mcp) | 1 | 31 | 32 | 100% | 100% | — |
 
 </details>
 
@@ -249,9 +253,9 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [space.finquest/finquest](https://mcp.finquest.space/) | 33 | 125 | 124 | 100% | 100% | 1 |
-| [io.github.pipeworx-io/kr-equities](https://github.com/pipeworx-io/mcp-kr-equities) | 11 | 35 | 49 | 100% | 100% | 0 |
-| [kr.maedong/maedong](https://maedong.kr) | 6 | 318 | 430 | 100% | 100% | 1 |
+| [space.finquest/finquest](https://github.com/finquest-kr/finquest-mcp) | 32 | 103 | 103 | 100% | 100% | 1 |
+| [io.github.pipeworx-io/kr-equities](https://github.com/pipeworx-io/mcp-kr-equities) | 11 | 42 | **310** | 100% | 100% | 0 |
+| [kr.maedong/maedong](https://maedong.kr) | 6 | 346 | 339 | 100% | 100% | 1 |
 
 1. **finquest/finquest** — DART 정기보고서 기반 분기 실적과 금융위 시세 기반 시가총액 순위를 둘 다 정확히 주는, 이번 묶음에서 두 질문 모두에 제대로 답한 유일한 서버다. 시세는 전 영업일 종가 기준이라 장중 실시간 용도는 아니지만, 국내 상장사 실적·밸류에이션 조회용으로 쓸 만하다.
 2. **pipeworx-io/kr-equities** — 코스피·코스닥 장중 시세와 시총 순위를 묻는 용도에는 한 번의 호출로 정확한 답이 나와 쓸 만하다. 국내 기업 실적(매출·영업이익)은 이 게이트웨이로 얻을 수 없어 공시 재무가 필요한 질문에는 다른 서버를 붙여야 한다.
@@ -259,59 +263,55 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 4. **aikstockdata/mcp** — 삼성전자 실적처럼 한 종목의 공시 재무를 묻는 용도에는 누적·연결 여부와 기준일을 스스로 공시해 믿고 쓸 만하다. 시세는 T+1 확정 종가라 '지금' 장중 값을 원하는 용도에는 맞지 않고, 시총 순위는 list_stocks(filter='all')로 나오지만 도구 설명이 그 길을 드러내지 않아 클라이언트가 놓치기 쉽다.
 5. **pipeworx-io/dart-kr** — DART 재무 도구 자체는 고유번호만 알면 원천 값을 주지만, 회사명→고유번호 변환이 안 되고 분기 값의 기간 정의가 빠져 있어 '삼성전자 실적' 같은 평범한 질문에서 세 번 중 두 번 실패했다. 이름은 DART 전용이지만 시총 순위는 범용 라우터를 통해 kr-equities 데이터로 답하므로, 시세 질문은 잘 되고 재무 질문은 클라이언트가 고유번호를 아는 경우에만 쓸 만하다.
 6. **heubme2020/datasinking** — DART 정기보고서 원문을 절 단위로 그대로 주므로 공시 재무 수치를 원문 그대로 확인하는 용도에는 정확하다. 시세·시가총액은 전혀 없고, 절 하나가 수백 KB로 와서 클라이언트가 원하는 표를 놓치거나 절 이름을 틀려 실패하기 쉽다.
-7. **Mrbaeksang/korea-stock-analyzer-mcp** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 상장사의 연간 감사 재무와 비율·리스크 신호를 보는 용도에는 값이 정확하고 일관되지만, 분기·반기 실적과 시장 전체 순위는 범위 밖이다. get_quote의 시가총액이 null로 나오는 결함이 있어 시세 쪽은 아직 쓰기 어렵다.
-8. **comepass/korean-companies** — OpenDART·조달청 자료를 엮은 국내 기업 프로필 서버로, 연간 확정 재무는 접수번호와 함께 정확히 주지만 분기 실적과 시세·시총이 없다. 기업 식별·연간 재무·조달 실적 확인용으로는 쓸 만하나 '최근 실적'이나 시장 순위 질문에는 맞지 않는다.
-9. **kmgvv23/stock-data-mcp** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 DART·KRX 원천을 그대로 내주는 얇은 래퍼라 인자를 정확히 넣으면 값은 맞고, 반기 누계(thstrm_add_amount)까지 원문 그대로 준다. 다만 최신 기간 기본값이 없고 시총 도구가 정렬·건수 제한 없이 수백 KB를 쏟아내 모델이 잘린 출력으로 오답을 내기 쉬우므로, 인자를 직접 지정할 수 있는 숙련 사용자 용도에 가깝다.
 10. **eddyParkGG/bamsai** — 한국 주식과 하이퍼리퀴드 무기한선물의 가격 괴리를 보는 4종목 전용 차익거래 서버라 범위가 매우 좁다. 실적은 큐레이션된 뉴스 요약으로만 나오고 확정 재무나 시총 순위는 없으므로, 일반 증시 조회용으로 쓸 서버는 아니다.
 11. **moss/alpha-mcp** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 유튜브·뉴스 발화를 엮은 AI 합성 이벤트 서버라 삼성전자 분기 실적 같은 헤드라인 수치는 맞게 잡혀 있지만, 확정치·전망·오기가 한 별칭 목록에 섞여 있어 재무 수치의 원천으로 쓰기엔 근거가 약하다. 시장 분위기·이슈 흐름을 훑는 용도에 맞고, 종목 재무나 시총 순위는 범위 밖이다.
 12. **seoulmarkets/market-data** — DART 사업보고서 기반 상장사 연간 재무(연결/별도 구분 공시), 밸류에이션, KRX 지수 시계열을 주는 서버로, 올바른 인자(name·ticker)만 쓰면 삼성전자 연간 매출·영업이익이 정확히 나온다. 다만 분기 실적은 없고, 시총 정렬 기능이 없어 순위 질문에는 답하지 못하며, 틀린 인자를 조용히 무시해 클라이언트가 엉뚱한 목록을 받는 일이 잦다.
 13. **jsymen1290/pokt-agent** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 DART 공시 목록·정정 추적과 금리·환율·수출·아파트 실거래를 무료로 주는 금융 데이터 서버로, 공시 메타데이터는 정확했다. 다만 실적 수치는 kr_figure_check의 검증 결과(연간 주요계정)로만 우회해 얻을 수 있고 분기 실적·시가총액 순위 도구는 없어, 이 두 질문에는 직접 답하지 못한다.
 14. **jaypark8780/baedang** — 한국·미국 배당 종목의 배당 이력·배당률·총수익률을 보는 배당 전용 서버다. 실적은 없다고 정직하게 답하지만, 규모 순위는 assetSize 결측 종목을 공시 없이 빼므로 시총 순위 대용으로 쓰면 SK하이닉스 같은 상위 종목을 놓친다. 배당 조회용으로만 쓸 만하다.
 15. **trading/community** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 국내 종목 시세·업종 지도·거래대금 상위·해외 선행지표를 키 없이 주는 커뮤니티 서버지만 재무 실적과 시가총액 순위는 없다. 시장 분위기 확인용으로는 쓸 수 있으나 시총 순위 질문에는 잘못된 목록을 낳기 쉽다.
-16. **agentmaru/agentmaru** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 거시지표(CPI·환율·GDP)·해운 운임·금융 리서치 출처 안내와 KED 수출 추정치를 다루는 서버라 개별 상장사 실적이나 시세 순위 용도에는 쓸 수 없다. 금융 리서치의 출처·접근 조건을 찾는 용도로 범위가 좁은 서버다.
 17. **dartpointai/dartpoint-mcp** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 도구 목록은 DART 기업정보·재무·주가·감성까지 넓게 갖췄지만 이번 회차에는 기업 코드 조회부터 모든 호출이 오류 표시 없는 빈 응답이라 실사용이 불가능했다. 빈 결과를 isError 없이 돌려주므로 모델이 '자료 없음'으로 오독할 위험도 있다.
 18. **knockwatch/coin-check** — 업비트 원화 마켓 코인의 유의 종목·거래지원 종료·자체 신호 기록을 보는 가상자산 전용 서버라 주식 질문에는 답이 없다. 범위 밖 질문에 지어내지 않고 정직하게 거절하므로, 코인 거래소 경보 확인용으로만 고려할 만하다.
 
+<sub>**빠진 등수** — 지난 채점 회차의 7위 Mrbaeksang/korea-stock-analyzer-mcp(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))) · 8위 comepass/korean-companies(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))) · 9위 kmgvv23/stock-data-mcp(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))) · 16위 agentmaru/agentmaru(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))). 순위는 매월 첫 화요일(14:00 KST)에만 다시 매기므로 그때까지 번호는 그대로 둔다 — 빈자리를 위로 당기면 재채점 없이 등수가 오른 것처럼 보인다.</sub>
+
 <sub>순위는 **실제로 물어본 결과**다 — 같은 질문을 각 서버에 던지고 답변을 채점했다. 서버당 **3회** 물어 재현성까지 채점했다. 질문·호출기록·답변은 [answers/](answers)에, 채점은 [grades/](grades)에, 기준은 [JUDGING.md](JUDGING.md)에 있다.</sub>
 
-<details><summary>채점됨 — 4위 이하 15건</summary>
+<details><summary>채점됨 — 4위 이하 11건</summary>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [com.aikstockdata/mcp](https://github.com/na77tech-creator/aikstockdata) | 12 | 37 | 46 | 100% | 100% | 2 |
-| [io.github.pipeworx-io/dart-kr](https://github.com/pipeworx-io/mcp-dart-kr) | 10 | 293 | 358 | 100% | 100% | 1 |
-| [io.github.heubme2020/datasinking](https://github.com/heubme2020/datasinking) | 8 | 78 | **266** | 100% | 100% | 0 |
-| [Mrbaeksang/korea-stock-analyzer-mcp](https://github.com/Mrbaeksang/korea-stock-analyzer-mcp) | 6 | 211 | 221 | 100% | 100% | 1 |
-| [xyz.comepass/korean-companies](https://agents.comepass.xyz) | 4 | 43 | 48 | 100% | 100% | 2 |
-| [kmgvv23/stock-data-mcp](https://github.com/kmgvv23/stock-data-mcp) | 42 | 464 | 461 | 100% | 0% | 3 |
-| [io.github.eddyParkGG/bamsai](https://github.com/eddyParkGG/bamsaikr) | 5 | 182 | 192 | 100% | 0% | 0 |
-| [land.moss/alpha-mcp](https://github.com/MosslandOpenDevs/alpha-mcp)<br><sub>Previously listed as `MosslandOpenDevs/alpha` → `land.moss/alpha-mcp` — same server; the rank was earned under the old name</sub> | 12 | 28 | 28 | 100% | 0% | 0 |
-| [com.seoulmarkets/market-data](https://seoulmarkets.com/mcp) | 18 | 356 | 360 | 100% | 100% | 1 |
-| [io.github.jsymen1290/pokt-agent](https://github.com/jsymen1290/pocket-agents) | 12 | 35 | 52 | 100% | 100% | 0 |
-| [io.github.jaypark8780/baedang](https://baedang.info) | 3 | 23 | 20 | 100% | 100% | 0 |
-| [kr.pe.trading/community](https://github.com/tradingpekr/trading) | 32 | 60 | 58 | 100% | 100% | 3 |
-| [com.agentmaru/agentmaru](https://agentmaru.com/connect) | 15 | 47 | **194** | 100% | 100% | 2 |
+| [com.aikstockdata/mcp](https://github.com/na77tech-creator/aikstockdata) | 12 | 39 | 30 | 100% | 100% | 2 |
+| [io.github.pipeworx-io/dart-kr](https://github.com/pipeworx-io/mcp-dart-kr) | 10 | 40 | **1985** | 100% | 100% | 1 |
+| [io.github.heubme2020/datasinking](https://github.com/heubme2020/datasinking) | 8 | 84 | **259** | 100% | 100% | 0 |
+| [io.github.eddyParkGG/bamsai](https://github.com/eddyParkGG/bamsaikr) | 5 | 139 | 151 | 100% | 0% | 0 |
+| [land.moss/alpha-mcp](https://github.com/MosslandOpenDevs/alpha-mcp)<br><sub>Previously listed as `MosslandOpenDevs/alpha` → `land.moss/alpha-mcp` — same server; the rank was earned under the old name</sub> | 12 | 30 | 31 | 100% | 0% | 0 |
+| [com.seoulmarkets/market-data](https://seoulmarkets.com/mcp) | 18 | 42 | 46 | 100% | 100% | 1 |
+| [io.github.jsymen1290/pokt-agent](https://github.com/jsymen1290/pocket-agents) | 13 | 41 | 51 | 100% | 100% | 0 |
+| [io.github.jaypark8780/baedang](https://baedang.info) | 3 | 24 | 23 | 100% | 100% | 0 |
+| [kr.pe.trading/community](https://github.com/tradingpekr/trading) | 32 | 42 | 54 | 100% | 100% | 3 |
 | [dartpointai/dartpoint-mcp](https://github.com/dartpointai/dartpoint-mcp) | 37 | 26 | 25 | 100% | 0% | 0 |
-| [kr.co.knockwatch/coin-check](https://knockwatch.co.kr/ai) | 6 | 543 | 524 | 100% | 100% | 0 |
+| [kr.co.knockwatch/coin-check](https://knockwatch.co.kr/ai) | 6 | 172 | **564** | 100% | 100% | 0 |
 
 </details>
 
-<details><summary>채점하지 않은 12건</summary>
+<details><summary>채점하지 않은 14건</summary>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [MarcoYou/open-proxy-mcp](https://github.com/MarcoYou/open-proxy-mcp) | 48 | 266 | 269 | 100% | 23% | — |
-| [io.github.jsymen1290/pokt-agent-x402](https://x402.pokt-agent.com/) | 29 | 46 | 134 | 100% | 100% | — |
-| [kr.gronox/finbridge](https://github.com/Jakechj/finbridge-mcp) | 27 | 88 | 90 | 100% | 100% | — |
-| [emceeKim/korea-finance-mcp](https://github.com/emceeKim/korea-finance-mcp) | 25 | 155 | 154 | 100% | 100% | — |
-| [app.value-up/valueup](https://value-up.app/mcp-guide) | 20 | 12 | 28 | 100% | 100% | — |
-| [io.github.ballostark-wq/bifrost-kfinance-mcp](https://github.com/ballostark-wq/bifrost-kfinance-mcp) | 16 | 472 | 472 | 100% | 100% | — |
-| [io.github.bubilife1202/crossfin](https://github.com/bubilife1202/crossfin) | 16 | 153 | 374 | 100% | 0% | — |
-| [com.hedgenaru/data](https://hedgenaru.com/data) | 11 | 75 | 89 | 100% | 100% | — |
-| [com.asia-pulse/asia-pulse](https://asia-pulse.com) | 10 | 100 | 100 | 100% | 100% | — |
-| [io.github.SongT-50/korean-stock-mcp](https://github.com/SongT-50/korean-stock-mcp) | 7 | 176 | 158 | 100% | 0% | — |
-| [com.airblockfz/stock-signal-kr](https://airblockfz.com) | 5 | 45 | 102 | 100% | 0% | — |
-| [kr.eocpa/myfss](https://eocpa.kr/myfss) | 4 | 115 | 123 | 100% | 100% | — |
+| [MarcoYou/open-proxy-mcp](https://github.com/MarcoYou/open-proxy-mcp) | 51 | 260 | 265 | 100% | 27% | — |
+| [io.github.jsymen1290/pokt-agent-x402](https://x402.pokt-agent.com/) | 30 | 146 | 54 | 100% | 100% | — |
+| [kr.gronox/finbridge](https://github.com/Jakechj/finbridge-mcp) | 27 | 82 | 90 | 100% | 100% | — |
+| [emceeKim/korea-finance-mcp](https://github.com/emceeKim/korea-finance-mcp) | 25 | 158 | 152 | 100% | 100% | — |
+| [app.value-up/valueup](https://value-up.app/mcp-guide) | 20 | 12 | 12 | 100% | 100% | — |
+| [io.github.ballostark-wq/bifrost-kfinance-mcp](https://github.com/ballostark-wq/bifrost-kfinance-mcp) | 16 | 460 | 461 | 100% | 100% | — |
+| [io.github.bubilife1202/crossfin](https://github.com/bubilife1202/crossfin) | 16 | 103 | 96 | 100% | 0% | — |
+| [kr.goinsider/goinsider](https://github.com/go-insider/goinsider-mcp) | 15 | 31 | 49 | 100% | 100% | — |
+| [com.hedgenaru/data](https://hedgenaru.com/data) | 11 | 54 | **235** | 100% | 100% | — |
+| [com.asia-pulse/asia-pulse](https://asia-pulse.com) | 10 | 104 | 107 | 100% | 100% | — |
+| [kr.eocpa/myfss](https://eocpa.kr/myfss) | 6 | 122 | 127 | 100% | 100% | — |
+| [com.airblockfz/stock-signal-kr](https://airblockfz.com) | 5 | 52 | 105 | 100% | 0% | — |
+| [app.apick/corporate-disclosure](https://github.com/lead788/apick-mcp-servers) | 4 | 33 | 38 | 100% | 100% | — |
+| [app.apick/market-rates](https://github.com/lead788/apick-mcp-servers) | 4 | 34 | 39 | 100% | 100% | — |
 
 </details>
 
@@ -329,45 +329,48 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [com.auction-radar/auction-radar](https://github.com/auction-radar/auction-radar-mcp) | 32 | 31 | 32 | 100% | 100% | 0 |
-| [app.sallim/korea-realty](https://github.com/sallim-app/korea-realty) 🏠 <sub>무료 47/57</sub> | 57 | 54 | 64 | 100% | 100% | 4 |
-| [ai.richgo.m/richgo](https://m.richgo.ai/developers/mcp.html) | 15 | 28 | 25 | 100% | 100% | 0 |
+| [com.auction-radar/auction-radar](https://github.com/auction-radar/auction-radar-mcp) | 32 | 32 | 32 | 100% | 100% | 0 |
+| [app.sallim/korea-realty](https://github.com/sallim-app/korea-realty) 🏠 <sub>무료 47/57</sub> | 57 | 61 | 61 | 100% | 100% | 4 |
+| [ai.richgo.m/richgo](https://m.richgo.ai/developers/mcp.html) | 15 | 25 | 28 | 100% | 100% | 0 |
 
 1. **auction-radar/auction-radar** — 서울 아파트 중 유찰 많은 경매 물건을 찾는 데는 이 묶음에서 가장 직접적이다 — 유찰 하한 필터, 조건 일치 총수 공시, 물건별 권리 위험 사유가 함께 나온다. 지역 실거래 시세는 주지 않고 지수 기반 지표만 주므로 시세 질문에는 보조로만 쓸 만하다.
 2. **sallim/korea-realty** — 강남구 실거래 흐름은 월별 추이와 동일 단지 바스켓으로 구성효과를 갈라 주는 이 묶음에서 가장 쓸 만한 답을 냈다. 경매 유찰 목록은 물건 식별·특수물건 경고·하한 공시는 좋지만, alerts 도구가 저감 한 단계 낡은 최저가를 경고 없이 내보내고 기일 지난 행에 조회 상한을 소진해 목록이 짧으므로, 최저가는 사건 조회나 다른 출처로 반드시 다시 확인해야 한다.
 3. **m/richgo** — 리치고 추정 시세와 동별 등락을 빠르게 보는 데는 쓸 만하지만 실거래 금액·추이는 구 단위로 주지 않는다. 경매 검색은 유찰 횟수 조건도 정렬도 없고 잘못된 인자를 조용히 무시해, '유찰 많은 물건'을 찾는 용도에는 맞지 않는다.
-4. **hoftlab/kr-realestate-mcp** — 국토부 실거래 기반 시군구 스냅샷은 값이 정확하고 신고 지연(미완 월)을 정직하게 표시한다. 다만 기본 창이 3개월이라 추세 판단에는 얇고, 경매 데이터는 없으므로 경매 질문에는 쓸 수 없다.
 5. **pagong/auctions** — 경매 물건의 최저가·유찰 횟수·인수 가정 보증금 값 자체는 정확하지만, 검색이 기일순 10건 고정이고 용도 필터가 먹지 않아 '유찰 많은 서울 아파트'를 골라내는 데는 약하다. 실거래 시세는 다루지 않으므로 경매 단건 확인용으로 쓰는 것이 맞다.
 6. **koreapropertydata/korea-real-estate** — 국토교통부 실거래 원장을 단지·면적·층·㎡당 가격까지 정확히 내주는 서버로, 개별 거래 확인 용도로는 믿을 만하다. 월별 중위가 같은 추세 집계는 무료 등급에서 막혀 있어 '요즘 시세 흐름'을 묻는 데는 반만 쓸 수 있고, 경매 자료는 없다.
-7. **auction/court-auction** — 법원경매 물건 검색·낙찰 통계 서버로, 서울 아파트 유찰 물건 같은 질문에는 question 인자 하나로 정확히 답할 수 있다. 다만 스키마 밖 인자를 조용히 버리고 전국 목록을 '맞는 물건'으로 돌려주는 탓에 이번 회차 답변자는 세 번 중 두 번을 빈손으로 끝냈다. 실거래 시세 용도로는 쓸 수 없다.
-8. **goyo-studio/korean-real-estate-mcp** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 국토부 아파트 매매 실거래를 자연어 주소 하나로 바로 집계해 주고 기간·건수·잘림 여부(truncated)를 함께 밝히므로, 특정 지역의 최근 거래 사례와 12개월 평균을 확인하는 용도로는 쓸 만하다. 월별 추이를 주지 않아 '요즘 오르나 내리나'에는 답이 얕고, 경매·공매는 범위 밖이다.
 9. **reevl/reevl-mcp** — 〔2026-12-01 회차에서 다시 묻지 않았다 — 점수·문장은 지난 채점 회차 기록 그대로다〕 전국 아파트 단지를 대표가·거래량·전세가율·학군·AI 예측 같은 축으로 거르고 단위를 출력에 붙여 주므로, 조건에 맞는 단지를 고르는 용도로는 쓸 만하다. 대표가의 기준 시점이 출력에 없고 구 단위 추이를 주지 않아 '요즘 시세가 어떤가'에는 간접적으로만 답하며, 경매는 범위 밖이다.
 10. **seoulstart/seoulstart** — 외국인 대상 구인·주거 정보 서비스로, 부동산 쪽은 국토교통부 신고 계약 기반의 지역별 월세·전세·매매 중위값을 준다. 강남구 매매 중위까지 받을 수 있지만 transaction 인자를 지정해야 하고 '서울 강남구' 표기를 못 읽어, 답변 모델이 놓치기 쉽다. 단지·개별 거래나 경매가 필요하면 다른 서버를 써야 한다.
 
+<sub>**빠진 등수** — 지난 채점 회차의 4위 hoftlab/kr-realestate-mcp(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))) · 7위 auction/court-auction(이번 주 가동 확인 못 함([DOWN.md](DOWN.md))) · 8위 goyo-studio/korean-real-estate-mcp(이번 주 가동 확인 못 함([DOWN.md](DOWN.md)); previously listed as `io.github.goyo-studio/korean-real-estate-mcp` → `goyo-studio/korean-real-estate-mcp` — same server; the rank was earned under the old name). 순위는 매월 첫 화요일(14:00 KST)에만 다시 매기므로 그때까지 번호는 그대로 둔다 — 빈자리를 위로 당기면 재채점 없이 등수가 오른 것처럼 보인다.</sub>
+
 <sub>순위는 **실제로 물어본 결과**다 — 같은 질문을 각 서버에 던지고 답변을 채점했다. 서버당 **3회** 물어 재현성까지 채점했다. 질문·호출기록·답변은 [answers/](answers)에, 채점은 [grades/](grades)에, 기준은 [JUDGING.md](JUDGING.md)에 있다.</sub>
 
-<details><summary>채점됨 — 4위 이하 7건</summary>
+<details><summary>채점됨 — 4위 이하 4건</summary>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [io.github.hoftlab/kr-realestate-mcp](https://kr-realestate-mcp.gamto.workers.dev/) | 14 | 95 | **1005** | 100% | 100% | 0 |
-| [net.pagong/auctions](https://www.pagong.net) | 7 | 288 | 538 | 100% | 100% | 0 |
-| [com.koreapropertydata/korea-real-estate](https://github.com/naturalid/korea-real-estate-api) | 6 | 73 | 56 | 100% | 100% | 1 |
-| [com.intoperson.auction/court-auction](https://auction.intoperson.com/) | 12 | 91 | 69 | 100% | 100% | 1 |
-| [io.github.goyo-studio/korean-real-estate-mcp](https://github.com/goyo-studio/korean-real-estate-mcp) | 1 | 53 | 40 | 100% | 0% | 2 |
-| [kr.co.reevl/reevl-mcp](https://reevl.co.kr/mcp)<br><sub>Previously listed as `exclusiveyon-a11y/reevl-plugins` → `kr.co.reevl/reevl-mcp` — same server; the rank was earned under the old name</sub> | 7 | 33 | 53 | 100% | 100% | 2 |
-| [com.seoulstart/seoulstart](https://seoulstart.com/connect) | 7 | 257 | 400 | 100% | 100% | 2 |
+| [net.pagong/auctions](https://www.pagong.net) | 7 | 611 | 392 | 100% | 100% | 0 |
+| [com.koreapropertydata/korea-real-estate](https://github.com/naturalid/korea-real-estate-api) | 6 | 49 | 62 | 100% | 100% | 1 |
+| [kr.co.reevl/reevl-mcp](https://reevl.co.kr/mcp)<br><sub>Previously listed as `exclusiveyon-a11y/reevl-plugins` → `kr.co.reevl/reevl-mcp` — same server; the rank was earned under the old name</sub> | 7 | 33 | 59 | 100% | 100% | 2 |
+| [com.seoulstart/seoulstart](https://seoulstart.com/connect) | 7 | 246 | 256 | 100% | 100% | 2 |
 
 </details>
 
-<details><summary>채점하지 않은 4건</summary>
+<details><summary>채점하지 않은 11건</summary>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [io.github.Houski/property-data](https://www.houski.ca/api-documentation/model-context-protocol) | 13 | 1284 | 1265 | 100% | 100% | — |
-| [com.airblockfz/seoul-apt-signal](https://airblockfz.com)<br><sub>실거래가가 아니라 산식 미공개 매매신호. 분석 도구는 HTTP 402(사실상 유료)</sub> | 6 | 45 | 95 | 100% | 0% | — |
-| [com.bidbada/auctions-mcp](https://github.com/grabada-ai/bidbada-mcp) | 4 | 48 | 49 | 100% | 100% | — |
-| [greenoceanplanet/r-one-mcp](https://github.com/greenoceanplanet/r-one-mcp) | 3 | 478 | 1137 | 100% | 100% | — |
+| [io.github.Houski/property-data](https://www.houski.ca/api-documentation/model-context-protocol) | 13 | 1267 | 1265 | 100% | 100% | — |
+| [app.apick/court-auction](https://github.com/lead788/apick-mcp-servers) | 9 | 42 | 40 | 100% | 100% | — |
+| [app.apick/real-estate-price](https://github.com/lead788/apick-mcp-servers) | 6 | 40 | 59 | 100% | 100% | — |
+| [com.airblockfz/seoul-apt-signal](https://airblockfz.com)<br><sub>실거래가가 아니라 산식 미공개 매매신호. 분석 도구는 HTTP 402(사실상 유료)</sub> | 6 | 42 | 47 | 100% | 0% | — |
+| [app.apick/property-registry](https://github.com/lead788/apick-mcp-servers) | 5 | 60 | 60 | 100% | 100% | — |
+| [greenoceanplanet/r-one-mcp](https://github.com/greenoceanplanet/r-one-mcp) | 3 | 232 | **1141** | 100% | 100% | — |
+| [app.apick/building-register](https://github.com/lead788/apick-mcp-servers) | 1 | 52 | 40 | 100% | 100% | — |
+| [app.apick/court-auction-search](https://github.com/lead788/apick-mcp-servers) | 1 | 32 | 35 | 100% | 100% | — |
+| [app.apick/registry-realestate](https://github.com/lead788/apick-mcp-servers) | 1 | 37 | 36 | 100% | 100% | — |
+| [app.apick/registry-realestate-search](https://github.com/lead788/apick-mcp-servers) | 1 | 31 | 32 | 100% | 100% | — |
+| [app.apick/std-price-commercial](https://github.com/lead788/apick-mcp-servers) | 1 | 34 | 32 | 100% | 100% | — |
 
 </details>
 
@@ -377,25 +380,27 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [kr.xdata/xboss-mcp](https://xboss.biz) | 498 | 700 | 895 | 100% | 100% | — |
-| [io.github.minsooparkk/korea-tax-law-mcp](https://github.com/minsooparkk/korea-tax-law-mcp) | 21 | 44 | 68 | 100% | 100% | — |
-| [vescape-ai/korean-tax-plugin](https://github.com/hany202507/finance-ai-skills) | 21 | 40 | 74 | 100% | 100% | — |
+| [kr.xdata/xboss-mcp](https://xboss.biz) | 517 | 712 | 939 | 100% | 100% | — |
+| [io.github.minsooparkk/korea-tax-law-mcp](https://github.com/minsooparkk/korea-tax-law-mcp) | 21 | 43 | 80 | 100% | 100% | — |
+| [vescape-ai/korean-tax-plugin](https://github.com/hany202507/finance-ai-skills) | 21 | 38 | 44 | 100% | 100% | — |
 
 ## 지도·주소
 
-후보가 2건뿐이라 순위를 매기지 않았다. 2개 중 2개를 고르는 것은 순위가 아니라 목록이다.
+후보가 3건뿐이라 순위를 매기지 않았다. 3개 중 3개를 고르는 것은 순위가 아니라 목록이다.
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [io.github.geon0814/piwoom](https://seoulsmokingmap.vercel.app/en/ai-connect) | 4 | 236 | 244 | 100% | 100% | — |
-| [com.wiaaddress/wiaaddress](https://wiaaddress.com) | 2 | 95 | 123 | 100% | 100% | — |
+| [app.apick/korea-geo](https://github.com/lead788/apick-mcp-servers) | 17 | 47 | 52 | 100% | 100% | — |
+| [io.github.geon0814/piwoom](https://seoulsmokingmap.vercel.app/en/ai-connect) | 4 | 371 | 261 | 100% | 100% | — |
+| [com.wiaaddress/wiaaddress](https://wiaaddress.com) | 2 | 101 | 118 | 100% | 100% | — |
 
 ## 날씨·환경
 
-후보가 0건뿐이라 순위를 매기지 않았다. 0개 중 0개를 고르는 것은 순위가 아니라 목록이다.
+후보가 1건뿐이라 순위를 매기지 않았다. 이 분야에서 응답한 서버가 하나라 비교할 상대가 없다.
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
+| [com.elab-studio.daemun/daemun](https://daemun.elab-studio.com/) | 32 | 46 | 54 | 100% | 100% | — |
 
 **분야 교정 1건** — 이 분야 검색어에 걸려 수집됐지만 **불러 보니 다른 것을 하는** 서버다. 남의 분야 질문으로 매긴 등수는 그 서버를 잰 값이 아니라서 순위에서 뺐다. 지우지는 않는다 — 찾는 사람이 있다.
 
@@ -405,33 +410,33 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 ## 교통·이동
 
-후보가 5건뿐이라 순위를 매기지 않았다. 5개 중 5개를 고르는 것은 순위가 아니라 목록이다.
+후보가 9건뿐이라 순위를 매기지 않았다. 9개 중 9개를 고르는 것은 순위가 아니라 목록이다.
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [com.pyungyo/mvno-plans](https://pyungyo.com/developers/) | 9 | 25 | 28 | 100% | 100% | — |
-| [io.github.kimnchai/korea-flight-mcp](https://korea-flight.kimnchai.com) | 8 | 50 | 46 | 100% | 100% | — |
-| [com.op2tech/korea-car-options](https://op2tech.com/) | 5 | 31 | 66 | 100% | 100% | — |
+| [com.pyungyo/mvno-plans](https://pyungyo.com/developers/) | 9 | 21 | **476** | 100% | 100% | — |
+| [io.github.kimnchai/korea-flight-mcp](https://korea-flight.kimnchai.com) | 8 | 48 | 54 | 100% | 100% | — |
+| [app.apick/vehicle-data](https://github.com/lead788/apick-mcp-servers) | 7 | 37 | 41 | 100% | 100% | — |
 
 ## 의료·복지
 
-후보가 5건뿐이라 순위를 매기지 않았다. 5개 중 5개를 고르는 것은 순위가 아니라 목록이다.
+후보가 7건뿐이라 순위를 매기지 않았다. 7개 중 7개를 고르는 것은 순위가 아니라 목록이다.
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [io.github.pipeworx-io/kr-cris](https://github.com/pipeworx-io/mcp-kr-cris) | 7 | 50 | 56 | 100% | 100% | — |
-| [io.github.pipeworx-io/mfds-drugs](https://github.com/pipeworx-io/mcp-mfds-drugs) | 7 | 44 | **329** | 100% | 100% | — |
-| [kr.caregrade/catalog](https://caregrade.kr) | 6 | 37 | 40 | 100% | 100% | — |
+| [io.github.pipeworx-io/kr-cris](https://github.com/pipeworx-io/mcp-kr-cris) | 7 | 31 | **347** | 100% | 100% | — |
+| [io.github.pipeworx-io/mfds-drugs](https://github.com/pipeworx-io/mcp-mfds-drugs) | 7 | 27 | **334** | 100% | 100% | — |
+| [io.github.InventorINTP/regulatory-data-api](https://github.com/InventorINTP/regulatory-data-api) | 6 | 178 | 426 | 100% | 0% | — |
 
 ## 교육·문화
 
-후보가 15건뿐이라 순위를 매기지 않았다. 15개 중 15개를 고르는 것은 순위가 아니라 목록이다.
+후보가 18건뿐이라 순위를 매기지 않았다. 18개 중 18개를 고르는 것은 순위가 아니라 목록이다.
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [com.k-agentpay/kaia-x402](https://github.com/k-agentpay/kaia-x402) | 9 | 128 | 142 | 100% | 0% | — |
-| [com.torrent100/korea-travel-demand](https://torrent100.com/developers.html) | 9 | 20 | 21 | 100% | 100% | — |
-| [com.trip-pups/trip-pups](https://trip-pups.com) | 9 | 63 | **355** | 100% | 100% | — |
+| [io.github.buenosiempre-cmd/dongguk-rule-mcp](https://github.com/buenosiempre-cmd/dongguk-rule-mcp) | 16 | 61 | 63 | 88% | 100% | — |
+| [com.k-agentpay/kaia-x402](https://github.com/k-agentpay/kaia-x402) | 9 | 116 | 122 | 100% | 0% | — |
+| [com.torrent100/korea-travel-demand](https://torrent100.com/developers.html) | 9 | 20 | 20 | 100% | 100% | — |
 
 **분야 교정 1건** — 이 분야 검색어에 걸려 수집됐지만 **불러 보니 다른 것을 하는** 서버다. 남의 분야 질문으로 매긴 등수는 그 서버를 잰 값이 아니라서 순위에서 뺐다. 지우지는 않는다 — 찾는 사람이 있다.
 
@@ -443,13 +448,13 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 > 이 분야에서 두 질문에 실제로 잘 답한 곳은 예약 재고를 실시간으로 쥔 숙박·골프 서버(marginauto·golftop)와 대전 동네 가게 예약 연결(hankok)이었고, 판매 순위는 어느 서버도 갖고 있지 않아 '인기'를 지어내지 않고 정직하게 거절하느냐가 질문 1을 갈랐다.
 
-<sub>위 총평의 서버 수는 **분야 교정 전** 기준이다 — 이 분야에서 6건이 아래 「분야 교정」으로 빠졌다.</sub>
+<sub>위 총평의 서버 수는 **분야 교정 전** 기준이다 — 이 분야에서 5건이 아래 「분야 교정」으로 빠졌다.</sub>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [kr.marginauto.calendar/stays](https://calendar.marginauto.kr/api/ai/) | 3 | 37 | 37 | 100% | 100% | 0 |
-| [kr.golftop/booking](https://www.golftop.kr/mcp/server) | 3 | 24 | 26 | 100% | 100% | 0 |
-| [com.ferrorium.daejeon/hankok](https://github.com/iamhuman-cheolheelee/daejeon-hankok-mcp) | 12 | 124 | 140 | 100% | 100% | 0 |
+| [kr.marginauto.calendar/stays](https://calendar.marginauto.kr/api/ai/) | 3 | 37 | 44 | 100% | 100% | 0 |
+| [kr.golftop/booking](https://www.golftop.kr/mcp/server) | 3 | 24 | 24 | 100% | 100% | 0 |
+| [com.ferrorium.daejeon/hankok](https://github.com/iamhuman-cheolheelee/daejeon-hankok-mcp) | 12 | 118 | 128 | 100% | 100% | 0 |
 
 1. **calendar/stays** — 마진맥스가 파는 펜션·풀빌라의 날짜별 실시간 재고·총액·결제 링크까지 주는 서버로, '이 날 예약되나'에는 이 묶음에서 가장 직접적인 답을 낸다. 판매 순위는 없고 숙소 유형은 사실상 펜션 위주다.
 2. **golftop/booking** — 골프장 빈 티타임을 날짜·지역·그린피로 찾아 예약 링크까지 주는 용도로는 정확하고 실시간이다. 판매 순위는 없고, 조인·양도는 전화 연결만 주므로 예약 자체는 골프탑 사이트에서 회원 로그인 후 해야 한다.
@@ -483,45 +488,53 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [com.moaibuy/moa](https://moaibuy.com) | 12 | 75 | 78 | 100% | 100% | 0 |
-| [com.jitdot/catalog](https://jitdot.com/developers/) | 5 | 266 | 259 | 100% | 100% | 0 |
-| [app.sallim/korea-stay](https://stay.sallim.app) 🏠 | 4 | 41 | 54 | 100% | 100% | 0 |
-| [me.wehome/stays](https://www.wehome.me) | 4 | 18 | 18 | 100% | 100% | 1 |
-| [io.github.therealkimc/ideukon](https://gogoido.com/developers) | 10 | 28 | 28 | 100% | 100% | 0 |
-| [com.oneulsanji/catalog](https://oneulsanji.com/developers/mcp) | 10 | 53 | 59 | 100% | 100% | 0 |
-| [kr.co.wooktech/led-sign-quote](https://wooktech.co.kr) | 4 | 46 | **447** | 100% | 100% | 1 |
-| [ai.timeplex/booking](https://timeplex.ai)<br><sub>뷰티·웰니스 예약. 등록 매장 18곳(2026-11-03 회차 확인)</sub> | 5 | 453 | 465 | 100% | 100% | 4 |
-| [io.github.kattpish/alttelly](https://alttelly.com) | 4 | 261 | 499 | 100% | 100% | 1 |
-| [com.folsn.mcp/own-store-products](https://mcp.folsn.com/public/) | 8 | 182 | 205 | 100% | 100% | 0 |
-| [dev.workers.dermatologicalbeautyllc.celadon-wholesale-mcp/celadon-wholesale](https://celadonbeauty.com/pages/celadon-wholesale-connector-for-ai-assistants) | 5 | 41 | 43 | 100% | 100% | 2 |
-| [kr.bidon/bidon](https://bidon.kr/ai-agent) | 4 | 113 | 119 | 100% | 100% | 1 |
-| [it.marketpilot/marketpilot](https://www.marketpilot.it) | 28 | 31 | 31 | 100% | 100% | 0 |
-| [com.cacheby/search](https://cacheby.com/developers) | 5 | 33 | 34 | 100% | 100% | 0 |
-| [com.apmzoom.www/dongdaemun](https://github.com/apmleokeo-gif/apmzoom-mcp) | 5 | 39 | 39 | 100% | 100% | 2 |
-| [com.farmtempo/farmtempo](https://farmtempo.com) | 43 | 52 | 54 | 100% | 100% | 2 |
-| [ai.hotker/hotker](https://github.com/c2bcom10-ship-it/hotker) | 6 | 87 | **411** | 100% | 100% | 0 |
-| [io.github.shift7667/cheapest-esim](https://github.com/shift7667/cheapest-esim-mcp) | 5 | 21 | 21 | 100% | 100% | 4 |
-| [ai.atdev/supershopping](https://github.com/alex-hoyeol-choi/headless-commerce) | 8 | 55 | 47 | 100% | 100% | 3 |
-| [io.github.aminpiano/nara-tour](https://github.com/aminpiano/naratour-mvp) | 3 | 57 | 48 | 100% | 0% | 0 |
-| [com.nodajimarket/catalog](https://github.com/NodajiFi-Tokenomy/NodajiFi-Ecosystem) | 6 | 408 | 797 | 100% | 100% | 0 |
-| [com.arcasos/arcasos-rentals](https://arcasos.com)<br><sub>주 단위 단기임차. 총계 미공시로 항상 10건에서 조용히 잘린다</sub> | 5 | 585 | 595 | 100% | 100% | 5 |
+| [com.moaibuy/moa](https://moaibuy.com) | 13 | 68 | 108 | 100% | 100% | 0 |
+| [com.jitdot/catalog](https://jitdot.com/developers/) | 5 | 255 | 248 | 100% | 100% | 0 |
+| [app.sallim/korea-stay](https://stay.sallim.app) 🏠 | 4 | 45 | 72 | 100% | 100% | 0 |
+| [me.wehome/stays](https://www.wehome.me) | 4 | 17 | 18 | 100% | 100% | 1 |
+| [io.github.therealkimc/ideukon](https://gogoido.com/developers) | 12 | 26 | 25 | 100% | 100% | 0 |
+| [com.oneulsanji/catalog](https://oneulsanji.com/developers/mcp) | 11 | 52 | 56 | 100% | 100% | 0 |
+| [kr.co.wooktech/led-sign-quote](https://wooktech.co.kr) | 4 | 69 | 93 | 100% | 100% | 1 |
+| [ai.timeplex/booking](https://timeplex.ai)<br><sub>뷰티·웰니스 예약. 등록 매장 18곳(2026-11-03 회차 확인)</sub> | 5 | 451 | 461 | 100% | 100% | 4 |
+| [io.github.kattpish/alttelly](https://alttelly.com) | 4 | 276 | 288 | 100% | 100% | 1 |
+| [com.folsn.mcp/own-store-products](https://mcp.folsn.com/public/) | 8 | 203 | 194 | 100% | 100% | 0 |
+| [dev.workers.dermatologicalbeautyllc.celadon-wholesale-mcp/celadon-wholesale](https://celadonbeauty.com/pages/celadon-wholesale-connector-for-ai-assistants) | 5 | 40 | **164** | 100% | 100% | 2 |
+| [kr.bidon/bidon](https://bidon.kr/ai-agent) | 5 | 115 | 116 | 100% | 100% | 1 |
+| [it.marketpilot/marketpilot](https://www.marketpilot.it) | 28 | 31 | 34 | 100% | 100% | 0 |
+| [com.cacheby/search](https://cacheby.com/developers) | 5 | 36 | 49 | 100% | 100% | 0 |
+| [com.apmzoom.www/dongdaemun](https://github.com/apmleokeo-gif/apmzoom-mcp) | 5 | 43 | 51 | 100% | 100% | 2 |
+| [com.farmtempo/farmtempo](https://farmtempo.com) | 43 | 52 | 57 | 100% | 100% | 2 |
+| [ai.hotker/hotker](https://github.com/c2bcom10-ship-it/hotker) | 6 | 83 | 97 | 100% | 100% | 0 |
+| [io.github.shift7667/cheapest-esim](https://github.com/shift7667/cheapest-esim-mcp) | 5 | 29 | 27 | 100% | 100% | 4 |
+| [ai.atdev/supershopping](https://github.com/alex-hoyeol-choi/headless-commerce) | 8 | 52 | 53 | 100% | 100% | 3 |
+| [io.github.aminpiano/nara-tour](https://github.com/aminpiano/naratour-mvp) | 3 | 44 | 43 | 100% | 0% | 0 |
+| [com.nodajimarket/catalog](https://github.com/NodajiFi-Tokenomy/NodajiFi-Ecosystem) | 6 | 459 | 779 | 100% | 100% | 0 |
+| [com.arcasos/arcasos-rentals](https://arcasos.com)<br><sub>주 단위 단기임차. 총계 미공시로 항상 10건에서 조용히 잘린다</sub> | 5 | 682 | 558 | 100% | 100% | 5 |
 
 </details>
 
-<details><summary>채점하지 않은 6건</summary>
+<details><summary>채점하지 않은 14건</summary>
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [com.theprotoclinical/commerce](https://www.theprotoclinical.com/)<br><sub>특정 Shopify 스토어 한 곳의 결제 엔드포인트(UCP)</sub> | 14 | 152 | 151 | 100% | 0% | — |
-| [io.github.therealkimc/homelan](https://homelan.kr/developers) | 9 | 31 | 35 | 100% | 100% | — |
-| [io.github.pipeworx-io/kr-recalls](https://github.com/pipeworx-io/mcp-kr-recalls) | 7 | 40 | 45 | 100% | 100% | — |
-| [com.jigumbuy/price](https://github.com/suhany558-cmd/jigumbuy1) | 6 | 41 | 44 | 100% | 100% | — |
-| [gift.giver/wreath](https://github.com/simpler2023/giver-mcp) | 6 | 28 | 28 | 100% | 100% | — |
-| [io.github.jjual28-cpu/cafe24-mall-gateway](https://mall-agent-gateway.vercel.app) | 4 | 224 | 431 | 100% | 100% | — |
+| [com.moyoplan/moyo-public](https://www.moyoplan.com/mcp) | 19 | 54 | 56 | 100% | 100% | — |
+| [kr.forkpin/forkpin](https://forkpin.kr/agent) | 17 | 191 | 242 | 100% | 100% | — |
+| [io.github.therealkimc/homelan](https://homelan.kr/developers) | 11 | 28 | 40 | 100% | 100% | — |
+| [io.github.pipeworx-io/kr-recalls](https://github.com/pipeworx-io/mcp-kr-recalls) | 7 | 39 | **299** | 100% | 100% | — |
+| [com.jigumbuy/price](https://github.com/suhany558-cmd/jigumbuy1) | 6 | 26 | 42 | 100% | 100% | — |
+| [com.reseorch-ai/agents](https://agents.reseorch-ai.com) | 6 | 42 | 56 | 100% | 100% | — |
+| [dev.workers.loykim621.martgo/martgo](https://martgo.loykim621.workers.dev/ai) | 6 | 51 | 75 | 100% | 100% | — |
+| [gift.giver/wreath](https://github.com/simpler2023/giver-mcp) | 6 | 21 | 27 | 100% | 100% | — |
+| [com.altpackage/packages](https://altpackage.com/connect) | 5 | 47 | 46 | 100% | 100% | — |
+| [io.github.jjual28-cpu/cafe24-mall-gateway](https://mall-agent-gateway.vercel.app) | 4 | 239 | 617 | 100% | 100% | — |
+| [com.getaicard/cards](https://getaicard.com) | 3 | 43 | 94 | 100% | 100% | — |
+| [org.factindex/places](https://factindex.org) | 3 | 46 | 56 | 100% | 0% | — |
+| [app.apick/parcel-tracking](https://github.com/lead788/apick-mcp-servers) | 2 | 33 | 43 | 100% | 100% | — |
+| [io.github.testJung/salgeol](https://github.com/testJung/salgeol) | 2 | 596 | 238 | 100% | 100% | — |
 
 </details>
 
-**분야 교정 6건** — 이 분야 검색어에 걸려 수집됐지만 **불러 보니 다른 것을 하는** 서버다. 남의 분야 질문으로 매긴 등수는 그 서버를 잰 값이 아니라서 순위에서 뺐다. 지우지는 않는다 — 찾는 사람이 있다.
+**분야 교정 5건** — 이 분야 검색어에 걸려 수집됐지만 **불러 보니 다른 것을 하는** 서버다. 남의 분야 질문으로 매긴 등수는 그 서버를 잰 값이 아니라서 순위에서 뺐다. 지우지는 않는다 — 찾는 사람이 있다.
 
 | 서버 | 실제 분야 | 채점자가 확인한 것 |
 |---|---|---|
@@ -529,7 +542,6 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 | [com.kimchi-sushi/agent-mcp](https://kimchi-sushi.com) | 교육·문화 | “도구가 한일 유학·워킹홀리데이 안내와 커뮤니티 게시글 검색·조회뿐이고 상품 판매나 예약 도구가 없다.” |
 | [com.oilpicker/oilpicker](https://oilpicker.com/ai) | 커머스·생활 | “도구 5종이 지역화폐 주유 할인율·실질 연료가 계산·가맹점 검색·지역 목록·링크 생성뿐이고 증권 데이터 도구가 없다.” |
 | [com.selectbnbs/verify](https://selectbnbs.com/verify/agents/) | 공공데이터·행정 | “도구가 숙박 리스팅을 정부 숙박업 인허가 원장과 대조하는 검증·조회 두 개뿐이고 상품 판매나 예약 도구가 없다.” |
-| [io.github.SongT-50/korean-news-mcp](https://github.com/SongT-50/korean-news-mcp) | 미디어·뉴스 | “도구가 카테고리별 뉴스·키워드 검색·트렌딩 헤드라인·기사 본문 읽기·일일 브리핑뿐이고 상품 판매나 예약 기능은 없다.” |
 | [io.github.Youjg25/maison-de-talents](https://maisondetalents.com) | 기타 | “도구가 백화점·면세점·명품 매장 판매직 채용공고 검색·상세·연봉 벤치마크뿐이라 상품 판매나 예약을 다루지 않는다.” |
 
 ## 미디어·뉴스
@@ -538,9 +550,9 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [ai.smilestory/koreantoday](https://thekoreantoday.com) | 19 | 160 | 155 | 100% | 100% | — |
-| [com.thekoreantoday/news](https://smilestory.thekoreantoday.com/) | 19 | 162 | 148 | 100% | 100% | — |
-| [today.thekorean/news](https://www.thekorean.today/) | 19 | 149 | 216 | 100% | 100% | — |
+| [ai.smilestory/koreantoday](https://thekoreantoday.com) | 19 | 239 | 228 | 100% | 100% | — |
+| [com.thekoreantoday/news](https://smilestory.thekoreantoday.com/) | 19 | 312 | 283 | 100% | 100% | — |
+| [today.thekorean/news](https://www.thekorean.today/) | 19 | 343 | 268 | 100% | 100% | — |
 
 **분야 교정 1건** — 이 분야 검색어에 걸려 수집됐지만 **불러 보니 다른 것을 하는** 서버다. 남의 분야 질문으로 매긴 등수는 그 서버를 잰 값이 아니라서 순위에서 뺐다. 지우지는 않는다 — 찾는 사람이 있다.
 
@@ -550,11 +562,13 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 ## 핀테크·인증
 
-후보가 1건뿐이라 순위를 매기지 않았다. 이 분야에서 응답한 서버가 하나라 비교할 상대가 없다.
+후보가 15건뿐이라 순위를 매기지 않았다. 15개 중 15개를 고르는 것은 순위가 아니라 목록이다.
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [app.apick/finance](https://github.com/lead788/apick-mcp) | 7 | 34 | 31 | 100% | 100% | — |
+| [app.apick/id-card-verify](https://github.com/lead788/apick-mcp-servers) | 10 | 36 | 46 | 100% | 100% | — |
+| [app.apick/finance](https://github.com/lead788/apick-mcp) | 7 | 35 | 36 | 100% | 100% | — |
+| [app.apick/bank-account](https://github.com/lead788/apick-mcp-servers) | 3 | 38 | 32 | 100% | 100% | — |
 
 ## 디렉토리·개발자도구
 
@@ -562,9 +576,9 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [io.github.yoorrard/codeitso](https://github.com/yoorrard/codeitso) | 7 | 44 | 54 | 100% | 100% | — |
-| [io.github.Wonderfulian/kbv-server](https://github.com/Wonderfulian/kbv-server) | 6 | 155 | 147 | 100% | 100% | — |
-| [com.mcpmoa/directory](https://mcpmoa.com/connect/) | 4 | 59 | 75 | 100% | 100% | — |
+| [io.github.yoorrard/codeitso](https://github.com/yoorrard/codeitso) | 7 | 49 | 57 | 100% | 100% | — |
+| [io.github.Wonderfulian/kbv-server](https://github.com/Wonderfulian/kbv-server) | 6 | 158 | 153 | 100% | 100% | — |
+| [com.mcpmoa/directory](https://mcpmoa.com/connect/) | 4 | 156 | 54 | 100% | 100% | — |
 
 **분야 교정 1건** — 이 분야 검색어에 걸려 수집됐지만 **불러 보니 다른 것을 하는** 서버다. 남의 분야 질문으로 매긴 등수는 그 서버를 잰 값이 아니라서 순위에서 뺐다. 지우지는 않는다 — 찾는 사람이 있다.
 
@@ -574,13 +588,13 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 ## 기타
 
-후보가 7건뿐이라 순위를 매기지 않았다. 7개 중 7개를 고르는 것은 순위가 아니라 목록이다.
+후보가 9건뿐이라 순위를 매기지 않았다. 9개 중 9개를 고르는 것은 순위가 아니라 목록이다.
 
 | Server | Tools | Warm | Cold | Desc | Annot | Errors |
 |---|---|---|---|---|---|---|
-| [io.github.code0xff/1gateway](https://1gateway.dev) | 159 | 80 | 78 | 100% | 100% | — |
-| [com.kwhmate/calculators](https://kwhmate.com/developers/) | 19 | 77 | 162 | 100% | 100% | — |
-| [net.waitfor/community](https://waitfor.net) | 19 | 48 | 88 | 100% | 100% | — |
+| [io.github.code0xff/1gateway](https://1gateway.dev) | 159 | 93 | **931** | 100% | 100% | — |
+| [com.kwhmate/calculators](https://kwhmate.com/developers/) | 19 | 67 | 89 | 100% | 100% | — |
+| [net.waitfor/community](https://waitfor.net) | 19 | 75 | 59 | 100% | 100% | — |
 
 **분야 교정 1건** — 이 분야 검색어에 걸려 수집됐지만 **불러 보니 다른 것을 하는** 서버다. 남의 분야 질문으로 매긴 등수는 그 서버를 잰 값이 아니라서 순위에서 뺐다. 지우지는 않는다 — 찾는 사람이 있다.
 
@@ -600,7 +614,7 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 ## 측정 못 함
 
-응답은 했지만 **비교할 값을 얻지 못한 33건.** 지우지 않고 여기 둔다 — “없다”가 아니라 **“우리가 못 봤다”**이기 때문이다. 대부분 도구 목록을 보는 데도 키를 요구한다. 키가 있으면 잘 도는 서버일 수 있다.
+응답은 했지만 **비교할 값을 얻지 못한 34건.** 지우지 않고 여기 둔다 — “없다”가 아니라 **“우리가 못 봤다”**이기 때문이다. 대부분 도구 목록을 보는 데도 키를 요구한다. 키가 있으면 잘 도는 서버일 수 있다.
 
 | 서버 | 증상 |
 |---|---|
@@ -612,30 +626,31 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 | [bigone-kcrew/alio-rag](https://github.com/bigone-kcrew/alio-rag) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [com.baroezip/mcp](https://baroezip.com/ai) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [com.beauticslab/mcp](https://github.com/websfactory/beauticslab-mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
-| [com.empresskorea/kbeauty-agent-commons](https://empresskorea.com/kb-agent-network/) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [com.find-ref/find-ref](https://find-ref.com/connect/) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [com.founderssaid/founderssaid](https://founderssaid.com) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [com.goodsaegim/goodsaegim](https://www.goodsaegim.com) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [com.koreastockcheck/mcp](https://github.com/koreastockcheck/mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
-| [com.nmjib/nmjib](https://github.com/Deall-International/nmjib-mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
+| [com.mambabuilt/mcp-naver-blog-search](https://github.com/mambalabsdev/mcp-naver-blog-search) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
+| [com.moyoplan/moyo](https://www.moyoplan.com/mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
+| [com.wangbae/procurely](https://wangbae.com/ai-connect/) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [epoko77-ai/korean-bill-debate-mcp](https://github.com/epoko77-ai/korean-bill-debate-mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
+| [io.github.STOA-company/quantus-cloud](https://github.com/STOA-company/quantus-plugins) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [io.github.ThatMojo/encarapi-mcp](https://github.com/ThatMojo/encarapi-mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
-| [io.github.experimory-crypto/korea-commerce](https://github.com/experimory-crypto/naver-map-scraper-examples) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
-| [io.github.experimory-crypto/korea-local-data](https://github.com/experimory-crypto/naver-map-scraper-examples) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [io.github.hashscraper/mcp](https://github.com/hashscraper/mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
+| [io.github.hyungseok2051/korea-data-mcp](https://github.com/hyungseok2051/korea-data-mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [io.github.laplacetec/ecommerce-analytics](https://www.analytics-docs.laplacetec.com/guide/mcp/start) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [io.stockdrifts/mcp](https://github.com/Stockdrifts/stockdrifts-mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [kr.3or4/3or4](https://3or4.kr) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
-| [kr.co.airealty/lawmcp](https://github.com/conoc612-a11y/airealty-lawmcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
+| [kr.co.airealty/lawmcp](https://github.com/artstock805/airealty-lawmcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [kr.co.internettrend/internettrend](https://internettrend.co.kr/mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [kr.co.jupgo/mcp](https://www.jupgo.co.kr/mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [kr.co.kweather.api/weather](https://api.kweather.co.kr/guides/weather-mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [kr.co.prebid/prebid](https://prebid.co.kr/ai) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
+| [kr.concat.rail/mcp](https://rail.concat.kr/guides/mcp/) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [kr.qnector/qnector](https://github.com/SJ-PARK-Yesnet/Qnector) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [kr.wandsol/patent-search](https://mcp.wandsol.kr) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [risingdream/taxlens-plugin](https://github.com/risingdream/taxlens-plugin) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [scvcoder/korean-privacy-law-mcp](https://github.com/scvcoder/korean-privacy-law-mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
-| [seolcoding/korean-stat-mcp](https://github.com/seolcoding/korean-stat-mcp) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 | [simplelabs-hq/peritia-plugin](https://github.com/simplelabs-hq/peritia-plugin) | 인증 필요 — 키 없이는 도구 목록도 못 본다 |
 
 ## 우리 목록에 넣으려면
@@ -648,7 +663,7 @@ Other lists tell you a server exists. This one tells you whether it **works righ
 
 ## 고쳤다면 다시 잰다
 
-이 표의 값은 **2026-12-06 그 순간의 기록**이다. 고쳤다면 [이슈](https://github.com/sallim-app/korea-mcp-index/issues)로 알려 달라 — 다음 회차에 다시 잰다. 경쟁 서비스여도 받는다.
+이 표의 값은 **2026-12-13 그 순간의 기록**이다. 고쳤다면 [이슈](https://github.com/sallim-app/korea-mcp-index/issues)로 알려 달라 — 다음 회차에 다시 잰다. 경쟁 서비스여도 받는다.
 
 **순위 채점(질문을 다시 던지는 것)은 회차 밖에서 우리가 먼저 하지 않는다.** 가동 측정(`tools/list` 실호출)은 매주 전수 다시 하지만, 답변 채점은 매월 정규 회차에만 한다 — 회차 사이에 바뀐 게 없는 서버에 질문을 또 던지는 것은 새 정보가 아니라 남의 서버에 지우는 부하다. 그래서 그 사이엔 신호를 받는다.
 
@@ -692,7 +707,7 @@ render   이 문서
 * **측정 항목을 우리가 골랐다.** 원자료 공개로 줄일 수는 있어도 없앨 수는 없다 — 무엇을 고정했고 무엇을 언제 왜 바꿨는지는 [PROTOCOL.md](PROTOCOL.md)에 있다. **결과를 본 뒤에 바꾼 적이 한 번 있고**, 그 건도 거기 적어 두었다
 * **측정 지점은 한국 한 곳이다.** 지역 차단·지연은 못 가르고, 국외에서 재면 값이 다를 수 있고 아직 확인하지 않았다
 * **콜드는 한 번뿐이다.** 그 순간 그 서버가 자고 있었을 수 있다
-* **못 잰 것이 더 많다.** 후보 중 112건은 주소도 패키지도 찾지 못했다. “작동하지 않는다”가 아니라 **확인하지 못했다**는 뜻이다 — 그 밖에 126건은 배포 패키지는 확인했으나 원격 주소가 없어 응답을 못 쟀다
+* **못 잰 것이 더 많다.** 후보 중 122건은 주소도 패키지도 찾지 못했다. “작동하지 않는다”가 아니라 **확인하지 못했다**는 뜻이다 — 그 밖에 129건은 배포 패키지는 확인했으나 원격 주소가 없어 응답을 못 쟀다
 
 ---
 
@@ -702,4 +717,4 @@ render   이 문서
 
 ---
 
-생성 `render_readme.py` · 웹판 <https://mcp-index.sallim.app> · 마지막 측정 2026-12-06 · 운영 [sallim-app](https://github.com/sallim-app)
+생성 `render_readme.py` · 웹판 <https://mcp-index.sallim.app> · 마지막 측정 2026-12-13 · 운영 [sallim-app](https://github.com/sallim-app)
