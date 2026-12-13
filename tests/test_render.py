@@ -149,6 +149,31 @@ def test_judged_servers_all_have_tools():
             assert rm.get("tool_count"), f"{t['name']}은 도구 0건인데 심사됐다"
 
 
+def _row_pos(rows: str, name: str) -> int:
+    """표 줄 묶음에서 `name`의 링크 위치(없으면 -1). **전체 이름의 링크 표기로만** 찾는다.
+
+    표의 이름 칸은 언제나 `[전체 이름](주소)`다(`render_readme.link`). 종전엔 그걸로 못 찾으면
+    이름 꼬리를 부분문자열로 다시 찾았는데(2026-11-03 이전 꼬리 대조의 잔재), 꼬리는 **남의
+    줄**에 걸린다 — 2026-12-13 실측 둘: 법령·판례 4위 `com.mumulbo/korean-law`가 죽어 표에 없자
+    꼬리 `korean-law`가 1위 `chrisryugj/korean-law-mcp` 줄 안에서, 부동산 7위
+    `com.intoperson.auction/court-auction`이 죽자 꼬리 `court-auction`이 다른 서버
+    `app.apick/court-auction` 줄에서 잡혀, 맞게 게시된 표가 "순서 위반"으로 나왔다. 반대 방향은
+    더 나쁘다: 표에서 **사라진** 서버를 남의 줄로 '있다'고 쳐 `_accounted_for`(사라진 사유 공시)
+    검사를 건너뛴다. 그래서 꼬리 대조를 없앤다 — 못 찾으면 사라진 것이고, 사유를 요구한다.
+    """
+    return rows.find(f"[{name}](")
+
+
+def test_row_pos_does_not_match_a_tail_inside_another_name():
+    """이름 꼬리가 같은 **다른 서버의 줄**을 그 서버로 세지 않는다 — 위 `_row_pos`의 회귀."""
+    rows = ("| [io.github.chrisryugj/korean-law-mcp](https://x) | 1 |\n"
+            "| [kr.lifelaw/kr-law](https://y) | 2 |\n"
+            "| [app.apick/court-auction](https://z) | 3 |")
+    assert _row_pos(rows, "com.mumulbo/korean-law") == -1        # 부분문자열(`korean-law-mcp`)
+    assert _row_pos(rows, "com.intoperson.auction/court-auction") == -1   # 꼬리 같은 남의 줄
+    assert _row_pos(rows, "kr.lifelaw/kr-law") == rows.index("[kr.lifelaw/kr-law](")
+
+
 def test_table_order_matches_the_judgement():
     """표의 순서가 심사 순위와 같아야 한다 — 다르면 순위를 표기만 하고 안 지킨 것이다."""
     for v in RANKING["items"].values():
@@ -163,9 +188,7 @@ def test_table_order_matches_the_judgement():
         for t in sorted(v["top"], key=lambda x: x["rank"]):
             # 링크 표기 `[전체 이름](` 로 찾는다(2026-11-03). 꼬리만으로 찾으면 `site.star365/data`의
             # `data`가 `dev.datagokr/datagokr` 줄에서 걸려 순서 위반으로 둔갑했다.
-            p = rows.find(f"[{_shown_as(t['name'])}](")
-            if p < 0:
-                p = rows.find(_shown_as(t["name"]).split("/")[-1])
+            p = _row_pos(rows, _shown_as(t["name"]))
             if p < 0:
                 assert _accounted_for(t["name"]), \
                     f"{v['category']}: {t['name']}이 설명 없이 표에서 사라졌다"
@@ -492,6 +515,30 @@ def test_down_addresses_are_not_truncated():
         assert u in real, f"게시된 주소가 측정한 주소와 다르다(절단 의심): {u}"
 
 
+def _rank_carried_by(new: str, rank) -> bool:
+    """`new`(지금 이름)가 옛 이름의 등수를 **이었는가** — 상태에 맞는 자리에서.
+
+    살아서 표에 있는 서버는 순위 줄(`8. **이름**`)로 잇는다. 그런데 **죽은 서버는 표에도
+    순위 줄에도 안 나간다** — 순위 줄은 표의 줄을 설명하는 것이고(`judged`는 응답한 줄만),
+    개명 없는 죽은 서버(같은 분야의 다른 등수)도 「빠진 등수」로만 실린다. 그래서 지금 이름이
+    이번 주 무응답이면 「빠진 등수」가 **지금 이름으로, 그 사유(가동 확인 못 함)로** 그 등수를
+    적어야 잇는 것이다. 거기서 "후보에서 빠졌다"는 잇지 못한 것이다 — 후보에 그대로 있다.
+    (실측 2026-12-13: 부동산 8위가 이름이 바뀐 회차에 주소가 DNS 미해결이 됐고, 이 검사가
+    살아 있는 경우만 가정해 '죽은 개명'의 올바른 게시를 표현할 길이 없었다.)
+    """
+    import render_readme
+    shown = re.escape(render_readme.disp(new))
+    num = rf"^{rank}\." if rank is not None else r"^\d+\."
+    if re.search(rf"{num} \*\*{shown}\*\*", README, re.M):
+        return True
+    cur = next((i for i in MEASURED["items"] if i["name"] == new), None)
+    rm = (cur or {}).get("remote") or {}
+    if cur is None or not rm or rm.get("reachable"):
+        return False
+    rk = rf"{rank}" if rank is not None else r"\d+"
+    return bool(re.search(rf"{rk}위 {shown}\(이번 주 가동 확인 못 함", README))
+
+
 def test_renamed_servers_keep_their_rank_and_say_so():
     """**개명은 죽음이 아니다** — 그리고 조용히 이어 붙이지도 않는다.
 
@@ -512,9 +559,7 @@ def test_renamed_servers_keep_their_rank_and_say_so():
             # 순위 줄은 표시 이름(`disp`)으로 나간다 — 역DNS 레지스트리 이름은 앞 라벨이
             # 접힌다(`dev.datagokr/datagokr` → `datagokr/datagokr`). 원래 이름으로 찾으면
             # 레지스트리 이름으로 개명한 서버(2026-10-31 첫 사례)를 '못 이었다'로 거짓 실패한다.
-            import render_readme
-            assert re.search(rf"^\d+\. \*\*{re.escape(render_readme.disp(new))}\*\*",
-                             README, re.M), f"{new}가 등수를 잇지 못했다"
+            assert _rank_carried_by(new, None), f"{new}가 등수를 잇지 못했다"
 
 
 def test_ranked_server_found_at_its_published_address_is_not_called_gone():
@@ -528,7 +573,6 @@ def test_ranked_server_found_at_its_published_address_is_not_called_gone():
     주소를 그 자리에서 대조해 대상을 파생한다(이름을 적어 두면 다음 개명에 헛돈다).
     """
     import carryover
-    import render_readme
     led = carryover.load(str(ROOT / carryover.LEDGER))
     ranked = {t["name"] for v in RANKING["items"].values() for t in v["top"]}
     pairs = carryover.renamed_by_address(led, MEASURED["items"], ranked)
@@ -536,8 +580,10 @@ def test_ranked_server_found_at_its_published_address_is_not_called_gone():
         assert f"위 {old}(" not in README, f"{old}가 같은 주소({new})로 있는데 '빠진 등수'로 나갔다"
         rank = next(t["rank"] for v in RANKING["items"].values() for t in v["top"]
                     if t["name"] == old)
-        assert re.search(rf"^{rank}\. \*\*{re.escape(render_readme.disp(new))}\*\*",
-                         README, re.M), f"{new}가 {old}의 {rank}위를 잇지 못했다"
+        assert _rank_carried_by(new, rank), f"{new}가 {old}의 {rank}위를 잇지 못했다"
+        # 죽어서 「빠진 등수」로 이은 경우에도 개명은 공시돼야 한다 — 독자가 채점 근거에서
+        # 만나는 이름은 옛 이름이다.
+        assert f"`{old}` → `{new}`" in README, f"{old} → {new} 개명이 공시되지 않았다"
 
 
 def test_this_index_does_not_list_itself():

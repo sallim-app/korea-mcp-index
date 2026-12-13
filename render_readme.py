@@ -710,7 +710,21 @@ def main() -> int:
                     if n not in here]
             if gone:
                 bits = []
-                for rk_, n in gone:
+                # **사유는 지금 이름으로 찾는다**(2026-12-13). 등수는 옛 이름으로 받았고
+                # 측정·죽음 판정은 지금 이름에 붙는다. 옛 이름으로만 찾으면 개명한 서버가
+                # 죽었을 때(표에 없으니 `here`로도 안 걸린다) 「죽음 확인」이 안 보이고
+                # "후보에서 빠졌다"로 나간다 — 후보에 그대로 있는데. 실측: 부동산 8위가
+                # 레지스트리 이름 → GitHub 이름으로 바뀐 회차에 주소가 DNS 미해결이 됐다.
+                now_of = {o: nw for nw, o in RENAMED.items()}
+                for rk_, n0 in gone:
+                    n = now_of.get(n0, n0)
+                    # 각주 문구는 표의 개명 각주(`renamed_note`)와 같은 말로 — 등수가 옛 이름으로
+                    # 받은 것임을 밝힌다(빠진 등수 줄에 오는 서버는 언제나 채점받은 서버다).
+                    renamed_bit = ("" if n == n0 else
+                                   f"; previously listed as `{n0}` → `{n}` — same server; "
+                                   "the rank was earned under the old name" if en else
+                                   f"; 지난 회차 표기 `{n0}` → `{n}` — 같은 서버로 이었고, "
+                                   "등수는 옛 이름으로 받은 것이다")
                     # 셋째 갈래(2026-11-29): 응답은 하는데 키 없이는 도구 목록을 못 보게 된
                     # 서버. 후보에 그대로 있는데 '후보에서 빠졌다'로 적으면 남의 제품에 대한
                     # 거짓 진술이다(com.nmjib/nmjib — 11-15 도구 13종 → 11-29 HTTP 403).
@@ -721,7 +735,7 @@ def main() -> int:
                                 else "이번 주 응답은 했지만 비교할 도구 값을 못 얻음 — 아래 「측정 못 함」"
                                 if n in {x["name"] for x in unmeasured}
                                 else "이번 주 후보에서 빠졌다")
-                    bits.append(f"{rk_}위 {disp(n)}({why_gone})")
+                    bits.append(f"{rk_}위 {disp(n)}({why_gone}{renamed_bit})")
                 A(f"<sub>{emph('빠진 등수')} — 지난 채점 회차의 "
                   + " · ".join(bits)
                   + ". 순위는 매월 첫 화요일(14:00 KST)에만 다시 매기므로 그때까지 번호는 그대로 둔다 —"

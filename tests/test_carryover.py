@@ -942,3 +942,46 @@ def test_resolve_budget_defers_instead_of_dropping():
     assert len(calls) == 3, "상한을 안 지켰다"
     assert len(carried) == 10, "상한 밖의 줄을 버렸다"
     assert any("확인 미룸 7건" in n for n in notes), notes
+
+
+def test_addressless_repo_alias_row_keeps_the_published_name():
+    """**`already_here`가 저장소 별칭으로 '이미 있다'고 본 줄에는 게시된 이름도 남긴다**
+    (2026-12-13).
+
+    실측: 부동산 8위 레지스트리 이름이 레지스트리에서 빠지고 같은 저장소의 GitHub 이름으로만
+    잡혔다. GitHub 검색 줄은 수집 시점에 주소가 없어(주소는 보강 단계가 README에서 붙인다)
+    주소로만 잇는 `link_published_aliases`가 못 이었고, `already_here`는 저장소 별칭 갈래로
+    이어받기를 건너뛰었다 — **이어받지도 잇지도 않아** 옛 이름이 어디에도 안 남았다.
+    """
+    old, repo, ep = "io.github.org/svc", "https://github.com/org/svc", "https://svc.test/mcp"
+    led = ledger_of(old, remote=ep)
+    led["items"][old]["repo_url"] = repo
+    collected = [{"name": "org/svc", "repo_url": repo}]           # 주소 없는 GitHub 줄
+    carried, notes = carryover.carry_forward(led, collected, resolve=alive, day="2026-12-13")
+    assert carried == [], "같은 서버를 한 줄 더 실었다"
+    assert collected[0].get("also_known_as") == [old], "게시된 이름이 그 줄에 안 남았다"
+    assert any("이름 잇기 1건" in n for n in notes)
+
+
+def test_addressless_repo_alias_link_refuses_when_ambiguous():
+    """저장소 별칭 잇기의 난간 — 원장이 그 저장소로 아는 주소가 둘 이상(형제 서버)이거나
+    그 저장소를 든 주소 없는 줄이 둘이면 **추측하지 않는다**(apick 실측과 같은 규칙)."""
+    repo = "https://github.com/lead/apick"
+    led = ledger_of("app.apick/all", remote="https://a.test/all")
+    led["items"]["app.apick/finance"] = {**led["items"]["app.apick/all"],
+                                         "name": "app.apick/finance",
+                                         "last_remote": "https://a.test/finance"}
+    for e in led["items"].values():
+        e["repo_url"] = repo
+    rows = [{"name": "lead/apick", "repo_url": repo}]
+    assert carryover.link_published_aliases(led, rows) == []
+    led2 = ledger_of("io.github.org/svc", remote="https://svc.test/mcp")
+    led2["items"]["io.github.org/svc"]["repo_url"] = "https://github.com/org/svc"
+    two = [{"name": "org/svc", "repo_url": "https://github.com/org/svc"},
+           {"name": "org2/svc", "repo_url": "https://github.com/org/svc"}]
+    assert carryover.link_published_aliases(led2, two) == []
+    # 주소를 밝힌 줄은 저장소가 아니라 주소로만 판정한다 — 주소가 다르면 형제다.
+    other = [{"name": "org/svc", "repo_url": "https://github.com/org/svc",
+              "remotes": [{"url": "https://elsewhere.test/mcp"}]}]
+    assert carryover.link_published_aliases(led2, other) == []
+

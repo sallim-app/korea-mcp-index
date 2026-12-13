@@ -229,10 +229,21 @@ def link_published_aliases(ledger: dict, items) -> list[str]:
     남긴다** — 엔드포인트 병합이 쓰는 바로 그 자리다(`export_candidates.merge_by_endpoint`).
     이름으로 붙는 판정(분류·등수)이 옛 이름을 찾아갈 길이 그것뿐이다.
 
-    주소로만 잇는다 — 저장소로는 잇지 않는다(`present_keys`의 apick 실측: 한 저장소가 여러
-    서버를 낸다). 이미 그 이름으로 들어와 있으면 건드리지 않는다.
+    주소가 있는 줄은 주소로만 잇는다 — 저장소로는 잇지 않는다(`present_keys`의 apick 실측:
+    한 저장소가 여러 서버를 낸다). 이미 그 이름으로 들어와 있으면 건드리지 않는다.
+
+    **주소를 아직 안 밝힌 줄은 `already_here`와 같은 저장소 별칭 규칙으로 잇는다**(2026-12-13).
+    GitHub 검색 줄은 수집 시점에 주소가 없다 — 주소는 보강 단계가 README에서 나중에 붙인다.
+    그런데 `already_here`는 그 줄을 저장소 별칭 갈래("원장이 그 저장소로 아는 주소가 하나뿐")로
+    '이미 있다'고 판정해 이어받기를 건너뛴다. 이 함수가 주소로만 이으면 **이어받지도 잇지도
+    않는 틈**이 생긴다 — 실측 2026-12-13: 부동산 8위 레지스트리 이름이 레지스트리에서 빠지고
+    같은 저장소의 GitHub 이름(주소 없음)으로만 잡혀, 옛 이름이 아무 데도 안 남았고 표는 그
+    등수를 "후보에서 빠졌다"로 적었다(실제로는 후보에 있고 죽음 확인이었다). 그래서
+    '이미 있다'고 판정한 바로 그 근거로 잇는다: 그 줄이 주소가 없고, 원장이 그 저장소로
+    게시한 주소가 정확히 하나이고, 그 저장소를 든 주소 없는 줄이 정확히 하나일 때만.
     """
     by_ep: dict = {}
+    by_repo_bare: dict = {}
     names = set()
     for i in items:
         names.add(i["name"])
@@ -241,12 +252,21 @@ def link_published_aliases(ledger: dict, items) -> list[str]:
         eps |= {norm_repo((i.get("remote") or {}).get("url"))} - {""}
         for ep in eps:
             by_ep.setdefault(ep, []).append(i)
+        if not eps and i.get("repo_url"):
+            by_repo_bare.setdefault(norm_repo(i["repo_url"]), []).append(i)
+    repo_addrs = ledger_repo_addrs(ledger)
     linked = []
     for name, e in sorted(ledger.get("items", {}).items()):
         if e.get("retired") or name in names:
             continue
         ep = norm_repo(e.get("last_remote"))
-        for row in by_ep.get(ep, []) if ep else []:
+        rows = by_ep.get(ep, []) if ep else []
+        if not rows and ep:
+            ru = norm_repo(e.get("repo_url"))
+            bare = by_repo_bare.get(ru, []) if ru else []
+            if len(bare) == 1 and len(repo_addrs.get(ru) or ()) == 1:
+                rows = bare
+        for row in rows:
             aka = row.setdefault("also_known_as", [])
             if name not in aka and name != row["name"]:
                 aka.append(name)

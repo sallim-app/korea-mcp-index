@@ -647,7 +647,11 @@ def cat_block(ctx, c, full=True) -> list[str]:
                 if n not in here]
         if gone:
             bits = []
-            for rk_, n in gone:
+            # 사유는 **지금 이름**으로 찾는다(render_readme 같은 자리, 2026-12-13) — 개명한
+            # 서버가 죽으면 옛 이름으로는 「죽음 확인」이 안 보여 "후보에서 빠졌다"로 나간다.
+            now_of = {o: nw for nw, o in RENAMED.items()}
+            for rk_, n0 in gone:
+                n = now_of.get(n0, n0)
                 # **여기서도 어휘를 지킨다** (2026-09-03, T-2026W35-119 후속).
                 # 종전엔 "이번 주 응답 없음"이 손으로 박혀 있었다 — 어휘 전환이
                 # 목록·상세·DOWN.md·README까지 갔는데 이 각주만 안 따라와,
@@ -655,6 +659,8 @@ def cat_block(ctx, c, full=True) -> list[str]:
                 # 그대로 남아 있었다(실측: 렌더된 site/ 4곳). 상태를 다시 쓰지 말고
                 # 판정에서 파생한다 — 죽음 확인과 확인 못 함은 다른 값이다.
                 why_gone = vacated_why(n, ctx)
+                if n != n0:
+                    why_gone += f"; 지난 회차 표기 <code>{e(n0)}</code> → <code>{e(n)}</code> — 같은 서버로 이었다"
                 bits.append(f"{rk_}위 {e(disp(n))}({why_gone})")
             o.append('<p class="sub"><strong>빠진 등수</strong> — 지난 채점 회차의 '
                      + " · ".join(bits)
