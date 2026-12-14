@@ -20,7 +20,7 @@ import sys
 import population
 from observed import MISFILED, RENAMED, SCOPE, SOURCE_CLOSED, classification_with_renames
 
-OURS = ("app.sallim/", "sallim-app/")
+OURS = ("app.sallim/", "sallim-app/", "build.naru/")  # build.naru = 운영자 옛 이름공간(contract-compass)
 # 웹판(2026-08-29). 저장소 README는 검색엔진이 사실상 안 읽는다 — 그래서 같은 원자료에서
 # 정적 HTML을 따로 뽑아 발행한다(`render_site.py`). 두 문서는 **같은 함수의 두 출력**이다.
 SITE = "https://mcp-index.sallim.app"

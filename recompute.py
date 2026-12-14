@@ -23,7 +23,7 @@ import json
 import re
 import sys
 
-OURS = ("app.sallim/", "sallim-app/")
+OURS = ("app.sallim/", "sallim-app/", "build.naru/")  # build.naru = 운영자 옛 이름공간(contract-compass)
 
 # 게시되는 축 전부. 여기 없는 값으로 README를 쓰면 재계산이 성립하지 않으므로,
 # 축을 늘릴 때는 PROTOCOL.md 개정 이력과 같이 늘린다.

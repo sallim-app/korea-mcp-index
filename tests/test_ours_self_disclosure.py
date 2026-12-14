@@ -28,7 +28,7 @@ BASE = "https://example.test/idx"
 sys.path.insert(0, str(ROOT))
 from observed import SOURCE_CLOSED  # noqa: E402
 
-OURS = ("app.sallim/", "sallim-app/")
+OURS = ("app.sallim/", "sallim-app/", "build.naru/")  # build.naru = 운영자 옛 이름공간(contract-compass)
 STAY = "app.sallim/korea-stay"
 
 
