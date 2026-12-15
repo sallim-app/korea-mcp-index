@@ -91,7 +91,8 @@ get_quote	필수=ticker	Retrieves the latest quote snapshot for a Korean stock �
 ### 근거로 쓴 응답 발췌
 
 ```
-{"year":2025,"fs_div":"CFS","report":"사업보고서","revenue":333605938000000,"operating_income":43601051000000,"net_income":45206805000000,"assets":566942110000000,"liabilities":130621773000000,"equity":436320337000000,"issued_capital":897514000000,"cfo":85315148000000,"cfi":-68512206000000,"interest_expense":11733764000000,"capex":47522179000000,"fcf":37792969000000,"ratios":{"operating_margin_pct":13.07,"net_margin_pct":13.55,"roe_pct":10.36,"debt_ratio_pct":29.94,"cfo_to_net_income":1.89,"capital_impairment":false}}
+{"year":2025,"fs_div":"CFS","report":"사업보고서","revenue":333605938000000,"operating_income":43601051000000,"net_income":45206805000000,"assets":566942110000000,"liabilities":130621773000000,"equity":436320337000000,"issued_capital":897514000000,"cfo":85315148000000,"cfi":-68512206000000,"interest_expense":11733764000000,"capex":47522179000000,"fcf":37792969000000,"ratios":{"operating_margin_pct":13.07,"net_margin_pct":13.55,"roe_pct":10.36,"debt_ratio_pct":29.9
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -121,9 +122,8 @@ get_quote	필수=ticker	Retrieves the latest quote snapshot for a Korean stock �
 ping	필수=-	Health check for Korea Stock MCP(한국주식 분석 서버). Returns 'pong'.
 search_company	필수=query	Searches Korean listed companies (KOSPI/KOSDAQ) by company name or 6-digit ticker code via Korea Stock MCP(한국주식 분석). Returns up to 20 matches with tic
 get_quote	필수=ticker	Retrieves the latest quote snapshot for a Korean stock — price, market cap, 52-week high/low, volume — with a market-cap consistency check, via Korea 
-get_financials	필수=ticker	Retrieves audited annual financial statements (revenue, operating income, net income, balance sheet, cash flows) and profitability/stability/growth ra
-get_risk_flags	필수=ticker	Detects financial red flags for a Korean listed company — high debt ratio, low interest coverage, negative operating cash flow streaks, revenue declin
-get_valuation	필수=ticker	Computes a conservative valuation for a Korean stock — PER/PBR multiples from filed EPS/BPS and a three-scenario (pessimistic/neutral/optimistic) valu
+get_financials	필수=ticker	Retrieves audited an
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -151,7 +151,8 @@ get_valuation	필수=ticker	Computes a conservative valuation for a Korean stock
 ### 근거로 쓴 응답 발췌
 
 ```
-{"ticker":"005930","statement_basis":"CFS","statement_basis_note":"CFS=연결재무제표, OFS=별도재무제표","unit":"KRW","years":[...{"year":2025,"fs_div":"CFS","report":"사업보고서","revenue":333605938000000,"operating_income":43601051000000,"net_income":45206805000000,"assets":566942110000000,"liabilities":130621773000000,"equity":436320337000000,"issued_capital":897514000000,"cfo":85315148000000,"cfi":-68512206000000,"interest_expense":11733764000000,"capex":47522179000000,"fcf":37792969000000,"ratios":{"operating_margin_pct":13.07,"net_margin_pct":13.55,"roe_pct":10.36,"debt_ratio_pct":29.94,"cfo_to_net_income":1.89,"capital_impairment":false}}],"growth":{"span_years":4,"revenue_cagr_pct":4.51,"net_income_cagr_pct":3.17,"note":"CAGR은 실제 연도 간격 기준. 계산 불가(적자 전환 등)는 null."},"fcf_note":"FCF = 영업활동현금흐름 − 유형자산 취득(근사치). 무형자산·리스 투자 미포함.","data_source":"DART 전자공시 사업보고서 (fnlttSinglAcntAll)"}
+{"ticker":"005930","statement_basis":"CFS","statement_basis_note":"CFS=연결재무제표, OFS=별도재무제표","unit":"KRW","years":[...{"year":2025,"fs_div":"CFS","report":"사업보고서","revenue":333605938000000,"operating_income":43601051000000,"net_income":45206805000000,"assets":566942110000000,"liabilities":130621773000000,"equity":436320337000000,"issued_capital":897514000000,"cfo":85315148000000,"cfi":-68512206000000,"interest_expense":11733764000000,"capex":47522179000000,"fcf
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -187,5 +188,6 @@ get_valuation	필수=ticker	Computes a conservative valuation for a Korean stock
 
 {"query":"NAVER","count":1,"matches":[{"ticker":"035420","name":"NAVER","market":"KOSPI","sector":NaN}]}
 
-{"ticker":"005930","name":"삼성전자","market":"KOSPI","price":222000.0,"as_of":"2026-11-03","market_cap":null,"shares_outstanding":5846278608.0,"high_52w":374500.0,"low_52w":94500.0,"volume":13389433.0,"data_source":"KRX via FinanceDataReader","market_cap_check":{"status":"unavailable","reason":"가격·주식수·보고 시가총액 중 결측값 존재"}}
+{"ticker":
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

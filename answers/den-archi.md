@@ -25,7 +25,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error": "tools/call 실패: HTTP 401", "body": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"인증 키가 요청에 없습니다. 권장 방법은 **키 없이** 연결하는 방식입니다. 클라이언트(claude.ai·ChatGPT)의 커스텀 커넥터에 커넥터 주소(https://mcp.den.archi/mcp)를 등록하면 로그인 창이 열리고 OAuth로 연결됩니다. 커넥터를 지원하지 않는 클라이언트는 헤더에 'Authorization: Bearer <키>'를 추가하고, 헤더를 추가할 수 없는 구버전은 주소를 https://mcp.den.archi/mcp/<키> 형식으로 입력합니다.\", \"data\": {\"error\": \"unauthorized\", \"reason\": \"no_key\", \"message\": \"인증 키가 요청에 없습니다. 권장 방법은 **키 없이** 연결하는 방식입니다. 클라이언트(claude.ai·ChatGPT)의 커스텀 커넥터에 커넥터 주소(https://mcp.den.archi/mcp)를 등록하면 로그인 창이 열리고 OAuth로 연결됩니다. 커넥터를 지원하지 않는 클라이언트는 헤더에 'Authorization: Bearer <키>'를 추가"}
+{"error": "tools/call 실패: HTTP 401", "body": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"인증 키가 요청에 없습니다. 권장 방법은 **키 없이** 연결하는 방식입니다. 클라이언트(claude.ai·ChatGPT)의 커스텀 커넥터에 커넥터 주소(https://mcp.den.archi/mcp)를 등록하면 로그인 창이 열리고 OAuth로 연결됩니다. 커넥터를 지원하지 않는 클라이언트는 헤더에 'Authorization: Bearer <키>'를 추가하고, 헤더를 추가할 수 없는 구버전은 주소를 https://mcp.den.archi/mcp/<키> 형식으로 입력합니다.\", \"data\": {\"error\": \"unauthorized\", \"reason\": \"no_key\", \"me
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -47,5 +48,6 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error": "tools/call 실패: HTTP 401", "body": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"인증 키가 요청에 없습니다. 권장 방법은 **키 없이** 연결하는 방식입니다. 클라이언트(claude.ai·ChatGPT)의 커스텀 커넥터에 커넥터 주소(https://mcp.den.archi/mcp)를 등록하면 로그인 창이 열리고 OAuth로 연결됩니다. 커넥터를 지원하지 않는 클라이언트는 헤더에 'Authorization: Bearer <키>'를 추가하고, 헤더를 추가할 수 없는 구버전은 주소를 https://mcp.den.archi/mcp/<키> 형식으로 입력합니다.\", \"data\": {\"error\": \"unauthorized\", \"reason\": \"no_key\", \"message\": \"인증 키가 요청에 없습니다. 권장 방법은 **키 없이** 연결하는 방식입니다. 클라이언트(claude.ai·ChatGPT)의 커스텀 커넥터에 커넥터 주소(https://mcp.den.archi/mcp)를 등록하면 로그인 창이 열리고 OAuth로 연결됩니다. 커넥터를 지원하지 않는 클라이언트는 헤더에 'Authorization: Bearer <키>'를 추가"}
+{"error": "tools/call 실패: HTTP 401", "body": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"인증 키가 요청에 없습니다. 권장 방법은 **키 없이** 연결하는 방식입니다. 클라이언트(claude.ai·ChatGPT)의 커스텀 커넥터에 커넥터 주소(https://mcp.den.archi/mcp)를 등록하면 로그인 창이 열리고 OAuth로 연결됩니다. 커넥터를 지원하지 않는 클라이언트는 헤더에 'Authorization: Bearer <키>'를 추가하고, 헤더를 추가할 수 없는 구버전은 주소를 https://mcp.den.archi/mcp/<키> 형식으로 입력합니다.\", \"data\": {\"error\": \"unauthorized\", \"reason\": \"no_key\", \"me
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

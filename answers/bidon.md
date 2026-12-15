@@ -212,12 +212,6 @@ BIDON은 B2B 부품 마켓플레이스라 예약 기능이 없습니다.
     {
         "title": "MEAN WELL·MORNSUN 전원 비드온 직접 공급 · 주문 공급, 영업일 당일 견적",
         "seller": "회로쟁이98",
-        "seller_strengths": "비드온 직접 공급 · 정품 · 수량과 연락처만 남기면 영업일 당일 견적 · 목록에 없는 품번도 주문 가능"
-    }
-],
-"direct_supply": {
-    "brand": "MEAN WELL",
-    "supplier": "BIDON (operator)",
-    "reply": "영업일 기준 당일 회신 (오후 4시 이후 요청은 다음 영업일 오전)"
-}
+        "seller_
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

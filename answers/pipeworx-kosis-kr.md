@@ -28,13 +28,16 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder":"caller","state":"absent","detail":"kosis-kr requires an API key and Pipeworx does not front one for it. Pass your own to proceed."},"examples":[{"searchNm":"인구"},{"searchNm":"소비자물가","resultCount":10}],"error_class":"auth_required"}
+{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
-{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder":"caller","state":"absent","detail":"kosis-kr requires an API key and Pipeworx does not front one for it. Pass your own to proceed."},"examples":[{"parentListId":"A"},{"vwCd":"MT_OTITLE"}],"error_class":"auth_required"}
+{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
-{"error":"no_match","filter_gap":"geo/subject: Seoul (서울시) population time series — no listed tool serves Korean demographic data; a Korean statistics source (e.g. KOSIS/행정안전부 주민등록인구) would be needed","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: geo/subject: Seoul (서울시) population time series — no listed tool serves Korean demographic data; a Korean statistics source (e.g. KOSIS/행정안전부 주민등록인구) would be needed. If the question can supply that in a form a tool accepts (a code, an identifier, a narrower subject), ask again with it.","message":"Sorry — we could not match that question to a source. Either no tool in our live-data catalog covers it, or the closest candidates (under did_you_mean — call one directly if it fits) were judged not to answer it. That is a gap on our side rather than a statement about whether the information exists. It has been added to our demand log, which is what decides what we build or buy next. Detail: No listed tool covers Korean population statistics: census_population and housing_metro_demand are US-only (ACS), and the remaining tools cover Korean corporate filings, Korean market indices, Swedish/US local datasets, and Fed/earnings data — none can return Seoul's population or its multi-year trend.","logged_to_demand":true,"model":"deepseek/deepseek-v4.1-flash", …(이하 생략: 후보 도구 목록)
+{"error":"no_match","filter_gap":"geo/subject: Seoul (서울시) population time series — no listed tool serves Korean demographic data; a Korean statistics source (e.g. KOSIS/행정안전부 주민등록인구) would be needed","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: geo/subject: Seoul (서울시) population time series — no listed tool serves Korean demographic data; a Korean statistics source (e.g. KOSIS/행정안전부 주민등록인구) would be needed. If the q
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -59,7 +62,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"no_match","filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality dataset catalog — no listed tool searches Korean public-data portal datasets; the air-quality tools available are US/global/NL sources only","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: source: 공공데이터포털 (data.go.kr) air-quality dataset catalog — no listed tool searches Korean public-data portal datasets; the air-quality tools available are US/global/NL sources only. If the question can supply that in a form a tool accepts (a code, an identifier, a narrower subject), ask again with it.","message":"Sorry — we could not match that question to a source. Either no tool in our live-data catalog covers it, or the closest candidates (under did_you_mean — call one directly if it fits) were judged not to answer it. That is a gap on our side rather than a statement about whether the information exists. It has been added to our demand log, which is what decides what we build or buy next. Detail: The question asks where to obtain air-quality data from the Korean Public Data Portal (공공데이터포털, data.go.kr) — a discovery/how-to question about a Korean open-data catalog. None of the listed tools index or search data.go.kr: the air-quality tools here cover US EPA AQS, OpenAQ, Open-Meteo and the Dutch RIVM Luchtmeetnet, and the only Korean source tool (dart_search_filings) is corporate disclosures, not public datasets. No tool can answer this.","logged_to_demand":true,"model":"deepseek/deepseek-v4.1-flash", …(이하 생략: 후보 도구 목록)
+{"error":"no_match","filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality dataset catalog — no listed tool searches Korean public-data portal datasets; the air-quality tools available are US/global/NL sources only","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: source: 공공데이터포털 (data.go.kr) air-quality dataset catalog — no listed tool searches Korean public-data portal datasets; the air-quality tools available are US/gl
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
 {"query":"공공데이터포털 data.go.kr 대기질 air quality Korea public data","count":8,"tools":[{"name":"seoul_air_quality","pack":"seoul-data","description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone, NO2, CO, SO2, the comprehensive air index (CAI), and its grade (좋음/Good ... 나쁨/Bad). Use for \"air quality in Seoul / <district>\", \"Seoul PM2.5 right now\".","inputSchema":{"type":"object","properties":{"_apiKey":{"type":"string", …(이하 생략: 출력 길이 때문에 발췌, 도구 8종 중 앞 항목)
@@ -93,10 +97,12 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder":"caller","state":"absent","detail":"kosis-kr requires an API key and Pipeworx does not front one for it. Pass your own to proceed."},"examples":[{"searchNm":"인구"},{"searchNm":"소비자물가","resultCount":10}],"error_class":"auth_required"}
+{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
-{"error":"no_match","filter_gap":"place+subject: Seoul (서울시) population trend over recent years — no Korean demographic/statistics tool is available; a KOSIS/Statistics Korea population time-series source would be needed","filter_gap_note":"No tool was run. ...","message":"Sorry — we could not match that question to a source. ...","detail":"No listed tool covers Korean population statistics — census_population and housing_metro_demand are US-only (Census ACS), and the Korean tools (dart_search_filings, kr_index, ashares_earnings_forecast) cover corporate filings, market indices and A-share guidance, not Seoul's population; no source here can return a multi-year population series for Seoul.","logged_to_demand":true}
+{"error":"no_match","filter_gap":"place+subject: Seoul (서울시) population trend over recent years — no Korean demographic/statistics tool is available; a KOSIS/Statistics Korea population time-series source would be needed","filter_gap_note":"No tool was run. ...","message":"Sorry — we could not match that question to a source. ...","detail":"No listed tool covers Korean population statistics — census_population and housing_metro_demand are US-only (Census ACS)
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
 {"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","credential":{"holder":"caller","state":"absent"},"error_class":"auth_required"}
@@ -127,7 +133,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"name":"seoul_air_quality","pack":"seoul-data","description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone, NO2, CO, SO2, the comprehensive air index (CAI), and its grade (좋음/Good ... 나쁨/Bad). Use for \"air quality in Seoul / <district>\", \"Seoul PM2.5 right now\".", ... "gated":true, ... "auth":{"shape":"platform-keyed","detail":"Catalogued as platform-keyed, but Pipeworx has no seoul-data key configured right now — pass your own as `_apiKey` to use it.","byo_key_optional":true,"key_configured":false}
+{"name":"seoul_air_quality","pack":"seoul-data","description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone, NO2, CO, SO2, the comprehensive air index (CAI), and its grade (좋음/Good ... 나쁨/Bad). Use for \"air quality in Seoul / <district>\", \"Seoul PM2.5 right now\".", ... "gated":true, ... "auth":{"shape":"platform-keyed","detail":"Catalogued as platform-keyed, but Pipeworx has no seoul-data key configured right now — pass your own
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
 {"query":"Korean air quality data 대기질 미세먼지 공공데이터포털 data.go.kr","count":8, ...
@@ -158,11 +165,13 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder":"caller","state":"absent","detail":"kosis-kr requires an API key and Pipeworx does not front one for it. Pass your own to proceed."},"examples":[{"searchNm":"인구"},{"searchNm":"소비자물가","resultCount":10}],"error_class":"auth_required"}
+{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ```
-{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder":"caller","state":"absent","detail":"kosis-kr requires an API key and Pipeworx does not front one for it. Pass your own to proceed."},"examples":[{"parentListId":"A"},{"vwCd":"MT_OTITLE"}],"error_class":"auth_required"}
+{"error":"tool_error","message":"KOSIS (Statistics Korea) requires an API key. Contact the operator about platform credentials, or BYO via ?_apiKey=<key> — free registration at https://kosis.kr/openapi/.","signup_hint":"kosis-kr requires an API key. Pass your own inline via the _apiKey argument on this tool, then retry. Or [sign up for a managed account](https://pipeworx.io/signup?via=auth_hint) that remembers your keys across sessions.","credential":{"holder
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -183,7 +192,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"query":"공공데이터포털 대기질 데이터 air quality Korea","count":8,"tools":[{"name":"seoul_air_quality","pack":"seoul-data","description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone, NO2, CO, SO2, the comprehensive air index (CAI), and its grade (좋음/Good ... 나쁨/Bad). Use for \"air quality in Seoul / <district>\", \"Seoul PM2.5 right now\".","inputSchema":{"type":"object","properties":{"_apiKey":{"type":"string","description":"Optional API key for this data source. Overrides the platform-provided key, or supplies one for BYO-only sources Pipeworx doesn't front. Free keys are available from the upstream provider."}}},"gated":true,"reachable_via":"ask_pipeworx({question}) on THIS connection (it routes to + runs seoul_air_quality for you — no extra connection needed)"
+{"query":"공공데이터포털 대기질 데이터 air quality Korea","count":8,"tools":[{"name":"seoul_air_quality","pack":"seoul-data","description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone, NO2, CO, SO2, the comprehensive air index (CAI), and its grade (좋음/Good ... 나쁨/Bad). Use for \"air quality in Seoul / <district>\", \"Seoul PM2.5 right now\".","inputSchema":{"type":"object","properties":{"_apiKey":{"type":"string","description":"Optional API key
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ```

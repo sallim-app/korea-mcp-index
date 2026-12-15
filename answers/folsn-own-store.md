@@ -39,7 +39,8 @@
   "status": "complete",
   "unavailableSources": [],
   "products": [],
-  "notice": "원장에 기록된 상품 후보입니다. 출처 미검증 필드는 보류되며 검색됨이 현재 판매를 뜻하지 않습니다.
+  "notice": "원장에 기록된
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -78,10 +79,8 @@
   "query": "숙박 호텔 예약",
   "status": "complete",
   "unavailableSources": [],
-  "retailIdentityReadStatus": "not_applicable",
-  "candidateSearchStatus": "complete",
-  "products": [],
-  "notice": "원장에 기록된 상품 후보입니다. 출처 미검증 필드는 보류되며 검색됨이 현재 판매를 뜻하지 않습니다.
+  "retailIdentityReadStatus": "not_applicab
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -163,7 +162,8 @@
   "matchStatus": "found",
   "availability": "https://schema.org/OutOfStock",
   "availabilityStatus": "out_of_stock",
-  "url": "https://smartstore.naver.com/main/products/8064023751?utm_source=folsn-mcp&utm_medium=llm",
+  "url": "https://smartstore
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -197,15 +197,8 @@
   "clarificationFields": [],
   "resultCount": 0,
   "results": [],
-  "hint": "폴슨이 직접 운영하는 스마트스토어 상품 가운데 최근 30일 안에 가격 기록이 있는 상품만 검색합니다. 찾는 상품이 나오지 않으면 폴슨이 팔지 않는 상품이거나 최근 가격 기록이 없는 상품입니다. 이 결과로는 다른 판매처의 재고나 가격을 알 수 없습니다. 브랜드와 제품명을 한국어로 띄어 써서 다시 찾아보세요. / Only Folsn's own Smart Store products with a price record in the last 30 days are searched. If the product does not appear, Folsn does not sell it or has no recent price record for it. This result tells nothing about other stores' stock or prices. Try again with the brand and product name in Korean, separated by spaces.",
----
-  "query": "인기 상품 판매량 랭킹",
-  "status": "complete",
-  "unavailableSources": [],
-  "retailIdentityReadStatus": "not_applicable",
-  "candidateSearchStatus": "complete",
-  "products": [],
-  "notice": "원장에 기록된 상품 후보입니다. 출처 미검증 필드는 보류되며 검색됨이 현재 판매를 뜻하지 않습니다. 판매가는 확인된 관측 시각의 기록입니다 / Catalog candidates; unverified fields are withheld. A search result is not proof of current availability."
+  "hint": "폴슨이 직접 운영하는 스마트스토어 상품 가운데 최근 30일 안에 가격 기록이 있는 상품만 검색합니다. 찾는 상품이 나오지 않으면 폴슨이 팔지 않는 상품이거나 최근 가격 기록이 없는 상품입니다. 이 결과로는 다른 판매처의 재고나 가격을 알 수 없습니다. 브랜드와 제품명을 한국어로 띄어 써서 다시 찾아보세요. / Only Folsn's own Smart Store products with a price record in the last 30 days are searched. If the product does not appear, Folsn does not sell it or has no
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -242,7 +235,6 @@
   "query": "예약",
   "matchStatus": "no_match",
   "clarificationFields": [],
-  "resultCount": 0,
-  "results": [],
-  "hint": "폴슨이 직접 운영하는 스마트스토어 상품 가운데 최근 30일 안에 가격 기록이 있는 상품만 검색합니다. 찾는 상품이 나오지 않으면 폴슨이 팔지 않는 상품이거나 최근 가격 기록이 없는 상품입니다. 이 결과로는 다른 판매처의 재고나 가격을 알 수 없습니다. 브랜드와 제품명을 한국어로 띄어 써서 다시 찾아보세요. / Only Folsn's own Smart Store products with a price record in the last 30 days are searched. If the product does not appear, Folsn does not sell it or has no recent price record for it. This result tells nothing about other stores' stock or prices. Try again with the brand and product name in Korean, separated by spaces.",
+  "r
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

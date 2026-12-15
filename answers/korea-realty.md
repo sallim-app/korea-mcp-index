@@ -40,19 +40,8 @@
 "median_price_text": "이 달 중앙값 20억원(=2,000,000,000원)",
 "tx_count": 78,
 "avg_price_per_py_text": "평당 1억 870만원(=108,700,000원/평) — avg_price_per_py의 단위는 **만원/평**이다(원 단위가 아니다)",
-"text": "평당가는 2026-01 평당 1억 691만원 → 2026-11 평당 1억 870만원(끝점끼리 +1.7%), 창 안 최저 평당 1억 524만원(2026-03)~최고 평당 1억 2,233만원(2026-07) 범위다. 방향은 끝점이 아니라 '첫 3개월 평균 대비 최근 3개월 평균 +4.2%'로 판정하며 결과는 **상승**이다. (이하 생략)",
-  "basket": {
-    "complexes": 189,
-    "tx_prior": 1244,
-    "tx_recent": 746,
-    "change_pct_median": 0.9,
-    "change_pct_weighted": 0.7,
-    "up": 98,
-    "down": 89,
-  "naive": {
-    "change_pct": 4.1,
-  "composition_effect": {
-    "naive_minus_basket_pp": 3.2,
+"text": "평당가는 2026-01 평당 1억 691만원 → 2026-11 평당 1억 870만원(끝점끼리 +1.7%), 창 안 최저 평당 1억 524만원(20
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -97,21 +86,8 @@
 "full_addr": "서울특별시 강서구 송정로 53 제101동 제4층 제404호 (공항동, 발쿠치네하우스)",
 "min_bid_price_10k_text": "최저입찰가 약 229만원(=2,291,000원)",
 "special_risk": "감정가 대비 80% 이상 할인 — 지분매각·대지권 없음 등 특수물건 가능성이 높다. 매각물건명세서 확인 전에는 후보로 제시하지 말 것."
-"building_name": "(유)갈현상가",
-"case_no": "2024타경56565",
-"court_name": "서울서부지방법원",
-"discount_rate": 98.2,
-"building_name": "로제리움2차",
-"case_no": "2024타경144128",
-"court_name": "서울남부지방법원",
-"discount_rate": 86.6,
-"truncated": true,
-"returned": 17,
-"limit": 20,
-"total_matched": null,
-"truncated_note": "⚠️ 반환 17건은 limit(20)보다 적지만 전부가 아니다 — 백엔드 조회 상한(60행)을 채운 뒤 기일 지난 물건을 걸렀기 때문에 그 너머의 예정 물건은 보지 못했다. `total_matched`는 null(모른다)이다. ...",
-"total_unavailable": "백엔드에서 60행을 받아(상한 소진) 기일 지난 43건을 걸러 예정 후보 17건이 남았다 — 백엔드 상한 너머의 물건은 세지 못해 전체 수를 모른다(적어도 이만큼은 있다는 하한일 뿐이다).",
-"caveat": "유찰 누적은 하자 신호일 수 있다 — 권리분석 없이 매수 판단 금지. (기일이 지난 물건 43건은 제외했다.)"
+"building_name": "
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -153,16 +129,8 @@
 "year_month": "2026-11",
 "avg_price_text": "이 달 평균 24억 5,311만원(=2,453,110,000원)",
 "median_price_text": "이 달 중앙값 20억원(=2,000,000,000원)",
-"change_basis": "첫 3개월 평균 대비 최근 3개월 평균",
-"change_pct": 4.2,
-"direction": "상승",
-"endpoint_change_pct": 1.7,
-"endpoint_change_basis": "2026-01 대비 2026-11 (끝점끼리)",
-"warning_baseline": "기준선은 avg_price가 아니라 median_price를 써라 — 창 전체 거래량 가중 평균 28억 9,993만원 vs 월별 중앙값의 거래량 가중 평균 26억 4,266만원 ...",
----- realty_region_trend_basket ----
-"naive": { "prior_ppp_10k": 11091, "recent_ppp_10k": 11546, "change_pct": 4.1, ... },
-"basket": { "complexes": 189, "tx_prior": 1244, "tx_recent": 746, "change_pct_median": 0.9, "change_pct_weighted": 0.7, "up": 98, "down": 89, ... },
-"composition_effect": { "naive_minus_basket_pp": 3.2, "reading": "전체 평균은 4.1%인데 동일 단지 기준은 0.9%다 — 차이 3.2%p가 **구성 변화**(팔린 단지가 바뀐 것)다. ..." }
+"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -215,14 +183,8 @@
 "returned": 17,
 "limit": 20,
 "total_matched": null,
-"truncated_note": "⚠️ 반환 17건은 limit(20)보다 적지만 전부가 아니다 — 백엔드 조회 상한(60행)을 채운 뒤 기일 지난 물건을 걸렀기 때문에 그 너머의 예정 물건은 보지 못했다. `total_matched`는 null(모른다)이다. ...",
-"caveat": "유찰 누적은 하자 신호일 수 있다 — 권리분석 없이 매수 판단 금지. (기일이 지난 물건 43건은 제외했다.)"
-  { "alert_level": "긴급", "appraisal_display": "1.59억원", "bid_count": 20, "building_name": "발쿠치네하우스", "case_no": "2023타경126956", "court_name": "서울남부지방법원", "discount_rate": 98.6, "min_bid_display": "0.02억원", "next_sale_date": "20261201", "special_risk": "감정가 대비 80% 이상 할인 — 지분매각·대지권 없음 등 특수물건 가능성이 높다. 매각물건명세서 확인 전에는 후보로 제시하지 말 것." }
----- 3차 호출 ----
-"by_fail_count": [ { "fail_count": 0, "median_sale_rate": 110.9, "n": 124 }, { "fail_count": 1, "median_sale_rate": 92.5, "n": 181 }, { "fail_count": 2, "median_sale_rate": 73.3, "n": 80 }, { "fail_count": 3, "median_sale_rate": 59.0, "n": 27 } ],
-"by_area_band": [ { "band": "전용 59㎡ 이하", "median_sale_rate": 81.4, "n": 153 }, { "band": "전용 60~84㎡", "median_sale_rate": 98.3, "n": 131 }, { "band": "전용 85㎡ 초과", "median_sale_rate": 88.2, "n": 100 } ],
-"summary": { "avg_fail_count": 1.4, "avg_sale_rate": 90.8, "median_sale_rate": 92.4, "sample_count": 449 },
-"sample_period": { "sale_date_min": "20260622", "sale_date_max": "20261130" }
+"truncated_note": "⚠️ 반환 17건은 limit(20)보다 적지만
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -275,12 +237,8 @@
     "change_pct_weighted": 0.7,
     "up": 98,
     "down": 89,
-    "note": "양쪽 창에 모두 거래가 있는 단지만, 단지별 **평당가** 변화. 중위와 가중평균을 둘 다 주는 이유는 한 단지가 끌고 갈 수 있어서다"
-  },
-  "composition_effect": {
-    "naive_minus_basket_pp": 3.2,
-    "reading": "전체 평균은 4.1%인데 동일 단지 기준은 0.9%다 — 차이 3.2%p가 **구성 변화**(팔린 단지가 바뀐 것)다. 차이가 크면 그 지역 평균 추이를 시세 변동으로 읽으면 안 된다."
-  },
+    "note": "양쪽 창에 모두 거래가 있는 단지만, 단지별 **평당가** 변화. 중위와 가중평균을 둘 다 주는 이유는 한 단지가
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
     "text": "평당가는 2026-01 평당 1억 691만원(=106,910,000원/평) → 2026-11 평당 1억 870만원(=108,700,000원/평) (끝점끼리 +1.7%), 창 안 최저 평당 1억 524만원(2026-03)~최고 평당 1억 2,233만원(2026-07) 범위다.
@@ -346,18 +304,8 @@
       "full_addr": "서울특별시 강서구 송정로 53 제101동 제4층 제404호 (공항동, 발쿠치네하우스)",
       "usage_name": "아파트",
       "appraisal_price_10k_text": "감정가 1억 5,900만원(=159,000,000원)",
-      "min_bid_price_10k_text": "최저입찰가 약 229만원(=2,291,000원)",
-      "discount_rate_text": "감정가 대비 98.6% 할인 (최저입찰가 = 감정가의 1.4%)",
-      "next_sale_date": "20261201",
-      "special_risk": "감정가 대비 80% 이상 할인 — 지분매각·대지권 없음 등 특수물건 가능성이 높다. 매각물건명세서 확인 전에는 후보로 제시하지 말 것."
-    },
-  "truncated": true,
-  "returned": 17,
-  "limit": 20,
-  "total_matched": null,
-  "truncated_note": "⚠️ 반환 17건은 limit(20)보다 적지만 전부가 아니다 — 백엔드 조회 상한(60행)을 채운 뒤 기일 지난 물건을 걸렀기 때문에 그 너머의 예정 물건은 보지 못했다. `total_matched`는 null(모른다)이다. ... 이 목록을 '조건에 맞는 급매 전부'로 말하지 마라.",
-  "total_unavailable": "백엔드에서 60행을 받아(상한 소진) 기일 지난 43건을 걸러 예정 후보 17건이 남았다 — 백엔드 상한 너머의 물건은 세지 못해 전체 수를 모른다(적어도 이만큼은 있다는 하한일 뿐이다).",
-  "caveat": "유찰 누적은 하자 신호일 수 있다 — 권리분석 없이 매수 판단 금지. (기일이 지난 물건 43건은 제외했다.)"
+      "min_bid_p
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

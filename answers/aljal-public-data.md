@@ -102,9 +102,8 @@
 - 쓰레기봉투 가격 (kind: trashbag): 전국 시군구의 종량제봉투와 음식물 납부필증 가격을 ℓ당 가격까지 견줘요. 큰 봉투가 ℓ당 더 비싼 동네도 있어요. https://aljal.kr/k/mcp/trashbag
 - 대형폐기물 처리 비용 (kind: bulkywaste): 소파·침대·냉장고를 버릴 때 내는 스티커 가격을 시군구별로 견줘요. 같은 소파도 동네마다 수거 비용이 달라요. https://aljal.kr/k/mcp/bulkywaste
 - 무료 폐가전 수거 (kind: ewastebin): 가전은 크든 작든 대부분 무료로 버려요. 작은 건 수거함에, 큰 건 집으로 가지러 와요. https://aljal.kr/k/mcp/ewastebin
-- 폐의약품 수거함 (kind: medbin): 약국이라고 다 받는 것은 아니에요. 남은 약을 받는 약국·보건소·주민센터를 지도에서 찾아보세요. https://aljal.kr/k/mcp/medbin
-
-물건(item)이나 동네(region)를 주면 그 규칙과 가격을 줘요.
+- 폐의약품 수거함 (kind: medbin): 약국이라고 다 받는 것은 아니에요.
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
 check_disposal query 거절: Input validation error: Invalid arguments for tool check_disposal: #: Property "query" does not match additional properties schema.; #/query: False boolean schema.

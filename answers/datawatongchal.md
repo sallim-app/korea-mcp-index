@@ -33,11 +33,8 @@
 ```
 {"region":"서울특별시","series":[{"period":"2011","label":"2011년 말","total":10249679,"male":5073899,"female":5175780,"elderly_share":10.19,"children_share":13.49,"median_age":38.4},{"period":"2012","label":"2012년 말","total":10195318,"male":5041336,"female":5153982,"elderly_share":10.84,"children_share":13.11,"median_age":39.0,"change":-54361},
 ...(중략: 2013~2025년 연말 값 생략 없이 출력 중 해당 항목 동일 형식)...
-{"period":"2021","label":"2021년 말","total":9509458,"male":4618040,"female":4891418,"elderly_share":16.8,"children_share":10.01,"median_age":43.8,"change":-159007},
-...
-{"period":"2025","label":"2025년 말","total":9299548,"male":4481099,"female":4818449,"elderly_share":20.43,"children_share":8.68,"median_age":45.5,"change":-32280},{"period":"202601","label":"2026년 1월 말","total":9299701,"male":4480849,"female":4818852,"elderly_share":20.54,"children_share":8.66,"median_age":45.6,"change":153},
-...
-{"period":"202610","label":"2026년 10월 말","total":9274392,"male":4461444,"female":4812948,"elderly_share":21.25,"children_share":8.51,"median_age":45.9,"change":-5469}],"summary":{"first":"2011","last":"202610","change":-975287,"change_pct":-9.52,"peak_period":"2011","peak_total":10249679},"source":{"name":"행정안전부 주민등록 인구통계","via":"국가데이터처 KOSIS(101.DT_1B04005N 행정구역(읍면동)별/5세별 주민등록인구)","unit":"명(주민등록 내국인, 그 달·그해 말일 기준)","update":"매달 초 전달 말 기준 값(달별은 올해만, 지난해까지는 연말 값)","periods_available":"2011~202610"},"notes":["주민등록 인구는 주민등록을 한 내국인이다(외국인 제외, 실제 사는 사람과 다를 수 있다). 연도 값은 그해 12월 말, 올해는 달말 값이다. 답에 기준 시점(period)을 밝혀라."
+{"period":"2021","label":"2021년 말","total":9509458,"male":4618040,"fema
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ```
@@ -68,7 +65,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"domains":[{"domain":"auction","title":"공매",...},{"domain":"common","title":"공통 개념",...},{"domain":"corp","title":"기업",...},{"domain":"d2b","title":"국방조달(국방전자조달)",...},{"domain":"dart","title":"공시",...},{"domain":"g2b","title":"공공조달(나라장터)",...},{"domain":"landprice","title":"공시지가",...},{"domain":"pointology","title":"Pointology(좌표의 땅 정보)",...},{"domain":"population","title":"인구",...},{"domain":"realestate","title":"부동산 실거래가",...},{"domain":"startup","title":"창업지원",...},{"domain":"store","title":"상권",...},{"domain":"trade","title":"수출입",...}],"notes":["분야 하나를 domain 으로 주면 개념·코드표·주의점·예시를, concept 까지 주면 그 개념만 자세히 돌려준다.","지역·회사·업종·품목 낱말을 분야별 코드로 바꾸려면 onto_resolve 를 써라."]}
+{"domains":[{"domain":"auction","title":"공매",...},{"domain":"common","title":"공통 개념",...},{"domain":"corp","title":"기업",...},{"domain":"d2b","title":"국방조달(국방전자조달)",...},{"domain":"dart","title":"공시",...},{"domain":"g2b","title":"공공조달(나라장터)",...},{"domain":"landprice","title":"공시지가",...},{"domain":"pointology","title":"Pointology(좌표의 땅 정보)",...},{"domain":"population","title":"인구",...},{"domain":"realestate","title":"부동산 실거래가",...},{"domain":"startup","title":
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ```
@@ -105,12 +103,8 @@
 
 ```
 {"region":"서울특별시","series":[{"period":"2011","label":"2011년 말","total":10249679,"male":5073899,"female":5175780,"elderly_share":10.19,"children_share":13.49,"median_age":38.4},{"period":"2012","label":"2012년 말","total":10195318,"male":5041336,"female":5153982,"elderly_share":10.84,"children_share":13.11,"median_age":39.0,"change":-54361},
-{"period":"2025","label":"2025년 말","total":9299548,"male":4481099,"female":4818449,"elderly_share":20.43,"children_share":8.68,"median_age":45.5,"change":-32280},{"period":"202601","label":"2026년 1월 말","total":9299701,"male":4480849,"female":4818852,"elderly_share":20.54,"children_share":8.66,"median_age":45.6,"change":153},
-{"period":"202603","label":"2026년 3월 말","total":9304400,"male":4480938,"female":4823462,"elderly_share":20.73,"children_share":8.61,"median_age":45.7,"change":271},{"period":"202604","label":"2026년 4월 말","total":9298673,"male":4477462,"female":4821211,"elderly_share":20.81,"children_share":8.6,"median_age":45.7,"change":-5727},
-{"period":"202610","label":"2026년 10월 말","total":9274392,"male":4461444,"female":4812948,"elderly_share":21.25,"children_share":8.51,"median_age":45.9,"change":-5469}],"summary":{"first":"2011","last":"202610","change":-975287,"change_pct":-9.52,"peak_period":"2011","peak_total":10249679},"source":{"name":"행정안전부 주민등록 인구통계","via":"국가데이터처 KOSIS(101.DT_1B04005N 행정구역(읍면동)별/5세별 주민등록인구)","unit":"명(주민등록 내국인, 그 달·그해 말일 기준)","update":"매달 초 전달 말 기준 값(달별은 올해만, 지난해까지는 연말 값)","periods_available":"2011~202610"},
-{"region":"서울특별시","period":"202610","total":9274392,"male":4461444,"female":4812948,"sex_ratio":92.7,"children_0_14":789363,"working_15_64":6514261,"elderly_65_plus":1970768,"children_share":8.51,"working_share":70.24,"elderly_share":21.25,"aging_index":249.7,"median_age":45.9,
-"compare":{"period":"2025","total":9299548,"change":-25156,"change_pct":-0.27},"source":{"name":"행정안전부 주민등록 인구통계","via":"국가데이터처 KOSIS(101.DT_1B04005N 행정구역(읍면동)별/5세별 주민등록인구)","unit":"명(주민등록 내국인, 그 달·그해 말일 기준)","update":"매달 초 전달 말 기준 값(달별은 올해만, 지난해까지는 연말 값)","period":"202610","period_label":"2026년 10월 말","compare_period":"2025","compare_label":"2025년 말"},
-"notes":["주민등록 인구는 주민등록을 한 내국인이다(외국인 제외, 실제 사는 사람과 다를 수 있다). 연도 값은 그해 12월 말, 올해는 달말 값이다. 답에 기준 시점(period)을 밝혀라."]}
+{"period":"2025","label":"2025년 말","total":9299548,"male":4481099,"female":4818449,"elderly_share":20.43,"children_share":
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -140,8 +134,8 @@
 ```
 {"term":"대기질","kind":"auto","results":{},"notes":["industry 조회 실패: OperationalError","맞는 지역·회사·업종·품목·지목이 없습니다. 이름을 줄이거나 다른 표기로 다시 찾아보세요."]}
 {"domains":[{"domain":"auction","title":"공매","summary":"한국자산관리공사(캠코) 온비드의 공매. 지금 입찰 중·예정인 부동산 물건과 2005년부터의 입찰 결과(부동산·자동차·동산). 법원경매(민사집행법)는 아니다.","tools":["auc_items","auc_detail","auc_results","auc_stats"],"concepts":["item","result"]},{"domain":"common","title":"공통 개념",
-{"domain":"trade","title":"수출입","summary":"관세청 수출입무역통계: 2015년 1월부터 HS 10자리 품목 × 나라 × 월의 수출·수입 금액(USD)과 중량(kg), 그리고 이번 달 10일 단위 수출 잠정치(속보)와 월 수출입 총괄.","tools":["trade_items","trade_trend","trade_rank","trade_flash"],"concepts":["item","country","monthly_trade","trade_series","trade_ranking","export_flash","monthly_total"]}],"notes":["분야 하나를 domain 으로 주면 개념·코드표·주의점·예시를, concept 까지 주면 그 개념만 자세히 돌려준다.","지역·회사·업종·품목 낱말을 분야별 코드로 바꾸려면 onto_resolve 를 써라."]}
-{"term":"미세먼지","kind":"auto","results":{"company":[{"kind":"company","bizno":"7698701545","name":"주식회사 미세먼지연구소","corp_code":null,"stock_code":null,"ckey":"p3261cdad43f0921","g2b_contracts":25,"sources":["g2b","nps"],"use":["조달: g2b_contracts·g2b_award_stats 의 vendor/winner 에 사업자번호 7698701545","기업(국민연금): corp_profile 의 ckey p3261cdad43f0921, 사업장 1곳 중 가입자 최다 3명"]}]},"notes":["회사는 사업자등록번호 하나가 한 곳이다. 국민연금 사업장은 사업자번호 앞 6자리와 이름이 같은 곳으로 이었다(이름 표기가 다르면 안 이어짐)."]}
+{"domain":"trade","title":"수출입","summary":"관세청 수출입무
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -175,10 +169,8 @@
 ```
 {"region":"서울특별시","series":[{"period":"2011","label":"2011년 말","total":10249679,"male":5073899,"female":5175780,"elderly_share":10.19,"children_share":13.49,"median_age":38.4},{"period":"2012","label":"2012년 말","total":10195318,"male":5041336,"female":5153982,"elderly_share":10.84,"children_share":13.11,"median_age":39.0,"change":-54361},
 … (2013~2020 항목 중략) …
-{"period":"2021","label":"2021년 말","total":9509458,"male":4618040,"female":4891418,"elderly_share":16.8,"children_share":10.01,"median_age":43.8,"change":-159007},
-{"period":"2025","label":"2025년 말","total":9299548,"male":4481099,"female":4818449,"elderly_share":20.43,"children_share":8.68,"median_age":45.5,"change":-32280},
-{"period":"202610","label":"2026년 10월 말","total":9274392,"male":4461444,"female":4812948,"elderly_share":21.25,"children_share":8.51,"median_age":45.9,"change":-5469}],"summary":{"first":"2011","last":"202610","change":-975287,"change_pct":-9.52,"peak_period":"2011","peak_total":10249679},"source":{"name":"행정안전부 주민등록 인구통계","via":"국가데이터처 KOSIS(101.DT_1B04005N 행정구역(읍면동)별/5세별 주민등록인구)","unit":"명(주민등록 내국인, 그 달·그해 말일 기준)","update":"매달 초 전달 말 기준 값(달별은 올해만, 지난해까지는 연말 값)","periods_available":"2011~202610"},"notes":["주민등록 인구는 주민등록을 한 내국인이다(외국인 제외, 실제 사는 사람과 다를 수 있다). 연도 값은 그해 12월 말, 올해는 달말 값이다. 답에 기준 시점(period)을 밝혀라.","연도 값은 그해 12월 말, 올해는 달말 값이다. 올해 달별 증감은 앞 달 대비, 1월은 지난해 말 대비다."]}
-{"region":"서울특별시","period":"202610","total":9274392,"male":4461444,"female":4812948,"sex_ratio":92.7,"children_0_14":789363,"working_15_64":6514261,"elderly_65_plus":1970768,"children_share":8.51,"working_share":70.24,"elderly_share":21.25,"aging_index":249.7,"median_age":45.9, … (by_age 연령별 행 20개 중략) … ,"compare":{"period":"2025","total":9299548,"change":-25156,"change_pct":-0.27},"source":{"name":"행정안전부 주민등록 인구통계","via":"국가데이터처 KOSIS(101.DT_1B04005N 행정구역(읍면동)별/5세별 주민등록인구)","unit":"명(주민등록 내국인, 그 달·그해 말일 기준)","update":"매달 초 전달 말 기준 값(달별은 올해만, 지난해까지는 연말 값)","period":"202610","period_label":"2026년 10월 말","compare_period":"2025","compare_label":"2025년 말","periods_available":"2011~202610"}
+{"period":"2021","label":"2021년 말","total":9509458,"male":4618040,"female":4891418,"elderly_share":1
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -206,7 +198,8 @@
 
 ```
 {"term":"대기질","kind":"auto","results":{},"notes":["industry 조회 실패: OperationalError","맞는 지역·회사·업종·품목·지목이 없습니다. 이름을 줄이거나 다른 표기로 다시 찾아보세요."]}
-{"domains":[{"domain":"auction","title":"공매", ... },{"domain":"common","title":"공통 개념", ... },{"domain":"corp","title":"기업", ... },{"domain":"d2b","title":"국방조달(국방전자조달)", ... },{"domain":"dart","title":"공시", ... },{"domain":"g2b","title":"공공조달(나라장터)", ... },{"domain":"landprice","title":"공시지가", ... },{"domain":"pointology","title":"Pointology(좌표의 땅 정보)", ... },{"domain":"population","title":"인구", ... },{"domain":"realestate","title":"부동산 실거래가", ... },{"domain":"startup","title":"창업지원", ... },{"domain":"store","title":"상권", ... },{"domain":"trade","title":"수출입", ... }],"notes":["분야 하나를 domain 으로 주면 개념·코드표·주의점·예시를, concept 까지 주면 그 개념만 자세히 돌려준다.","지역·회사·업종·품목 낱말을 분야별 코드로 바꾸려면 onto_resolve 를 써라."]}
+{"domains":[{"domain":"auction","title":"공매", ... },{"domain":"common","title":"공통 개념", ... },{"domain":"corp","title":"기업", ... },{"domain":"d2b","title":"국방조달(국방전자조달)", ... },{"domain":"dart","title":"공시", ... },{"domain":"g2b","title":"공공조달(나라장터)", ... },{"domain":"landprice","title":"공시지가", ... },{"domain":"pointology
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

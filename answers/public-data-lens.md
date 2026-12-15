@@ -189,12 +189,8 @@
 "formats":["XLSX"]
 "modifiedDate":"2026-01-14"
 
-"recordId":"15142884"
-"title":"기후에너지환경부 국립환경과학원_환경영향평가  대기질정보"
-"formats":["CSV"]
-"modifiedDate":"2025-08-18"
-
-"totalEstimate":389
+"recordId":"15142
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -227,7 +223,8 @@
 
 "recordId":"15087677","listKey":"15087677","listType":"FILE","title":"서울특별시_생활이동 인구 데이터","orgName":"서울특별시","theme":{"top":"공공행정","sub":"일반행정"},"formats":["CSV"],"updateCycle":"IRREGULAR","modifiedDate":"2025-08-05"
 
-"recordId":"15145504","listKey":"15145504","listType":"FILE","title":"서울특별시_집계구 단위 서울 생활인구(단기체류 외국인)","orgName":"서울특별시","theme":{"top":"공공행정","sub":"일반행정"},"formats":["CSV"],"updateCycle":"IRREGULAR","modifiedDate":"2026-05-26"
+"recordId":"15145504","listKey"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -261,9 +258,6 @@
 ```
 "recordId":"15142599","listKey":"15142599","listType":"API","title":"기후에너지환경부 국립환경과학원_환경영향평가 대기질정보","orgName":"기후에너지환경부 국립환경과학원","theme":{"top":"환경기상","sub":"대기"},"formats":["JSON","XML"],"updateCycle":"UNSPECIFIED","modifiedDate":"2025-05-26"
 
-"recordId":"15142884","listKey":"15142884","listType":"FILE","title":"기후에너지환경부 국립환경과학원_환경영향평가  대기질정보","orgName":"기후에너지환경부 국립환경과학원","theme":{"top":"환경기상","sub":"대기"},"formats":["CSV"],"updateCycle":"IRREGULAR","modifiedDate":"2025-08-18"
-
-"recordId":"15133144","listKey":"15133144","listType":"API","title":"전남광주통합특별시_대기질정보시스템_실시간 대기질","orgName":"전남광주통합특별시","theme":{"top":"환경기상","sub":"대기"},"formats":["XML"],"updateCycle":"UNSPECIFIED","modifiedDate":"2025-07-21"
-
-"recordId":"3039741","listKey":"3039741","listType":"API","title":"대구광역시_대기질 일평균농도","orgName":"대구광역시","theme":{"top":"환경기상","sub":"대기"},"formats":["JSON","XML"],"updateCycle":"UNSPECIFIED","modifiedDate":"2025-05-08"
+"recordId":"15142884","listKey":"15142884","listType":"FILE","title":"기후에너지환경부 국립환경과학원_환경영향평가  대기질정보","orgName":"기후에너지환경부 국립환경과학원","theme":{"top":"환경기상","sub":"대기"},"formats":["CSV"],"updateCycle":"IRREGULAR","modified
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

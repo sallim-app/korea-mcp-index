@@ -24,8 +24,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"x402Version": 2, "error": "Payment required to access this tool", "resource": {"url": "mcp://tool/chain_semis", "description": "Korea semiconductor supply chain with listed companies.", "mimeType": "application/json"}, "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "100000", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "payTo": "0x30c13c7fc1d975e6fc3af5d5154081cb5e52ff54", "maxTimeoutSeconds": 60, "extra": {"name": "USD Coin", "version": "2"}}]}
-Pay per call over x402 at https://asia-pulse.com/chain/semis ($0.1).
+{"x402Version": 2, "error": "Payment required to access this tool", "resource": {"url": "mcp://tool/chain_semis", "description": "Korea semiconductor supply chain with listed companies.", "mimeType": "application/json"}, "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "100000", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "payTo": "0x30c13c7fc1d975e6fc3af5d5154081cb5e52ff54", "maxTimeoutSeconds": 60, "extra": {"name": "USD Coin",
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -53,8 +53,8 @@ Pay per call over x402 at https://asia-pulse.com/chain/semis ($0.1).
 ```
 {"date": "2026-11-03", "stories": [{"title": "Asia Brief, Nov 3 — story 1 of 2: Entertainment", "linked": []}, {"title": "Asia Brief, Nov 3 — story 2 of 2: Market", "linked": ["KR defense"]}]}
 
-{"x402Version": 2, "error": "Payment required to access this tool", "resource": {"url": "mcp://tool/report", "description": "Seoul and Tokyo session state, kimchi premium, BTC and ETH funding, BTC regime; premium layers refresh every 30 minutes.", "mimeType": "application/json"}
-Pay per call over x402 at https://asia-pulse.com/report ($0.03).
+{"x402Version": 2, "error": "Payment required to access this tool", "resource": {"url": "mcp://tool/report", "description": "Seoul and Tokyo session state, kimchi premium, BTC and ETH funding, BTC regime; premium layers refresh every 30 minutes.", "mimeType": "applicat
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -139,7 +139,8 @@ chain_semis 응답 (Payment required):
 "Pay per call over x402 at https://asia-pulse.com/chain/semis ($0.1). Call that HTTPS endpoint with an x402 payment header; it returns the data."
 
 report 응답 (Payment required):
-"Pay per call over x402 at https://asia-pulse.com/report ($0.03). Call that HTTPS endpoint with an x402 payment header; it returns the data."
+"Pay per call over x402 at https://asia
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

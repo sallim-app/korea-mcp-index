@@ -91,12 +91,64 @@ def mask(t: str) -> str:
     return t
 
 
+# ── 발췌 길이 상한(2026-12-15) ──────────────────────────────────────────────
+# LICENSE는 `answers/`·`probes/`의 응답 발췌를 "400~500자로 제한"한다고 약속한다. probes/는
+# probe_quality.EXCERPT(500)로 잘려 왔지만 answers/를 만드는 회차 조립(rounds/*/assemble.py)은
+# 답변자가 붙인 코드블록을 그대로 실어, 2026-12-15 실측 코드블록 783개 중 328개가 500자를 넘었다
+# (최대 12,619자 answers/jaryo-korean-companies.md). LICENSE 문구가 아니라 산출물을 약속에 맞춘다.
+EXCERPT_MAX = 500
+CLIP_MARK = "…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)"
+_FENCE = re.compile(r"^(\s*)(`{3,}|~{3,})")
+
+
+def _clip_body(body: str, limit: int) -> str:
+    if len(body) <= limit:
+        return body
+    keep = body[: max(0, limit - len(CLIP_MARK) - 1)].rstrip()
+    return (keep + "\n" if keep else "") + CLIP_MARK
+
+
+def clip_excerpts(t: str, limit: int = EXCERPT_MAX) -> str:
+    """마크다운의 펜스 코드블록 본문을 `limit`자(표지 포함) 이하로 자른다. 멱등이다.
+
+    본문 = 여는 펜스 줄과 닫는 펜스 줄 사이(끝 줄바꿈 제외). 닫히지 않은 펜스는 파일 끝까지를
+    본문으로 본다 — 펜스 짝이 깨진 파일에서 긴 본문이 상한을 빠져나가지 않게."""
+    lines = t.split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        m = _FENCE.match(lines[i])
+        if not m:
+            out.append(lines[i]); i += 1; continue
+        fence = m.group(2)
+        out.append(lines[i])
+        j = i + 1
+        while j < len(lines):
+            c = _FENCE.match(lines[j])
+            if c and c.group(2)[0] == fence[0] and len(c.group(2)) >= len(fence) \
+                    and lines[j].strip() == c.group(2):
+                break
+            j += 1
+        body = "\n".join(lines[i + 1:j])
+        if i + 1 < j:
+            out.extend(_clip_body(body, limit).split("\n"))
+        if j < len(lines):
+            out.append(lines[j])
+        i = j + 1
+    return "\n".join(out)
+
+
+def publishable(t: str) -> str:
+    """공개 저장소에 옮겨 적기 전 처리 — 개인정보 가림 → 발췌 상한. answers/ 조립은 이것을 부른다."""
+    return clip_excerpts(mask(t))
+
+
 if __name__ == "__main__":   # 기존 파일 일괄 적용: python3 privacy.py <파일…>
     import pathlib
     import sys
     for p in map(pathlib.Path, sys.argv[1:]):
         s = p.read_text(encoding="utf-8")
-        m = mask(s)
+        m = publishable(s)
         if m != s:
             p.write_text(m, encoding="utf-8")
-            print("masked", p)
+            print("sanitized", p)

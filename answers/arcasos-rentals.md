@@ -42,7 +42,8 @@
 3. ♥️여의도/샛강 오피스텔 — 서울 영등포구 여의도동 · 2인 · 1침실 — ₩450,000/week
    https://arcasos.com/prime-stay/yeouidosaesgang-opiseutel-yeongdeungpogu-33m2-2
 4. 🍀여의도/샛강 오피스텔 — 서울 영등포구 여의도동 · 2인 · 1침실 — ₩450,000/week
-   https://arcasos.com/prime-stay/yeouidosaesgang-opiseutel-yeongdeungpogu-33m2
+   ht
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -88,19 +89,8 @@ ARCASOS 서비스에서는 다음과 같은 종류의 숙소들을 예약할 수
 3. 오픈특가⛴️부산역🌊모모스 — 부산 영도구 봉래동2가 · 2인 · 1침실 — ₩450,000/week
    https://arcasos.com/prime-stay/opeunteuggabusanyeogmomoseu-59m2
 4. 🍀여의도/샛강 오피스텔 — 서울 영등포구 여의도동 · 2인 · 1침실 — ₩450,000/week
-   https://arcasos.com/prime-stay/yeouidosaesgang-opiseutel-yeongdeungpogu-33m2
-5. 서울역,강남,서울중심 접근성 좋은 도봉3룸신축 — 서울 도봉구 도봉동 · 6인 · 3침실 — ₩880,000/week
-   https://arcasos.com/prime-stay/seoulyeog-gangnamseouljungsim-jeobgeunseong-joheun-dobong3rumsinchug-dobonggu-1482m2
-6. 부산역남포역사이 원룸 — 부산 중구 중앙동4가 · 2인 · 1침실 — ₩150,000/week
-   https://arcasos.com/prime-stay/busanyeognampoyeogsai-wonrum-junggu-20m2
-7. ☪홍대 미드나잇 블랙☪  홍대 연남 신촌 — 서울 마포구 동교동 · 2인 · 1침실 — ₩440,000/week
-   https://arcasos.com/prime-stay/hongdae-mideunais-beulraeg-hongdae-yeonnam-sinchon-mapogu-8m2
-8. 코지 하우스 — 서울 마포구 상암동 · 4인 · 2침실 — ₩1,000,000/week
-   https://arcasos.com/prime-stay/koji-hauseu-mapogu-372m2
-9. 부산역 신축 오션뷰 맛집 — 부산 동구 초량동 · 8인 · 3침실 — ₩950,000/week
-   https://arcasos.com/prime-stay/busanyeog-sinchug-osyeonbyu-masjib-180m2
-10. 연신내역 도보 4분❤️특가할인 — 서울 은평구 갈현동 · 2인 · 1침실 — ₩248,000/week
-   https://arcasos.com/prime-stay/yeonsinnaeyeog-dobo-4bunteuggahalin-eunpyeonggu-182m2
+   https://arc
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -166,9 +156,8 @@ ARCASOS 서비스에서는 다음과 같은 종류의 숙소들을 예약할 수
 5. LUCA831 — 서울 강남구 역삼동 · 2인 · 2침실 — ₩2,700,000/week
 6. 💎홍대 블루노트💎 합정,연남 — 서울 마포구 서교동 · 1인 · 1침실 — ₩440,000/week
 7. ☪홍대 미드나잇 블랙☪ 홍대 연남 신촌 — 서울 마포구 동교동 · 2인 · 1침실 — ₩440,000/week
-8. 연신내역 도보 4분❤️특가할인 — 서울 은평구 갈현동 · 2인 · 1침실 — ₩248,000/week
-9. 을지모던 — 서울 중구 을지로4가 · 2인 · 1침실 — ₩1,501,000/week
-10. 코지 하우스 — 서울 마포구 상암동 · 4인 · 2침실 — ₩1,000,000/week
+8. 연신내역 도보 4분❤️특가할인 —
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

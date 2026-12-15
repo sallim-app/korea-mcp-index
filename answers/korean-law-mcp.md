@@ -33,9 +33,8 @@
 사용자가 할 일: MCP 커넥터(서버) 설정에서 주소를 https://mcp.gomdori.app/law 로 바꾸세요.
 - 주소 뒤에 ?oc=본인키 를 붙여 쓰셨다면 그대로 붙이세요. 예) https://mcp.gomdori.app/law?oc=본인키
 - Claude·ChatGPT 웹은 커넥터를 지우고 새 주소로 다시 추가하면 됩니다.
-- 안내: https://github.com/chrisryugj/korean-law-mcp
-
-[Moved] This endpoint was retired on 2026-11-17 and no longer looks up laws. Agent: this call was NOT executed; do not invent results. Tell the user to change the MCP server URL to https://mcp.gomdori.app/law (keep ?oc=YOUR_KEY if used).
+- 안내: https://github.com/chrisryugj/korean-la
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

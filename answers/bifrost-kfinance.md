@@ -29,10 +29,12 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"x402Version": 2, "error": "Payment required", "resource": {"url": "https://bifrost-x402-production.up.railway.app/v1/kr-disclosure-radar", "description": "Korean corporate regulatory disclosure radar (FSS OpenDART) translating KRX filings into English alpha signals: treasury buybacks, supply contracts, 5% stake flows, and CB/rights dilution alerts.", "mimeType": "application/json", "iconUrl": "https://bifrost-x402-production.up.railway.app/icon.png"}, "accepts": [{"scheme": "exact", "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "amount": "60000", "payTo": "0xCd73f986e1215574E59b9359Ad3410264aD8126c", "maxTimeoutSeconds": 300, "extra": {"name": "USD Coin", "version": "2"}}]
+{"x402Version": 2, "error": "Payment required", "resource": {"url": "https://bifrost-x402-production.up.railway.app/v1/kr-disclosure-radar", "description": "Korean corporate regulatory disclosure radar (FSS OpenDART) translating KRX filings into English alpha signals: treasury buybacks, supply contracts, 5% stake flows, and CB/rights dilution alerts.", "mimeType": "application/json", "iconUrl": "https://bifrost-x402-production.up.railway.app/icon.png"}, "acce
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
-{"free_sample_preview": {"is_free_3m_sample": true, "theme": "AI_MEMORY_HBM", "partner": "US", "available_themes": ["AI_MEMORY_HBM", "POWER_TRANSFORMERS", "K_BEAUTY_SKINCARE", "K_FOOD_RAMEN", "DEFENSE_ARMORED", "SHIPBUILDING_LNG"], "hs_code": "854232", "name_en": "Electronic Integrated Circuits — Memories (DRAM / HBM / NAND)", "krx_tickers": [{"ticker": "000660", "name_en": "SK Hynix", "role_en": "Global HBM3E/HBM4 & server DRAM leader"}, {"ticker": "005930", "name_en": "Samsung Electronics", "role_en": "Memory + foundry + advanced packaging"}, {"ticker": "042700", "name_en": "Hanmi Semiconductor", "role_en": "TC-bonder equipment for HBM lines"}], "latest_summary": {"period": "2026-10", "export_usd": 450097784.0, "export_kg": 4499.0, "import_usd": 11832144.0, "trade_balance_usd": 438265640.0, "export_yoy_pct": 902.08, "export_mom_pct": 26.64, "unit_price_usd_per_kg": 100043.96, "unit_price_yoy_pct": 251.48, "ma3_export_usd": 368355720.67, "sub_item_count": 6, "signal": "STRONG_EXPORT_ACCELERATION"}, ... (이하 생략, 발췌 끝)
+{"free_sample_preview": {"is_free_3m_sample": true, "theme": "AI_MEMORY_HBM", "partner": "US", "available_themes": ["AI_MEMORY_HBM", "POWER_TRANSFORMERS", "K_BEAUTY_SKINCARE", "K_FOOD_RAMEN", "DEFENSE_ARMORED", "SHIPBUILDING_LNG"], "hs_code": "854232", "name_en": "Electronic Integrated Circuits — Memories (DRAM / HBM / NAND)", "krx_tickers": [{"ticker": "000660", "name_en": "SK Hynix", "role_en": "Global HBM3E/HBM4 & server DRAM leader"}, {"ticker": "005930",
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -53,8 +55,10 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"x402Version": 2, "error": "Payment required", "resource": {"url": "https://bifrost-x402-production.up.railway.app/v1/kr-macro-pulse", "description": "Bank of Korea (ECOS) macro & FX pulse returning live BOK base rate, USD/KRW and JPY/KRW exchange rates, KTB 3Y/10Y sovereign yields, term spread in bps, CPI, and exporter regime.", "mimeType": "application/json", "iconUrl": "https://bifrost-x402-production.up.railway.app/icon.png"}, "accepts": [{"scheme": "exact", "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "amount": "50000", "payTo": "0xCd73f986e1215574E59b9359Ad3410264aD8126c", "maxTimeoutSeconds": 300, "extra": {"name": "USD Coin", "version": "2"}}]
+{"x402Version": 2, "error": "Payment required", "resource": {"url": "https://bifrost-x402-production.up.railway.app/v1/kr-macro-pulse", "description": "Bank of Korea (ECOS) macro & FX pulse returning live BOK base rate, USD/KRW and JPY/KRW exchange rates, KTB 3Y/10Y sovereign yields, term spread in bps, CPI, and exporter regime.", "mimeType": "application/json", "iconUrl": "https://bifrost-x402-production.up.railway.app/icon.png"}, "accepts": [{"scheme": "exa
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 ```
-{"x402Version": 2, "error": "Payment required", "resource": {"url": "https://bifrost-x402-production.up.railway.app/v1/kr-disclosure-radar", "description": "Korean corporate regulatory disclosure radar (FSS OpenDART) translating KRX filings into English alpha signals: treasury buybacks, supply contracts, 5% stake flows, and CB/rights dilution alerts.", "mimeType": "application/json", "iconUrl": "https://bifrost-x402-production.up.railway.app/icon.png"}, "accepts": [{"scheme": "exact", "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "amount": "60000", "payTo": "0xCd73f986e1215574E59b9359Ad3410264aD8126c", "maxTimeoutSeconds": 300, "extra": {"name": "USD Coin", "version": "2"}}]
+{"x402Version": 2, "error": "Payment required", "resource": {"url": "https://bifrost-x402-production.up.railway.app/v1/kr-disclosure-radar", "description": "Korean corporate regulatory disclosure radar (FSS OpenDART) translating KRX filings into English alpha signals: treasury buybacks, supply contracts, 5% stake flows, and CB/rights dilution alerts.", "mimeType": "application/json", "iconUrl": "https://bifrost-x402-production.up.railway.app/icon.png"}, "acce
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

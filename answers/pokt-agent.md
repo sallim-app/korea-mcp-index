@@ -190,10 +190,6 @@ dart_events 도구는 한국 상장사의 공시 메타데이터(공시 제목, 
 ]}
 
 {"count": 23, "returned": 10, "services": [
-{"serviceId": "backtest-reconcile-v1", "displayName": "Backtest Reconcile", "category": "finance"},
-{"serviceId": "dart-correction-impact-v1", "displayName": "DART Correction Impact", "category": "finance"},
-{"serviceId": "kr-apt-trades-v1", "displayName": "KR Apartment Trades", "category": "finance"},
-{"serviceId": "kr-export-pulse-v1", "displayName": "KR Export Pulse", "category": "finance"},
-{"serviceId": "kr-rates-fx-v1", "displayName": "Korean Rates and FX", "category": "finance"}
-]}
+{"serviceId": "backtest-reconcile-v1", "displayName": "Backtest Reconcile", "cat
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

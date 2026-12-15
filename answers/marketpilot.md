@@ -45,28 +45,7 @@
     "minOrderUnit": 1,
     "maxOrderUnit": null,
     "aiOrderable": true,
-    "aiOrderableReason": null
-  },
-  {
-    "productId": 127,
-    "productName": "제주도",
-    "category": "촬영팀 > 촬영팀",
-    "unitPrice": 900000,
-    "hasCustomPrice": false,
-    "minOrderUnit": 1,
-    "maxOrderUnit": null,
-    "aiOrderable": true,
-    "aiOrderableReason": null
-  },
-  {
-    "productId": 128,
-    "productName": "이 외 지역은 문의해주세요!",
-    "category": "촬영팀 > 촬영팀",
-    "unitPrice": null,
-    "hasCustomPrice": false,
-    "minOrderUnit": null,
-    "maxOrderUnit": null,
-    "aiOrderable": false,
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -109,10 +88,8 @@
         "list_products",
         "get_product",
         "search_places",
-        "create_checkout",
-        "get_checkout_status",
-        "submit_inquiry"
-      ],
+        "create_
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -164,31 +141,8 @@
     "hasCustomPrice": false,
     "minOrderUnit": null,
     "maxOrderUnit": null,
-    "aiOrderable": true,
-    "aiOrderableReason": null
-  },
-  {
-    "productId": 203,
-    "productName": "세팅 패키지 — C 촬영 포함 (제주도)",
-    "category": "추천 패키지",
-    "unitPrice": 1100000,
-    "hasCustomPrice": false,
-    "minOrderUnit": null,
-    "maxOrderUnit": null,
-    "aiOrderable": true,
-    "aiOrderableReason": null
-  },
-  {
-    "productId": 282,
-    "productName": "플레이스 진단 보고서",
-    "category": "추천 패키지",
-    "unitPrice": 100000,
-    "hasCustomPrice": false,
-    "minOrderUnit": null,
-    "maxOrderUnit": null,
-    "aiOrderable": false,
-    "aiOrderableReason": "매장을 골라 받을 번호를 적어야 만들어지는 보고서라 웹 신청 화면에서만 받아요: https://www.marketpilot.it/services/place-report/apply"
-  },
+    "aiOrderable": tru
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 (출력 잘림: 30000바이트 상한에서 끊김, rc=0)
 
@@ -235,18 +189,8 @@
   "totalTools": 11,
   "availableGroups": [
     {
-      "key": "shop",
-      "label": "둘러보기·카드 결제 링크",
-      "summary": "상품 조회, 매장 검색, 카드 결제 링크 발행·상태 확인, 상담 문의. 키 없이도 열려요.",
-      "audience": "shopper",
-      "tools": [
-        "list_products",
-        "get_product",
-        "search_places",
-        "create_checkout",
-        "get_checkout_status",
-        "submit_inquiry"
-      ],
+      "key":
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -320,7 +264,6 @@ whoami 응답 (발췌, 원문 줄 그대로):
   "설명": "키 없이 접속했어요. 둘러보기·카드 결제 링크·상담 문의·회원가입은 바로 되고, 계정이 필요한 툴은 부르면 앱이 계정 연결 버튼을 띄워요."
   "key": "shop", "label": "둘러보기·카드 결제 링크", ... "tools": ["list_products", "get_product", "search_places", "create_checkout", "get_checkout_status", "submit_inquiry"]
   "key": "customer_order", "label": "주문·포인트 (본인)", "howTo": "이 그룹의 툴을 그냥 부르세요. 앱이 마켓파일럿 계정 연결(로그인) 버튼을 띄우고, 연결되면 같은 요청이 이어져요."
-  "key": "support_program", "label": "정부지원사업"
-  "key": "procurement", "label": "나라장터 입찰"
-  "totalTools": 11
+  "key": "support_program", "labe
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

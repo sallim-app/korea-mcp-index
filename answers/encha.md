@@ -133,7 +133,8 @@ get_restaurant	필수=id	가게 id로 주소, 영업 햇수, 인허가 기록(�
 ### 근거로 쓴 응답 발췌
 
 ```
-{"total":85396,"shops":[{"id":"s_51fab7005e","name":"골목식당","category":"한식","region":"서울 강남구","dong":"청담동","address":"서울 강남구 압구정로79길 47 (청담동)","years_at_same_place":115,"since":"1911-05-28","confidence":"확인됨"},...{"id":"s_0143965214","name":"태화관","category":"중식","region":"서울 용산구","dong":"후암동","address":"서울 용산구 후암로 28, 1층 (후암동)","years_at_same_place":61,"since":"1965-10-10","confidence":"확인됨"},...{"id":"s_869d6f7feb","name":"콘크리트 팔레트","category":"카페","region":"서울 종로구","dong":"명륜4가","address":"서울 종로구 대학로 125 (명륜4가)","years_at_same_place":61,"since":"1965-02-08","confidence":"확인됨"},...{"id":"s_98346053b7","name":"사카","category":"양식","region":"서울 중구","dong":"초동","address":"서울 중구 충무로 26-1 (초동)","years_at_same_place":61,"since":"1965-10-10","confidence":"확인됨"}]}
+{"total":85396,"shops":[{"id":"s_51fab7005e","name":"골목식당","category":"한식","region":"서울 강남구","dong":"청담동","address":"서울 강남구 압구정로79길 47 (청담동)","years_at_same_place":115,"since":"1911-05-28","confidence":"확인됨"},...{"id":"s_0143965214","name":"태화관","category":"중식","region":"서울 용산구","dong":"후암동","address":"서울 용산구 후암로 28, 1층 (후암동)","years_at_same_place":61,"since":"1965-10-10","confidence":"확인됨"},...{"id":"s_869d6f7feb","name":"콘크리트 팔레트","category":"카페","region":"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

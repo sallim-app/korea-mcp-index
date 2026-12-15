@@ -26,9 +26,8 @@
 ```
 "catalog":{"total":14,"free":0,"sub":14,"groups":2,
 "youGet":{"free":"headline verdict for this market's showcase symbol only (1 symbol, zone + score + coarse per-timeframe lean)","paid":"any symbol in the universe: the fused bottom/top verdict + -100..+100 score, the daily/weekly/monthly breakdown with vote counts behind it, and the engine rule that produced it"
-"provenance":{"source":"Yahoo Finance OHLC via the flagship KospiAI desktop scan export","universe":"KOSPI + KOSDAQ names + ^KS11 index (~103 symbols)"
-"offer":{"try":"$0.01 per call — run evaluate_symbol on ANY symbol, no account, pay via x402","unlimited":"$50 / month — every indicator's per-timeframe breakdown + scan_bottoms/scan_tops across the whole market"}
-"disclaimer":"Informational indicator output. Not financial advice."
+"provenance":{"source":"Yahoo Finance OHLC via the flagship KospiAI desktop scan export","univers
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -60,10 +59,8 @@
 
 ```
 "live":{"symbol":"^KS11","zone":"neutral","verdictKo":"중립","score":50,"price":5706.6,"timeframes":{"daily":{"verdict":"strong_buy","low":1,"high":0,"n":2},"weekly":{"verdict":"strong_buy","low":2,"high":0,"n":2},"monthly":{"verdict":"neutral","low":1,"high":1,"n":2}}}
-"opportunities":{"atBottom":{"strong_buy":33,"buy":5},"atTop":{"strong_sell":9,"sell":2},"universe":103,"asOf":"2026-11-03T01:45:33.868Z","note":"Counts are free; which names they are is what scan_bottoms / scan_tops return."}
-"edge":"One fused verdict per Korean stock, not dozens of charts."
-"market":{"id":"kr","label":"Korea stocks (KOSPI / KOSDAQ + ^KS11)","engine":"KospiAI composite verdict — VERDICT-2IND-LOCK, SCAN_VER 15"
-"provenance":{"source":"Yahoo Finance OHLC via the flagship KospiAI desktop scan export","universe":"KOSPI + KOSDAQ names + ^KS11 index (~103 symbols)","refresh":"snapshot pushed per scan run; every response carries asOf"
+"opportunities":{"atBottom":{"strong_buy":33,"buy":5},"atTop":{"strong_sell":9,"sell":2},"universe":103,"asOf":"2026-11-03T01:45:33.868Z","note":"Counts are free; which names they are is what sc
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -87,7 +84,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error": "tools/call 실패: HTTP 402", "body": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://stock-signal-kr.airblock2026.workers.dev/mcp\",\"description\":\"KospiAI Korea stock bottom/top signal (A2MCP)\",\"mimeType\":\"\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:196\",\"amount\":\"10000\",\"asset\":\"0x779ded0c9e1022225f8e0630b35a9b54be713736\",\"payTo\":\"0xb4cb25019c18c7f1663150e249aeeabcab67fbc6\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USDT₀\",\"version\":\"1\"}}]}"
+{"error": "tools/call 실패: HTTP 402", "body": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://stock-signal-kr.airblock2026.workers.dev/mcp\",\"description\":\"KospiAI Korea stock bottom/top signal (A2MCP)\",\"mimeType\":\"\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:196\",\"amount\":\"10000\",\"asset\":\"0x779ded0c9e1022225f8e0630b35a9b54be713736\",\"payTo\":\"0xb4cb25019c18c7f1663150e249aeeabcab67fbc6\",\"maxT
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -114,7 +112,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error": "tools/call 실패: HTTP 402", "body": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://stock-signal-kr.airblock2026.workers.dev/mcp\",\"description\":\"KospiAI Korea stock bottom/top signal (A2MCP)\",\"mimeType\":\"\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:196\",\"amount\":\"10000\",\"asset\":\"0x779ded0c9e1022225f8e0630b35a9b54be713736\",\"payTo\":\"0xb4cb25019c18c7f1663150e249aeeabcab67fbc6\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USDT₀\",\"version\":\"1\"}}]}"
+{"error": "tools/call 실패: HTTP 402", "body": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://stock-signal-kr.airblock2026.workers.dev/mcp\",\"description\":\"KospiAI Korea stock bottom/top signal (A2MCP)\",\"mimeType\":\"\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:196\",\"amount\":\"10000\",\"asset\":\"0x779ded0c9e1022225f8e0630b35a9b54be713736\",\"payTo\":\"0xb4cb25019c18c7f1663150e249aeeabcab67fbc6\",\"maxT
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -171,5 +170,6 @@
 ```
 "live":{"symbol":"^KS11","zone":"neutral","verdictKo":"중립","score":50,"price":5706.6,"timeframes":{"daily":{"verdict":"strong_buy","low":1,"high":0,"n":2},"weekly":{"verdict":"strong_buy","low":2,"high":0,"n":2},"monthly":{"verdict":"neutral","low":1,"high":1,"n":2}}}
 "opportunities":{"atBottom":{"strong_buy":33,"buy":5},"atTop":{"strong_sell":9,"sell":2},"universe":103,"asOf":"2026-11-03T01:45:33.868Z"}
-"youGet":{"free":"headline verdict for this market's showcase symbol only (1 symbol, zone + score + coarse per-timeframe lean)","paid":"any symbol in the universe: the fused bottom/top verdict + -100..+100 score..."}
+"youGet":{"free":"headline verdict for this market's sh
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

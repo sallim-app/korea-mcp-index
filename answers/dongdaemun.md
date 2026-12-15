@@ -37,13 +37,8 @@ apMZoomAI (앱엠줌AI) — 12 new item(s) in the last 24 hour(s), newest first:
 3. Elegant Women's Dress with Simple Black Design [Set]
 4. Men's Premium Suede Jacket - Stylish and Comfortable [Outerwear]
 5. Men's Plaid Set - Comfortable Casual Loungewear [Set]
-6. Sweet Plaid Women's Outfit Set - Comfortable Casual Style [Set]
-7. Long Wool Padded Jacket for Women [Coat]
-8. Gemme MTM - Stylish Wool Coat [Coat]
-9. Women's Wool Shorts - Perfect for Casual Outings and Cozy Nights [Shorts]
-10. Elegant Plaid Midi Skirt to Showcase Feminine Charm [Skirt]
-11. Cozy and Warm Sweater, Your Essential for Fall and Winter [Sweater]
-12. Stylish Women's Vest Jacket - Warm and Comfortable, Perfect for Fall and Winter [Outerwear]
+6. Sweet Plaid Women's Outfit Set - Comfortable Casual Styl
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -126,32 +121,8 @@ apMZoomAI (앱엠줌AI) — 12 new item(s) in the last 24 hour(s), newest first:
 3. Fashionable Loose High-Waisted Jeans, Comfortable and Versatile [Jeans]
    Stall: L@BOR — THEOT 3F A-12
 
-4. Fresh and Comfortable Women's T-Shirt, Lightweight and Breathable, Perfectly Paired with Jeans [T-Shirt]
-   Stall: A.VER (에이버) — THEOT 4F H-28
-
-5. Lightweight Breathable Women's T-Shirt, Elegant Minimalist Style [T-Shirt]
-   Stall: A.VER (에이버) — THEOT 4F H-28
-
-6. Elegant Pattern Long Sleeve T-Shirt, Soft and Comfortable [T-Shirt]
-   Stall: A.VER (에이버) — THEOT 4F H-28
-
-7. Men's Premium Suede Jacket - Stylish and Comfortable [Outerwear]
-   Stall: Pants House (팬츠하우스) — apM 5F 512
-
-8. Men's Plaid Set - Comfortable Casual Loungewear [Set]
-   Stall: Lunaluz (루나루즈) — apM PLACE B2 B231
-
-9. Sweet Plaid Women's Outfit Set - Comfortable Casual Style [Set]
-   Stall: Lunaluz (루나루즈) — apM PLACE B2 B231
-
-10. Long Wool Padded Jacket for Women [Coat]
-    Stall: outlander — APMLUXE 4F 417
-
-11. Gemme MTM - Stylish Wool Coat [Coat]
-    Stall: outlander — APMLUXE 4F 417
-
-12. Women's Wool Shorts - Perfect for Casual Outings and Cozy Nights [Shorts]
-    Stall: outlander — APMLUXE 4F 417
+4. Fresh and Comfortable Women's T-Shirt, Li
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -236,24 +207,8 @@ apMZoomAI (앱엠줌AI) — 12 new item(s) in the last 24 hour(s), newest first:
    Stall: L@BOR — THEOT 3F A-12
 3. Fashionable Versatile Women's Shorts, A Must-Have for Fresh Summer Days [Shorts]
    Stall: L@BOR — THEOT 3F A-12
-4. Fresh and Comfortable Women's T-Shirt, Lightweight and Breathable, Perfectly Paired with Jeans [T-Shirt]
-   Stall: A.VER (에이버) — THEOT 4F H-28
-5. Lightweight Breathable Women's T-Shirt, Elegant Minimalist Style [T-Shirt]
-   Stall: A.VER (에이버) — THEOT 4F H-28
-6. Elegant Pattern Long Sleeve T-Shirt, Soft and Comfortable [T-Shirt]
-   Stall: A.VER (에이버) — THEOT 4F H-28
-7. Men's Premium Suede Jacket - Stylish and Comfortable [Outerwear]
-   Stall: Pants House (팬츠하우스) — apM 5F 512
-8. Men's Plaid Set - Comfortable Casual Loungewear [Set]
-   Stall: Lunaluz (루나루즈) — apM PLACE B2 B231
-9. Sweet Plaid Women's Outfit Set - Comfortable Casual Style [Set]
-   Stall: Lunaluz (루나루즈) — apM PLACE B2 B231
-10. Long Wool Padded Jacket for Women [Coat]
-    Stall: outlander — APMLUXE 4F 417
-11. Gemme MTM - Stylish Wool Coat [Coat]
-    Stall: outlander — APMLUXE 4F 417
-12. Women's Wool Shorts - Perfect for Casual Outings and Cozy Nights [Shorts]
-    Stall: outlander — APMLUXE 4F 417
+4. Fresh and Comfortable Women's T-Shirt, Lightweight and
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

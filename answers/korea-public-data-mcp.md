@@ -41,10 +41,7 @@ MCP error -32602: Input validation error: Invalid arguments for tool public_data
       "verify_business",
       "check_business_status",
       "search_onbid_pbanc_cltr_detail",
-      "search_onbid_pbanc_list"
-    ]
-  }
-]
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

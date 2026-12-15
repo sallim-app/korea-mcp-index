@@ -49,27 +49,8 @@ Error executing tool monthly_stats: tier_limit: Monthly statistics are part of t
       "deal_date": "2026-11-18",
       "price_krw": 1080000000,
       "price_per_m2_krw": 38230088,
-      "name_ko": "강남 더샵 포레스트",
-      "area_m2": 124.58,
-      "deal_date": "2026-11-25",
-      "price_krw": 3420000000,
-      "price_per_m2_krw": 27452240,
-      "name_ko": "세곡푸르지오",
-      "area_m2": 84.83,
-      "deal_date": "2026-11-21",
-      "price_krw": 2080000000,
-      "price_per_m2_krw": 24519627,
-      "name_ko": "대우디오빌",
-      "area_m2": 30.03,
-      "deal_date": "2026-11-19",
-      "price_krw": 300000000,
-      "price_per_m2_krw": 9990010,
-      "sort": "deal_date_desc",
-      "tier": "basic",
-      "has_more": true,
-      "earliest_month": "2006-01",
-      "latest_month": "2026-12",
-      "last_refreshed_at": "2026-12-01T03:01:53+09:00",
+      "name_ko": "강남 더샵 포레스트"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -133,7 +114,8 @@ Error executing tool monthly_stats: tier_limit: Monthly statistics are part of t
       "is_cancelled": false,
       "dealing_type_label": "Via licensed broker"
     },
-Error executing tool monthly_stats: tier_limit: Monthly statistics are part of the BUSINESS plan. {"tier": "basic"}
+Error executing tool monthly_stats: tier_limit: Monthly statistics a
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -224,38 +206,8 @@ Error executing tool monthly_stats: tier_limit: Monthly statistics are part of t
       "area_m2": 34.2,
       "floor": 9,
       "deal_date": "2026-11-24",
-      "price_krw": 280000000,
-      "dealing_type_label": "Direct (no broker)",
-      "name_ko": "은마",
-      "area_m2": 84.43,
-      "floor": 5,
-      "build_year": 1979,
-      "deal_date": "2026-11-20",
-      "price_krw": 3400000000,
-      "name_ko": "세곡푸르지오",
-      "area_m2": 84.83,
-      "deal_date": "2026-11-21",
-      "price_krw": 2080000000,
-      "name_ko": "쌍용",
-      "area_m2": 84.87,
-      "deal_date": "2026-11-21",
-      "price_krw": 1495000000,
-      "name_ko": "라디안",
-      "area_m2": 113.04,
-      "deal_date": "2026-11-21",
-      "price_krw": 1625000000,
-      "name_ko": "시티프라디움더강남201동",
-      "area_m2": 70.54,
-      "deal_date": "2026-11-23",
-      "price_krw": 1495000000,
-      "name_ko": "대우디오빌",
-      "area_m2": 30.03,
-      "deal_date": "2026-11-19",
-      "price_krw": 300000000,
-      "name_ko": "EGSoulLeader",
-      "area_m2": 19.37,
-      "deal_date": "2026-11-27",
-      "price_krw": 175000000,
+      "price_krw":
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 (출력 잘림 아님 — 원문 29.3KB 중 앞 15KB만 읽었다. 나머지 건은 확인하지 않았다.)
 
@@ -292,8 +244,8 @@ Error executing tool monthly_stats: tier_limit: Monthly statistics are part of t
       "latest_deal_month": "2026-12",
       "rows_total": 13513747
     },
-    (… 이하 RTMSDataSvcOffi·RH·SH·Land·Nrg·Silv·Indu 소스, 전부 MOLIT RTMS …)
-  "source": "MOLIT RTMS via data.go.kr, KOGL Type 1",
+    (… 이하 RTMSDataSvcOffi·RH·SH·Land·Nrg·Silv·In
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

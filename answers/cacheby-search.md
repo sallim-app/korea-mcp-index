@@ -104,7 +104,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"total":42,"page":1,"products":[{"id":"1f5157b1-e31d-480e-b1ec-592023abedc3","title":"OFFICENEX 아트사인 예약석 V자형 검정 0743 170 78 95 3","brand":"OFFICENEX","minPrice":6000,"maxPrice":6000,"units":["ea"],"casNumbers":[],"partNumbers":["3743288"],"categories":["Furniture","Office Furniture"],"url":"https://cacheby.com/@cacheby/products/1f5157b1-e31d-480e-b1ec-592023abedc3"},{"id":"30bd57ee-fb2f-480f-bf82-f5f2c2ed8edb","title":"Brady RESERVED PARKING THIS SPACE Sign","brand":"Brady","minPrice":173000,"maxPrice":173000,"units":["pk"],"casNumbers":[],"partNumbers":["91386"],"categories":["Safety Signs","Safety Signs and Labels"],"url":"https://cacheby.com/@cacheby/products/30bd57ee-fb2f-480f-bf82-f5f2c2ed8edb"},{"id":"6f54d9f2-a1d8-4121-9d7f-d69d177db1f0","title":"OFFICENEX 아트사인 예약석 V자형 검정 0742 85 89 135 3","brand":"OFFICENEX","minPrice":5500,"maxPrice":5500,"units":["ea"],"casNumbers":[],"partNumbers":["3743287"],"categories":["Signs"],"url":"https://cacheby.com/@cacheby/products/6f54d9f2-a1d8-4121-9d7f-d69d177db1f0"}, ... (이하 생략: 원문 1줄 중 앞 3개 상품)
+{"total":42,"page":1,"products":[{"id":"1f5157b1-e31d-480e-b1ec-592023abedc3","title":"OFFICENEX 아트사인 예약석 V자형 검정 0743 170 78 95 3","brand":"OFFICENEX","minPrice":6000,"maxPrice":6000,"units":["ea"],"casNumbers":[],"partNumbers":["3743288"],"categories":["Furniture","Office Furniture"],"url":"https://cacheby.com/@cacheby/products/1f5157b1-e31d-480e-b1ec-592023abedc3"},{"id":"30bd57ee-fb2f-480f-bf82-f5f2c2ed8edb","title":"Brady RESERVED PARKING THIS SPACE Sign"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -130,7 +131,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"total":25,"page":1,"products":[{"id":"141e60d4-36cc-4686-a004-83c68c7b5871","title":"OFFICENEX 업체직송상품 CH 피오레손잡이 크롬 30 27mm","brand":"OFFICENEX","minPrice":2600,"maxPrice":2600,"units":["ea"],"casNumbers":[],"partNumbers":["7906128"],"categories":["Furniture","Furniture Accessories"],"url":"https://cacheby.com/@cacheby/products/141e60d4-36cc-4686-a004-83c68c7b5871"},{"id":"fd561403-7a8d-4d28-b771-3dda7068dca7","title":"OFFICENEX P 두문 화이트보드외출 한문 60x45cm 외출현황","brand":"OFFICENEX","minPrice":21000,"maxPrice":21000,"units":["ea"],"casNumbers":[],"partNumbers":["3815500"],"categories":["Officenex"],"url":"https://cacheby.com/@cacheby/products/fd561403-7a8d-4d28-b771-3dda7068dca7"}
+{"total":25,"page":1,"products":[{"id":"141e60d4-36cc-4686-a004-83c68c7b5871","title":"OFFICENEX 업체직송상품 CH 피오레손잡이 크롬 30 27mm","brand":"OFFICENEX","minPrice":2600,"maxPrice":2600,"units":["ea"],"casNumbers":[],"partNumbers":["7906128"],"categories":["Furniture","Furniture Accessories"],"url":"https://cacheby.com/@cacheby/products/141e60d4-36cc-4686-a004-83c68c7b5871"},{"id":"fd561403-7a8d-4d28-b771-3dda7068dca7","title":"OFFICENEX P 두문 화이트보드외출 한문 60x45cm 외출현황"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -152,7 +154,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"total":42,"page":1,"products":[{"id":"1f5157b1-e31d-480e-b1ec-592023abedc3","title":"OFFICENEX 아트사인 예약석 V자형 검정 0743 170 78 95 3","brand":"OFFICENEX","minPrice":6000,"maxPrice":6000,"units":["ea"],"casNumbers":[],"partNumbers":["3743288"],"categories":["Furniture","Office Furniture"],"url":"https://cacheby.com/@cacheby/products/1f5157b1-e31d-480e-b1ec-592023abedc3"},{"id":"30bd57ee-fb2f-480f-bf82-f5f2c2ed8edb","title":"Brady RESERVED PARKING THIS SPACE Sign","brand":"Brady","minPrice":173000,"maxPrice":173000,"units":["pk"],"casNumbers":[],"partNumbers":["91386"],"categories":["Safety Signs","Safety Signs and Labels"],"url":"https://cacheby.com/@cacheby/products/30bd57ee-fb2f-480f-bf82-f5f2c2ed8edb"}
+{"total":42,"page":1,"products":[{"id":"1f5157b1-e31d-480e-b1ec-592023abedc3","title":"OFFICENEX 아트사인 예약석 V자형 검정 0743 170 78 95 3","brand":"OFFICENEX","minPrice":6000,"maxPrice":6000,"units":["ea"],"casNumbers":[],"partNumbers":["3743288"],"categories":["Furniture","Office Furniture"],"url":"https://cacheby.com/@cacheby/products/1f5157b1-e31d-480e-b1ec-592023abedc3"},{"id":"30bd57ee-fb2f-480f-bf82-f5f2c2ed8edb","title":"Brady RESERVED PARKING THIS SPACE Sign"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

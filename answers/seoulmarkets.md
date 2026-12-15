@@ -217,8 +217,8 @@
   "returned_of": 2709,
       "name": "삼성화재해상보험(주)",
       "name_en": "SAMSUNG FIRE & MARINE INSURANCE CO.,LTD",
-      "operating_profit_krw": 2659143002144,
-    "not_this": "This is what companies filed. It is not our estimate, not a forecast, and not advice."
+      "operating_profit_krw": 26
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -265,7 +265,6 @@
       "date": "2026-10-26",
       "name": "건설",
       "name_en": "Construction",
-      "family": "KOSPI시리즈",
-      "family_en": "KOSPI Series",
-      "constituent_count": 28,
+      "famil
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

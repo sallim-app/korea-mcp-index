@@ -47,7 +47,8 @@
 ```
 "filter_gap":"source: Korea Public Data Portal (data.go.kr) air-quality datasets — no tool in this list queries that portal or provides source-discovery guidance"
 
-"Detail: The question asks where to obtain air-quality data from Korea's Public Data Portal (공공데이터포털) — a request for guidance about a data source, not a lookup of published measurements. No listed tool covers the Korean portal or answers 'where to get data'; the air-quality tools here are region-specific retrieval endpoints (Singapore NEA, Netherlands RIVM, EPA AQS, OpenAQ nearest-station), none of which can express or answer this question."
+"Detail: The question asks where to obtain air-quality data from Korea's Public Data Portal (공공데이터포털) — a request for guidance about a data source, not a lookup of published measurements. No listed tool covers the Korean portal or answers 'where to get data'; the air-quality tools here are region-s
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -73,7 +74,8 @@
 ```
 "filter_gap":"place: Seoul, South Korea — no listed tool covers non-US population statistics; a Korean statistics source (e.g. KOSIS) would be needed"
 
-"message":"Sorry — we could not match that question to a source. Either no tool in our live-data catalog covers it, or the closest candidates (under did_you_mean — call one directly if it fits) were judged not to answer it. That is a gap on our side rather than a statement about whether the information exists. It has been added to our demand log, which is what decides what we build or buy next. Detail: The question asks how Seoul's population has changed over recent years, but every demographic tool listed covers only US geographies (census_population and housing_metro_demand are US Census ACS-based), and no listed tool covers South Korean population data."
+"message":"Sorry — we could not match that question to a source. Either no tool in our live-data catalog covers it, or the closest candidates (under did_you_mean — call one directly if it fits) were judged not to answer it. That is a gap on our side rather than a statement about whether the information exists.
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -97,9 +99,8 @@
 ```
 "filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality datasets — no tool in this pack covers the Korean public data portal; a web search or the portal's own catalog would be needed"
 
-"message":"This is a web-search question, not a live-data question. Pipeworx is built to feed workflows and production systems with structured live data — SEC filings, economic series, FDA, patents, weather, markets, and thousands of other sources. Web search is a premium offering: paid accounts route questions like this through metered web search automatically — https://pipeworx.io/pricing. For a one-off, a general search engine or assistant is the right tool for this class of question."
-
-"_hints":["If you meant a live-data question, rephrase towards a dataset or entity Pipeworx serves.","Paid accounts can answer web questions via serper_search — https://pipeworx.io/pricing."]
+"message":"This is a web-search question, not a live-data question. Pipeworx is built to feed workflows and production systems with structured live data — SEC filings, economic series, FDA, patents, weather, markets, and thousands of other sources. Web search is a premium offeri
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -126,14 +127,8 @@
 ```
 "error":"no_match",
 "filter_gap":"geo: Seoul population time series — no tool in this pack serves Korean demographic data; a KOSIS/Seoul open-data source would be required",
-"message":"Sorry — we could not match that question to a source. Either no tool in our live-data catalog covers it, or the closest candidates (under did_you_mean — call one directly if it fits) were judged not to answer it. That is a gap on our side rather than a statement about whether the information exists. It has been added to our demand log, which is what decides what we build or buy next. Detail: No listed tool covers Seoul (South Korea) population data — the only demographic tool, housing_metro_demand, is restricted to US metros via Census ACS, and no Korean statistics source (KOSIS/Seoul open data) is available.",
-
-"tools":[...
-{"name":"ecos_key_indicators","description":"Bank of Korea headline economic indicators: M1/M2 money supply, KRW/USD + KRW/JPY exchange rates, base interest rate, CPI, PPI, GDP growth, current account balance, household debt, unemployment, housing index — 101 series total"},
-{"name":"ecos_search_tables","description":"Search Bank of Korea ECOS statistic tables — 800+ official Korean economic series across monetary policy, exchange rates, prices, balance of payments, GDP, real estate, household credit, etc."},
-{"name":"ecos_series_items","description":"List the items (sub-series) within a Bank of Korea ECOS statistic table"},
-{"name":"ecos_get_series","description":"Fetch a time series from Bank of Korea ECOS. Pass stat_code + cycle (A/Q/M/D) + start/end period"}
-]
+"message":"Sorry — we could not match that question to a source. Either no tool in our live-data catalog covers it, or the closest candidates (under did_you_mean — call one directly if it fits) were judged not to answer it. That is a gap on our side rather than a statement about whether t
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -157,9 +152,6 @@
 ```
 "reasoning":"The question names a public API (Korea's AirKorea air-quality data API from the 공공데이터포털) rather than asking for a data value, so the API-directory search is the right discovery tool; no listed data tool connects to AirKorea specifically.",
 
-"filter_gap":"provider: AirKorea / data.go.kr — APIs.guru indexes mostly Western commercial APIs and may not carry this Korean government API; if absent, the exact endpoint must be looked up on data.go.kr directly",
-
-"filter_gap_note":"The result below is NOT filtered by: provider: AirKorea / data.go.kr — APIs.guru indexes mostly Western commercial APIs and may not carry this Korean government API; if absent, the exact endpoint must be looked up on data.go.kr directly. No listed tool could express every qualifier in the question at once, so this data is only filtered on the OTHER axis (see arguments_filled) — do not present it as if it also satisfies the qualifier named here. Check the actual returned records for that qualifier before answering, and state explicitly if none match.",
-
-"arguments_filled":{"query":"air quality","limit":20}
+"filter_gap":"provider: AirKorea / data.go.kr — APIs.guru indexes mostly Western commercial APIs and may not carry this Korean government API; if absent, the exact endpoint must be looked up on data.go.kr dire
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

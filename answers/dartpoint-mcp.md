@@ -110,13 +110,8 @@ get_corp_bsns_summary, get_dividends, get_executive_status, get_shareholders,
 get_employees, get_competitors, get_industry_growth, get_stock_history, 
 get_news_sentiments, get_stock_bbs_sentiments, get_monthly_news_forum_sentiments, 
 get_financial_summary_by_date, get_main_reports, get_etc_reports, get_financial_info_by_date, 
-get_financial_health, get_affiliate, get_subsidiaries, get_finance_forecasts, 
-get_related_corporations, get_financial_info_by_date_compact, get_stock_history_compact, 
-get_etc_reports_compact, get_main_reports_compact, get_related_corporations_compact, 
-get_dividends_compact, get_affiliate_compact, get_monthly_news_forum_sentiments_compact, 
-get_executive_status_compact, get_finance_forecasts_compact, get_shareholders_compact, 
-get_industry_growth_compact, get_financial_health_compact
-(중: 시가총액 순위/코스피 상위 종목 조회 도구 없음)
+get_financial_health, get_affiliate, get_
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

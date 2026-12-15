@@ -29,8 +29,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"no_match","filter_gap":"geo/subject: Seoul (서울시) population time series — no listed tool provides Korean population or demographic data; census_population is restricted to US places","filter_gap_note":"No tool was run. ...","message":"Sorry — we could not match that question to a source. ... Detail: No listed tool covers Korean demographic statistics — census_population and housing_metro_demand are US-only (ACS/Census), and the remaining tools cover Korean corporate filings, market indices, or non-Korean datasets, so Seoul's population trend cannot be retrieved.",...}
-{"error":"tool_error","message":"Seoul Open Data (ERROR-500): 서버 오류입니다.\n지속적으로 발생시 열린 데이터 광장으로 문의(Q&A) 바랍니다.","error_class":"upstream_down"}
+{"error":"no_match","filter_gap":"geo/subject: Seoul (서울시) population time series — no listed tool provides Korean population or demographic data; census_population is restricted to US places","filter_gap_note":"No tool was run. ...","message":"Sorry — we could not match that question to a source. ... Detail: No listed tool covers Korean demographic statistics — census_population and housing_metro_demand are US-only (ACS/Census), and the remaining tools cover
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -61,8 +61,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"no_match","filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches that portal's catalog; a Korean-portal catalog search tool would be needed. ...","message":"Sorry — we could not match that question to a source. ... Detail: The question asks where to obtain air-quality data from the Korean Public Data Portal (공공데이터포털) — a discovery/how-to question about a data source, not a request for a specific published dataset value. None of the listed tools index or search the Korean Public Data Portal's catalog; ...",...}
-{"count":5,"note":"Sample tier returns 5 of 25 districts (the full-key tier needs a Korean-ID Seoul membership).","districts":[{"district":"종로구","measured_at":"202612011300","air_index":"100","grade":"보통","dominant_pollutant":"PM-2.5","pm10":"61","pm25":"31","ozone":"0.036","no2":"0.01","co":"0.3","so2":"0.003"},{"district":"중구","measured_at":"202612011300","air_index":"112","grade":"나쁨","dominant_pollutant":"PM-2.5","pm10":"31","pm25":"12","ozone":"0.038","no2":"0.009","co":"0.3","so2":"0.003"},{"district":"용산구","measured_at":"202612011300","air_index":"112","grade":"나쁨","dominant_pollutant":"PM-2.5","pm10":"41","pm25":"26","ozone":"0.037","no2":"0.01","co":"0.3","so2":"0.002"},{"district":"성동구","measured_at":"202612011300","air_index":"95","grade":"보통","dominant_pollutant":"PM-2.5","pm10":"36","pm25":"18","ozone":"0.036","no2":"0.011","co":"0.3","so2":"0.002"},{"district":"광진구","measured_at":"202612011300","air_index":"90","grade":"보통","dominant_pollutant":"PM-2.5","pm10":"46","pm25":"19","ozone":"0.039","no2":"0.012","co":"0.3","so2":"0.003"}]}
+{"error":"no_match","filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches that portal's catalog; a Korean-portal catalog search tool would be needed. ...","message":"Sorry — we could not match that question to a source. ... Detail: The question asks where to obtain air-quality data from the Korean Public Data Portal (공공데이터포털) — a discovery/how-to question about a data source, not a request for a specific published dataset v
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -96,13 +96,8 @@
 
 ```
 {"error":"no_match","filter_gap":"geo: Seoul, South Korea — no listed tool covers Korean population statistics; census_population and housing_metro_demand are restricted to US places/metros, so the Seoul trend cannot be retrieved from",
-{"name":"seoul_dataset","pack":"seoul-data", ... "description":"Generic passthrough to ANY Seoul Open Data Plaza service by its service name (서비스명), returns the raw rows. Use when a specific Seoul dataset is needed that the named tools don't cover (e.g. "CardSubwayStatsNew" subway ridership, "GetParkingInfo" parking, "tbCycleStationInfo" bike stations, "SPOP_LOCAL_RESD_DONG" population). ...
-{"service":"SPOP_LOCAL_RESD_DONG","total_available":630988,"count":5,"rows":[{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110515","TOT_LVPOP_CO":"14304.9203", ...
-{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110530","TOT_LVPOP_CO":"10823.5408", ...
-{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110540","TOT_LVPOP_CO":"4450.5884", ...
-{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110550","TOT_LVPOP_CO":"10581.5303", ...
-{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110560","TOT_LVPOP_CO":"20051.2631", ...
-"signup_hint":"You've used 44/50 of the free anonymous quota today. ...
+{"name":"seoul_dataset","pack":"seoul-data", ... "description":"Generic passthrough to ANY Seoul Open Data Plaza service by its service name (서비스명), returns the raw rows. Use when a specific Seoul dataset is needed that the na
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -138,10 +133,8 @@
 {"query":"공공데이터포털 data.go.kr 대기질 미세먼지 PM2.5 에어코리아 데이터 다운로드","count":9,"tools":[{"name":"air_quality_pm25","pack":"data-gov-sg", ...
 {"name":"observations_in_bbox","pack":"airnow", ... "a month or a year of a city's PM2.5 or ozone history (a January average, a yearly trend) is held in the EPA AQS archive, tool aqs_sample_data."
 {"name":"aqs_sample_data","pack":"epa-aqs", ... "Sourced from the EPA Air Quality System. Requires an EPA AQS email + key."
-{"name":"seoul_air_quality","pack":"seoul-data", ... "description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone, NO2, CO, SO2, the comprehensive air index (CAI), and its grade ...
-{"count":5,"note":"Sample tier returns 5 of 25 districts (the full-key tier needs a Korean-ID Seoul membership).","districts":[{"district":"종로구","measured_at":"202612011300","air_index":"100","grade":"보통","dominant_pollutant":"PM-2.5","pm10":"61","pm25":"31", ...
-{"district":"중구","measured_at":"202612011300","air_index":"112","grade":"나쁨", ...
-{"district":"용산구","measured_at":"202612011300","air_index":"112","grade":"나쁨", ...
+{"name":"s
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -178,13 +171,8 @@
 {"error":"no_match","filter_gap":"geo/subject: Seoul (서울시) population trend over recent years — no listed tool provides Korean population time series; a Korean statistics source (e.g. KOSIS/Statistics Korea) would be needed",
 "filter_gap_note":"No tool was run. ...",
 "message":"Sorry — we could not match that question to a source. ...",
-"detail":"No listed tool covers Korean demographic statistics: census_population and housing_metro_demand are US-only (Census ACS), ... none returns Seoul population over time."
-{"error":"tool_error","message":"Seoul Open Data (ERROR-500): 서버 오류입니다.\n지속적으로 발생시 열린 데이터 광장으로 문의(Q&A) 바랍니다.","feedback_hint":"...","error_class":"upstream_down"}
-{"service":"SPOP_LOCAL_RESD_DONG","total_available":630988,"count":5,"rows":[{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110515","TOT_LVPOP_CO":"14304.9203", ...
-{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110530","TOT_LVPOP_CO":"10823.5408", ...
-{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110540","TOT_LVPOP_CO":"4450.5884", ...
-{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110550","TOT_LVPOP_CO":"10581.5303", ...
-{"STDR_DE_ID":"20260731","TMZON_PD_SE":"00","ADSTRD_CODE_SE":"11110560","TOT_LVPOP_CO":"20051.2631", ...
+"detail":"No listed tool covers Korean demographic statistics: census_population and housing_metro_demand are US-only (Censu
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -211,10 +199,8 @@
 ```
 {"error":"no_match","filter_gap":"source: 공공데이터포털 (data.go.kr) dataset catalog — no listed tool searches or resolves Korean public-data portal datasets; a data.go.kr catalog/dataset search tool would be needed. ...",
 "message":"Sorry — we could not match that question to a source. ...",
-"detail":"The question asks where to obtain air-quality data from the Korean Public Data Portal (공공데이터포털, data.go.kr) — a Korean open-data portal. No listed tool covers that portal: the air-quality tools here are US (EPA AQS, AirNow), global (Open-Meteo), or Netherlands (Luchtmeetnet) sources, and none indexes data.go.kr datasets or their download endpoints."
-{"query":"공공데이터포털 data.go.kr 대기질 데이터셋 검색 다운로드 서울 대기 측정","count":9,"tools":[{"name":"dart_search_filings","pack":"dart-kr", ...
-{"name":"seoul_air_quality","pack":"seoul-data","description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone, NO2, CO, SO2, the comprehensive air index (CAI), and its grade (좋음/Good ... 나쁨/Bad). Use for \"air quality in Seoul / <district>\", \"Seoul PM2.5 right now\".", ...
-"auth":{"shape":"platform-keyed","detail":"Catalogued as platform-keyed, but Pipeworx has no seoul-data key configured right now — pass your own as `_apiKey` to use it.","byo_key_optional":true,"key_configured":false}
+"detail":"The question asks where to obtain air-quality data from the Korean Public Data Portal (공공데이터포털, data.go.kr) — a Korean open-data portal. No listed tool covers that p
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

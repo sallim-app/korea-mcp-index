@@ -32,15 +32,8 @@
 {"id": "15046934", "title": "서울특별시_자치구별 총인구(추계인구) 통계", ... "kind": "EXTERNAL_FILE", "channel": "external", ... "portal_url": "https://www.data.go.kr/data/15046934/fileData.do", ...
 {"name": "2022", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9421415"]}
 {"name": "2023", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9400365"]}
-{"name": "2024", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9393699"]}
-{"name": "2025", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9339904"]}
-{"name": "2026", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9286528"]}
-{"name": "2030", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9096161"]}
-{"name": "2035", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "8902414"]}
-{"name": "2040", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "8709899"]}
-{"name": "2041", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "8662766"]}
-"access" 값: "외부 사이트 외부 사이트 인증키 필요 (? 파라미터 ?) — 포털 활용신청과 별개. 2026-10-25 실호출 1/1 성공"
-"cadence": "명세상 수시" (grounded: false)
+{"name": "2024", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -70,9 +63,8 @@
 ```
 {"id": "15073861", "tier": "verified", "title": "한국환경공단_에어코리아_대기오염정보", "sector": "환경기상/대기/air-quality", "agency": {"id": "B552584", "name": "한국환경공단"}, "kind": "API", "channel": "portal", "status": "active", "portal_url": "https://www.data.go.kr/data/15073861/openapi.do", ...
 "services": [{"op": "/getMinuDustFrcstDspth", "endpoint": "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth", "params": null, "approval": "auto"}]
-"access" claim: "포털 활용신청 자동승인, serviceKey(query), 개발계정 일 500회. 2026-10-02 실호출 성공 오퍼레이션 1/1"
-"limits": "실측 컬럼에서 전역 조인 키를 찾지 못해 타 기관 데이터와 바로 결합할 수 없다. 개발계정은 일 500회로 호출이 제한되고 운영계정은 별도 신청이 필요하다. 검증 수신 기준 범위는 최근 약 한 달(824행)이므로 장기 이력 분석용으로는 확인된 바가 없다."
-"verification": {"verdict": "성공", "probed_at": "2026-10-02", "rows": 824, "ops_ok": "1/1", "latest": "2026-10-02", "lag_days": 0, "latency_ms": 110}
+"access" claim
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -147,10 +139,8 @@
 
 ```
 {"id": "15046934", "tier": "verified", "title": "서울특별시_자치구별 총인구(추계인구) 통계", "sector": "공공행정/지방행정·재정지원/excluded-rest", "agency": {"id": "6110000", "name": "서울특별시"}, "kind": "EXTERNAL_FILE", "channel": "external", "status": "active", "portal_url": "https://www.data.go.kr/data/15046934/fileData.do", ...
-{"name": "2022", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9421415"]}, {"name": "2022.1", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "남자", "4552192"]}, {"name": "2022.2", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "여자", "4869223"]}, {"name": "2023", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9400365"]}, {"name": "2024", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9393699"]}, {"name": "2025", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9339904"]}, {"name": "2026", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9286528"]}, {"name": "2027", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9235940"]}
-{"name": "2030", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9096161"]}
-{"name": "2041", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "8662766"]}
-{"claims": [{"kind": "cadence", "value": "명세상 수시", "grounded": false}, ...
+{"name": "2022", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9421415"]}, {"name": "2022.1", "type": "code", "null_rate": 0.0, "uniqu
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ## 질문 2 근거 발췌
@@ -158,13 +148,8 @@
 ```
 {"id": "15073861", "tier": "verified", "title": "한국환경공단_에어코리아_대기오염정보", "sector": "환경기상/대기/air-quality", "agency": {"id": "B552584", "name": "한국환경공단"}, "kind": "API", "channel": "portal", "status": "active", "portal_url": "https://www.data.go.kr/data/15073861/openapi.do", ...
 "limits": "실측 컬럼에서 전역 조인 키를 찾지 못해 타 기관 데이터와 바로 결합할 수 없다. 개발계정은 일 500회로 호출이 제한되고 운영계정은 별도 신청이 필요하다. 검증 수신 기준 범위는 최근 약 한 달(824행)이므로 장기 이력 분석용으로는 확인된 바가 없다.",
-"services": [{"op": "/getMinuDustFrcstDspth", "endpoint": "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth", "params": null, "approval": "auto"}],
-"claims": [{"kind": "access", "value": "포털 활용신청 자동승인, serviceKey(query), 개발계정 일 500회. 2026-10-02 실호출 성공 오퍼레이션 1/1", "grounded": true}, ...
-
-{"id": "15150388", "tier": "verified", "title": "기후에너지환경부 국립환경과학원_일반대기환경측정망 1시간 일평균 확정 자료", ... "kind": "FILE", "channel": "portal", "status": "active", "portal_url": "https://www.data.go.kr/data/15150388/fileData.do", ...
-"limits": "농도 값이 -999이면 유효 자료 획득률이 75% 미만이라는 뜻이므로 결측으로 처리해야 하며 평균 계산에 넣지 않는다. 일평균 확정 자료라 시간별 농도나 경보·주의보 발령 정보는 담지 않는다. ...",
-{"name": "통계월일", "type": "date", "null_rate": 0.0, "unique": 366, "range": ["2024-01-01", "2024-12-31"], "samples": ["2024-12-30", "2024-12-31", "2024-07-15"]}
-{"claims": [{"kind": "access", "value": "포털 파일 다운로드 (csv, 14345730 bytes) — 활용신청 없이 받음. 2026-10-03 다운로드·파싱 성공", "grounded": true}, {"kind": "key", "value": "실측 조인 키: air_station_cd(측정소코드)", "grounded": true}, ...
+"services": [{"op": "/getMinuDu
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -196,14 +181,8 @@
 ```
 {"id": "15046934", "tier": "verified", "title": "서울특별시_자치구별 총인구(추계인구) 통계", "sector": "공공행정/지방행정·재정지원/excluded-rest", "agency": {"id": "6110000", "name": "서울특별시"}, "kind": "EXTERNAL_FILE", "channel": "external", "status": "active", "portal_url": "https://www.data.go.kr/data/15046934/fileData.do",
 {"name": "2022", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9421415"]}
-{"name": "2023", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9400365"]}
-{"name": "2024", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9393699"]}
-{"name": "2025", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9339904"]}
-{"name": "2026", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9286528"]}
-{"name": "2027", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "9235940"]}
-{"name": "2041", "type": "code", "null_rate": 0.0, "unique": 28, "samples": ["총인구", "소계", "8662766"]}
-{"kind": "cadence", "value": "명세상 수시", "grounded": false}
-{"kind": "coverage", "value": "범위 시도 · 행정단위 시군구", "grounded": true}
+{"name": "2023", "type": "code", "null_rate": 0.0, "unique": 28,
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -239,9 +218,8 @@
 ```
 {"id": "15073861", "tier": "verified", "title": "한국환경공단_에어코리아_대기오염정보", "sector": "환경기상/대기/air-quality", "agency": {"id": "B552584", "name": "한국환경공단"}, "kind": "API", "channel": "portal", "status": "active", "portal_url": "https://www.data.go.kr/data/15073861/openapi.do",
 "limits": "실측 컬럼에서 전역 조인 키를 찾지 못해 타 기관 데이터와 바로 결합할 수 없다. 개발계정은 일 500회로 호출이 제한되고 운영계정은 별도 신청이 필요하다. 검증 수신 기준 범위는 최근 약 한 달(824행)이므로 장기 이력 분석용으로는 확인된 바가 없다.",
-{"kind": "access", "value": "포털 활용신청 자동승인, serviceKey(query), 개발계정 일 500회. 2026-10-02 실호출 성공 오퍼레이션 1/1", "grounded": true}
-[검색 응답 중 15070898 항목 끝부분] "verified": {"rows": 4647552, "probed_at": "2026-10-02", "verdict": "성공(파일 다운로드)"}}
-[검색 응답 중 15150375 항목 끝부분] "verified": {"rows": null, "probed_at": "2026-10-06", "verdict": "성공(파일 다운로드)"}}
+{"kind": "access", "value": "포털 활용신
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

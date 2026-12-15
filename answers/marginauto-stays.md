@@ -26,7 +26,8 @@
 
 ```
 {"total_matches":29,"offset":0,"stays":[{"stay_id":"twotwospa","name":"가평 투투 펜션","region":"경기 가평","address":"경기도 가평군 가평읍 북한강변로 1007-70","location":{"latitude":37.8037616,"longitude":127.5236578},"type":"pension","official_website":"https://twotwops.co.kr","details_api":"https://calendar.marginauto.kr/api/ai/stays/twotwospa"},
-{"total_matches":122,"offset":0,"stays":[{"stay_id":"yeosuthecclim","name":"여수 더끌림 펜션","region":"전남 여수","address":"전라남도 여수시 돌산읍 돌산로 3088-1","location":{"latitude":34.69858434,"longitude":127.7627592},"type":"pension","official_website":"https://thecclimps.kr","details_api":"https://calendar.marginauto.kr/api/ai/stays/yeosuthecclim"},{"stay_id":"hanok1st","name":"경주 한옥1번가 펜션","region":"경북 경주","address":"경상북도 경주시 천원1길 22","location":{"latitude":35.8254016,"longitude":129.2133944},"type":"pension","official_website":"https://hanok1st.co.kr","details_api":"https://calendar.marginauto.kr/api/ai/stays/hanok1st"},
+{"total_matches":122,"offset":0,"stays":[{"stay_id":"yeosuthecclim","name":"여수 더끌림 펜션","region":"전남 여수","address":"전라남도 여수시 돌산읍 돌산로 308
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -58,11 +59,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-"checkin_time":"15:00","checkout_time":"11:00","description":"...","property_tags":["고급/럭셔리"],"facilities":["스파/월풀","바베큐장","불멍"],"services":["WIFI","취사가능","금연","무료주차","주차가능","OTT(넷플릭스 등)"],"nearby":["강/호수 주변"],"refund_notice":"...","refund_policy":[{"cancel_days_before_checkin":"11+","refund_percent":100},{"cancel_days_before_checkin":10,"refund_percent":100},{"cancel_days_before_checkin":9,"refund_percent":90},{"cancel_days_before_checkin":8,"refund_percent":80},{"cancel_days_before_checkin":7,"refund_percent":70},{"cancel_days_before_checkin":6,"refund_percent":60},{"cancel_days_before_checkin":5,"refund_percent":50},{"cancel_days_before_checkin":4,"refund_percent":40},{"cancel_days_before_checkin":3,"refund_percent":30},{"cancel_days_before_checkin":2,"refund_percent":20},{"cancel_days_before_checkin":1,"refund_percent":10},{"cancel_days_before_checkin":0,"refund_percent":0}],"extra_guest_fee_payment":"included_in_online_payment","bookable_until":"2027-03-01","price_from_per_night_krw":89000,
-"rooms":[{"room_id":1147,"name":"[스파/리버뷰/넷플릭스] 201호","standard_guests":2,"max_guests":4,"size_pyeong":33,"description":"원룸(더블베드)+스파",
-"available_room_count":5,"rooms":[{"room_id":1147,"name":"[스파/리버뷰/넷플릭스] 201호","standard_guests":2,"max_guests":4,"available":true,"nights":1,"total_price_krw":229000,"room_price_krw":229000,"booking_url":"https://calendar.marginauto.kr/payment?co_id=twotwospa&checkin=2026-12-19&checkout=2026-12-20&rooms=1147%3A2%3A0%3A0&ref=ai-etc"},
-{"room_id":1151,"name":"[스파/리버뷰/넷플릭스] 401호","standard_guests":2,"max_guests":4,"available":true,"nights":1,"total_price_krw":239000,"room_price_krw":239000,"booking_url":"https://calendar.marginauto.kr/payment?co_id=twotwospa&checkin=2026-12-19&checkout=2026-12-20&rooms=1151%3A2%3A0%3A0&ref=ai-etc"}],"currency":"KRW",
-"how_to_book":"available=true 인 객실의 booking_url = 숙소 공식 예약 화면. 손님이 이름·연락처를 넣고 결제하면 예약이 확정됩니다(결제 전에는 방이 잡히지 않음). 환불 규정은 /stays/{stay_id} 의 refund_policy. (The booking is confirmed when the guest pays on booking_url.)"}
+"checkin_time":"15:00","checkout_time":"11:00","description":"...","property_tags":["고급/럭셔리"],"facilities":["스파/월풀","바베큐장","불멍"],"services":["WIFI","취사가능","금연","무료주차","주차가능","OTT(넷플릭스 등)"],"nearby":["강/호수 주변"],"refund_notice":"...","refund_policy":[{"cancel_days_before_checkin":"11+","refund_percent":100},{"cancel_days_before_checkin":10,"refund_percent":100},{"cancel_days_before_checkin":9,"refund_percent":90},{"cancel_days_before_checkin":8,"refund_percent"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -122,8 +120,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"stay_id":"yeosuthecclim","name":"여수 더끌림 펜션","region":"전남 여수","checkin":"2026-12-20","checkout":"2026-12-21","nights":1,"guests":{"adults":2,"children":0,"infants":0},"checkin_time":"15:00","checkout_time":"11:00","within_booking_window":true,"bookable_until":"2027-03-01","available_room_count":13,"rooms":[{"room_id":179,"name":"[오션뷰] A-1","standard_guests":2,"max_guests":4,"available":true,"nights":1,"total_price_krw":42000,"room_price_krw":42000,"regular_price_krw":45000,"booking_url":"https://calendar.marginauto.kr/payment?co_id=yeosuthecclim&checkin=2026-12-20&checkout=2026-12-21&rooms=179%3A2%3A0%3A0&ref=ai-etc"},...
-{"stay_id":"yeosuthecclim","name":"여수 더끌림 펜션","region":"전남 여수","address":"전라남도 여수시 돌산읍 돌산로 3088-1", ... "price_from_per_night_krw":41000, ... "booking_page_url":"https://calendar.marginauto.kr/reserve?co_id=yeosuthecclim&ref=ai-etc"}
+{"stay_id":"yeosuthecclim","name":"여수 더끌림 펜션","region":"전남 여수","checkin":"2026-12-20","checkout":"2026-12-21","nights":1,"guests":{"adults":2,"children":0,"infants":0},"checkin_time":"15:00","checkout_time":"11:00","within_booking_window":true,"bookable_until":"2027-03-01","available_room_count":13,"rooms":[{"room_id":179,"name":"[오션뷰] A-1","standard_guests":2,"max_guests":4,"available":true,"nights":1,"total_price_krw":42000,"room_price_krw":42000,"regular_p
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -156,7 +154,8 @@
 "address":"전라남도 여수시 돌산읍 돌산로 3088-1" ...
 "how_to_book":"booking_url = 숙소 공식 예약 화면. 손님이 이름·연락처를 넣고 결제하면 예약이 확정되며, 금액은 결제 화면과 같습니다. (booking_url is the property booking page; the booking is confirmed when the guest pays there.)"}
 {"stay_id":"yeosuthecclim","name":"여수 더끌림 펜션","region":"전남 여수","address":"전라남도 여수시 돌산읍 돌산로 3088-1", ...
-"bookable_until":"2027-03-01","price_from_per_night_krw":41000,"photos":[...
+"bookable_until":"2027-03-0
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -184,7 +183,6 @@
 
 ```
 {"total_matches":122,"offset":0,"stays":[{"stay_id":"yeosuthecclim","name":"여수 더끌림 펜션","region":"전남 여수", ...
-{"stay_id":"yeosuthecclim","name":"여수 더끌림 펜션","region":"전남 여수","checkin":"2026-12-20","checkout":"2026-12-21","nights":1,"guests":{"adults":2,"children":0,"infants":0},"checkin_time":"15:00","checkout_time":"11:00","within_booking_window":true,"bookable_until":"2027-03-01","available_room_count":13,"rooms":[{"room_id":179,"name":"[오션뷰] A-1","standard_guests":2,"max_guests":4,"available":true,"nights":1,"total_price_krw":42000,"room_price_krw":42000,"regular_price_krw":45000,"booking_url":"https://calendar.marginauto.kr/payment?co_id=yeosuthecclim&checkin=2026-12-20&checkout=2026-12-21&rooms=179%3A2%3A0%3A0&ref=ai-etc"},...
-{"room_id":189,"name":"[오션뷰] 디럭스","standard_guests":2,"max_guests":6,"available":true,"nights":1,"total_price_krw":50000,"room_price_krw":50000,...},{"room_id":190,"name":"[오션뷰] 패밀리1","standard_guests":2,"max_guests":10,"available":true,"nights":1,"total_price_krw":70000,"room_price_krw":70000,"regular_price_krw":75000,...
-"currency":"KRW","checked_at":"2026-12-01T14:14:48+09:00","how_to_book":"available=true 인 객실의 booking_url = 숙소 공식 예약 화면. 손님이 이름·연락처를 넣고 결제하면 예약이 확정됩니다(결제 전에는 방이 잡히지 않음). 환불 규정은 /stays/{stay_id} 의 refund_policy. (The booking is confirmed when the guest pays on booking_url.)"}
+{"stay_id":"yeosuthecclim","name":"여수 더끌림 펜션","region":"전남 여수","checkin":"2026-12-20","checkout":"2026-12-21","nights":1,"guests":{"adults":2,"children":0,"infants":0},"checkin_time":"15:00","checkout_time":"11:00","within_booking_window":true,"bookable_until":"2027-03-01","available_room_count":13,"rooms":[{"room_id":179,"name":"[오션뷰] A-1","standard_g
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

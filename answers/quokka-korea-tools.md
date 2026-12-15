@@ -24,21 +24,8 @@
 ```
 kr_holidays	필수=-	List South Korean public holidays (공휴일) for a year or a date range, with Korean names. Holiday data covers 2024-2027 (source: KASI; updated 2026-11-12
 kr_business_day	필수=-	Check whether a date is a business day in South Korea (not a weekend and not a public holiday), and give the previous and next business days. Holiday 
-kr_add_business_days	필수=days	Move forward (or back, with negative days) a number of South Korean business days from a start date, skipping weekends and public holidays. The start 
-kr_count_business_days	필수=from,to	Count South Korean business days between two dates (both ends included by default). Also returns weekend and weekday-holiday counts. Holiday data cove
-kr_amount_to_korean	필수=amount	Write a won amount in Korean words exactly: reading form ("백이십삼만 사천오백육십칠 원", spaced every 만 per Korean orthography), contract/receipt form ("일금 일백이십삼만
-kr_korean_to_amount	필수=text	Read a Korean money expression as an exact number: "1억 2천만 원", "삼백오십만원", "일금 일백만원정", "2.5억", "12만3천". Returns digits and comma form.
-kr_business_number_check	필수=numbers	Validate the format and check digit of South Korean business registration numbers (사업자등록번호, 10 digits, NTS weights 1,3,7,1,3,7,1,3,5) and format them 
-kr_age	필수=birth	Compute international age (만 나이, the legal standard in Korea since June 2023) and year age (연 나이, used by the Youth Protection Act and military servic
-kr_phone_format	필수=numbers	Normalize South Korean phone numbers (mobile 010, Seoul 02, regional 031-064, 070, 050x safe numbers, 15xx/16xx/18xx company numbers) to one style. Re
-kr_address_split	필수=addresses	Split South Korean addresses into province/city (시도, normalized to the official name such as 서울특별시), district (시군구, including 일반구 like 수원시 영통구), base 
-kr_name_split	필수=names	Split Korean full names into family name and given name, recognizing two-character surnames (남궁, 황보, 제갈, 선우 …). Flags names that are ambiguous from th
-kr_mask_pii	필수=-	Mask Korean personal data before you store, log or share it. Text mode finds and masks resident registration numbers (900101-1******), phone numbers (
-kr_legal_deadline	필수=event_date,amount,unit	Compute when a period expires under the Korean Civil Act (arts. 155-161), the default rule when a law or contract does not say otherwise: the first da
-kr_text_count	필수=text	Count Korean text exactly: characters with and without spaces (as Korean job sites count 자기소개서), lines, words, UTF-8 bytes, NEIS school-record bytes (
-kr_relative_date	필수=expressions	Turn a Korean relative date expression into an exact date and weekday, counted from a base date in Korea time: 오늘/내일/모레/내일모레/글피, 어제/그제, "3일 뒤", "이틀 후"
-kr_lunar_convert	필수=-	Convert between the Korean lunar calendar (음력) and the Gregorian calendar using the Korea Astronomy and Space Science Institute standard, with leap mo
-kr_amount_check	필수=-	Find amounts written both in Korean words and in digits in a contract, quote or IOU, e.g. "일금 일백이십삼만원정(₩1,230,000)" or "1,230,000원(금 일백이십삼만원)", and ch
+kr_add_business_days	필수=days	Move forward (or back, with negative days) a number of South Korean business days from a start
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -60,21 +47,8 @@ kr_amount_check	필수=-	Find amounts written both in Korean words and in digits
 ```
 kr_holidays	필수=-	List South Korean public holidays (공휴일) for a year or a date range, with Korean names. Holiday data covers 2024-2027 (source: KASI; updated 2026-11-12
 kr_business_day	필수=-	Check whether a date is a business day in South Korea (not a weekend and not a public holiday), and give the previous and next business days. Holiday 
-kr_add_business_days	필수=days	Move forward (or back, with negative days) a number of South Korean business days from a start date, skipping weekends and public holidays. The start 
-kr_count_business_days	필수=from,to	Count South Korean business days between two dates (both ends included by default). Also returns weekend and weekday-holiday counts. Holiday data cove
-kr_amount_to_korean	필수=amount	Write a won amount in Korean words exactly: reading form ("백이십삼만 사천오백육십칠 원", spaced every 만 per Korean orthography), contract/receipt form ("일금 일백이십삼만
-kr_korean_to_amount	필수=text	Read a Korean money expression as an exact number: "1억 2천만 원", "삼백오십만원", "일금 일백만원정", "2.5억", "12만3천". Returns digits and comma form.
-kr_business_number_check	필수=numbers	Validate the format and check digit of South Korean business registration numbers (사업자등록번호, 10 digits, NTS weights 1,3,7,1,3,7,1,3,5) and format them 
-kr_age	필수=birth	Compute international age (만 나이, the legal standard in Korea since June 2023) and year age (연 나이, used by the Youth Protection Act and military servic
-kr_phone_format	필수=numbers	Normalize South Korean phone numbers (mobile 010, Seoul 02, regional 031-064, 070, 050x safe numbers, 15xx/16xx/18xx company numbers) to one style. Re
-kr_address_split	필수=addresses	Split South Korean addresses into province/city (시도, normalized to the official name such as 서울특별시), district (시군구, including 일반구 like 수원시 영통구), base 
-kr_name_split	필수=names	Split Korean full names into family name and given name, recognizing two-character surnames (남궁, 황보, 제갈, 선우 …). Flags names that are ambiguous from th
-kr_mask_pii	필수=-	Mask Korean personal data before you store, log or share it. Text mode finds and masks resident registration numbers (900101-1******), phone numbers (
-kr_legal_deadline	필수=event_date,amount,unit	Compute when a period expires under the Korean Civil Act (arts. 155-161), the default rule when a law or contract does not say otherwise: the first da
-kr_text_count	필수=text	Count Korean text exactly: characters with and without spaces (as Korean job sites count 자기소개서), lines, words, UTF-8 bytes, NEIS school-record bytes (
-kr_relative_date	필수=expressions	Turn a Korean relative date expression into an exact date and weekday, counted from a base date in Korea time: 오늘/내일/모레/내일모레/글피, 어제/그제, "3일 뒤", "이틀 후"
-kr_lunar_convert	필수=-	Convert between the Korean lunar calendar (음력) and the Gregorian calendar using the Korea Astronomy and Space Science Institute standard, with leap mo
-kr_amount_check	필수=-	Find amounts written both in Korean words and in digits in a contract, quote or IOU, e.g. "일금 일백이십삼만원정(₩1,230,000)" or "1,230,000원(금 일백이십삼만원)", and ch
+kr_add_business_days	필수=days	Move forward (or back, with negative days) a number of South Korean business days from a start
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -98,8 +72,8 @@ kr_amount_check	필수=-	Find amounts written both in Korean words and in digits
 ```
 kr_holidays	필수=-	List South Korean public holidays (공휴일) for a year or a date range, with Korean names. Holiday data covers 2024-2027 (source: KASI; updated 2026-11-12
 kr_address_split	필수=addresses	Split South Korean addresses into province/city (시도, normalized to the official name such as 서울특별시), district (시군구, including 일반구 like 수원시 영통구), base 
-kr_text_count	필수=text	Count Korean text exactly: characters with and without spaces (as Korean job sites count 자기소개서), lines, words, UTF-8 bytes, NEIS school-record bytes (
-kr_age	필수=birth	Compute international age (만 나이, the legal standard in Korea since June 2023) and year age (연 나이, used by the Youth Protection Act and military servic
+kr_text_count	필수=text	Count Korean text exactly: characters with and without spaces (as Korean job sites count 자기소
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -121,10 +95,8 @@ kr_age	필수=birth	Compute international age (만 나이, the legal standard in
 ```
 kr_holidays	필수=-	List South Korean public holidays (공휴일) for a year or a date range, with Korean names. Holiday data covers 2024-2027 (source: KASI; updated 2026-11-12
 kr_business_day	필수=-	Check whether a date is a business day in South Korea (not a weekend and not a public holiday), and give the previous and next business days. Holiday 
-kr_amount_to_korean	필수=amount	Write a won amount in Korean words exactly: reading form ("백이십삼만 사천오백육십칠 원", spaced every 만 per Korean orthography), contract/receipt form ("일금 일백이십삼만
-kr_business_number_check	필수=numbers	Validate the format and check digit of South Korean business registration numbers (사업자등록번호, 10 digits, NTS weights 1,3,7,1,3,7,1,3,5) and format them 
-kr_phone_format	필수=numbers	Normalize South Korean phone numbers (mobile 010, Seoul 02, regional 031-064, 070, 050x safe numbers, 15xx/16xx/18xx company numbers) to one style. Re
-kr_legal_deadline	필수=event_date,amount,unit	Compute when a period expires under the Korean Civil Act (arts. 155-161), the default rule when a law or contract does not say otherwise: the first da
+kr_amount_to_korean	필수=amount	Write a won amount in Korean words exactly: reading form ("백이십삼만 사천오백육십칠 원", spaced every 만 p
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

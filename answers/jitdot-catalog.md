@@ -32,9 +32,8 @@
 
 ```
 {"scope":null,"category":[{"value":"타일","count":11282},{"value":"욕실도기","count":225},{"value":"마루","count":201},{"value":"포보(LVS)","count":152},{"value":"LVT","count":77},{"value":"카펫타일","count":59},{"value":"부자재","count":34}],"size":[{"value":"600x600","label":"600×600","count":2017},… (이하 규격 목록 생략, 응답 원문은 더 김)…],"as_of":"2026-12-01T14:05:17+09:00","source":"짓닷(jitdot.com) 카탈로그","terms_url":"https://jitdot.com/developers/#terms"}
-{"error":{"code":"invalid_request","message":"검색 조건이 없습니다. 분류 · 규격 · 재질 · 마감 · 낱말 가운데 하나는 있어야 합니다"}}
-{"query":{"category":"타일","size":null,"material":null,"finish":null,"q":null,"in_stock_only":false,"has_sketchup":false},"total":11282,"page":1,"limit":10,"next_page":2,"items":[{"code":"BTAJ9912","display_name":"우드룩 그레이 반광 포세린 · 200×1140", … (이하 생략) …
-"as_of":"2026-12-01T14:05:30+09:00"
+{"error":{"code":"invalid_req
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -62,9 +61,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"items":[{"code":"BTAR10005","display_name":"라이트 그레이 반광 도기질 · 300×300","category":"타일","sub_category":null,"material":"도기질","finish":"반광","size_mm":{"width":300,"height":300,"thickness":null},"image":{…(생략)…},"stock":{"status":"in_stock","label":"재고 있음"},"sale_unit":{"code":"box","text":"박스"},"consumer_price":{"amount":34500,"currency":"KRW","unit":"박스","unit_code":"BX","vat_included":true,"text":"34,500원 · 박스당 · 부가세 포함"},"urls":{"document":"https://jitdot.com/materials/BTAR10005","library":"https://jitdot.com/library?q=BTAR10005"}}],"not_found":[],"as_of":"2026-12-01T14:05:41+09:00","notice":"가격 · 재고는 응답 시각 기준이며 주문 전 짓닷에서 확인해야 합니다.","price_note":"회원 등급별 가격은 jitdot.com 에서 확인하실 수 있습니다.","source":"짓닷(jitdot.com) 카탈로그","terms_url":"https://jitdot.com/developers/#terms"}
-{"items":[],"not_found":["__NONE__"],"as_of":"2026-12-01T14:05:34+09:00","notice":"재고는 응답 시각 기준입니다. 수량과 출고일은 짓닷에서 확인합니다.","source":"짓닷(jitdot.com) 카탈로그","terms_url":"https://jitdot.com/developers/#terms"}
-{"items":[{"code":"BTAR10005","status":"in_stock","label":"재고 있음"}],"not_found":[],"as_of":"2026-12-01T14:05:44+09:00","notice":"재고는 응답 시각 기준입니다. 수량과 출고일은 짓닷에서 확인합니다.","source":"짓닷(jitdot.com) 카탈로그","terms_url":"https://jitdot.com/developers/#terms"}
+{"items":[{"code":"BTAR10005","display_name":"라이트 그레이 반광 도기질 · 300×300","category":"타일","sub_category":null,"material":"도기질","finish":"반광","size_mm":{"width":300,"height":300,"thickness":null},"image":{…(생략)…},"stock":{"status":"in_stock","label":"재고 있음"},"sale_unit":{"code":"box","text":"박스"},"consumer_price":{"amount":34500,"currency":"KRW","unit":"박스","unit_code":"BX","vat_included":true,"text":"34,500원 · 박스당 · 부가세 포함"},"urls":{"document":"https://jitdot.c
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -97,8 +95,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"scope":null,"category":[{"value":"타일","count":11282},{"value":"욕실도기","count":225},{"value":"마루","count":201},{"value":"포보(LVS)","count":152},{"value":"LVT","count":77},{"value":"카펫타일","count":59},{"value":"부자재","count":34}],"size":[{"value":"600x600","label":"600×600","count":2017},{"value":"600x1200","label":"600×1200","count":1437},{"value":"300x600","label":"300×600","count":1245},{"value":"300x300","label":"300×300","count":989},…(같은 줄 뒤쪽 생략)…"material":[{"value":"포세린","count":6728},{"value":"도기질","count":3212},{"value":"자기질","count":647},…(같은 줄 뒤쪽 생략)…"as_of":"2026-12-01T14:08:50+09:00","source":"짓닷(jitdot.com) 카탈로그"
-{"query":{"category":"타일","size":null,"material":null,"finish":null,"q":null,"in_stock_only":false,"has_sketchup":false},"total":11282,"page":1,"limit":10,"next_page":2,"items":[{"code":"BTAJ9912","display_name":"우드룩 그레이 반광 포세린 · 200×1140","category":"타일","sub_category":null,"material":"포세린","finish":"반광", …(같은 줄 뒤쪽 생략)…"as_of":"2026-12-01T14:08:56+09:00","notice":"가격 · 재고는 응답 시각 기준이며 주문 전 짓닷에서 확인해야 합니다.","price_note":"회원 등급별 가격은 jitdot.com 에서 확인하실 수 있습니다.","source":"짓닷(jitdot.com) 카탈로그","terms_url":"https://jitdot.com/developers/#terms"}
+{"scope":null,"category":[{"value":"타일","count":11282},{"value":"욕실도기","count":225},{"value":"마루","count":201},{"value":"포보(LVS)","count":152},{"value":"LVT","count":77},{"value":"카펫타일","count":59},{"value":"부자재","count":34}],"size":[{"value":"600x600","label":"600×600","count":2017},{"value":"600x1200","label":"600×1200","count":1437},{"value":"300x600","label":"300×600","count":1245},{"value":"300x300","label":"300×300","count":989},…(같은 줄 뒤쪽 생략)…"material"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -129,7 +127,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"items":[{"code":"BTAJ9912","display_name":"우드룩 그레이 반광 포세린 · 200×1140","category":"타일","sub_category":null,"material":"포세린","finish":"반광","size_mm":{"width":200,"height":1140,"thickness":null},"image":{"url":"https://zydufyymoqxdkulxbnxw.supabase.co/storage/v1/object/public/product-images/BTAJ9912/crop_rep.jpg","restored":false},"design_files":{"skm":false,"pat":true,"dxf":true},"stock":{"status":"in_stock","label":"재고 있음"},"sale_unit":{"code":"box","text":"박스"},"consumer_price":{"amount":71100,"currency":"KRW","unit":"박스","unit_code":"BX","vat_included":true,"text":"71,100원 · 박스당 · 부가세 포함"},"urls":{"document":"https://jitdot.com/materials/BTAJ9912","library":"https://jitdot.com/library?q=BTAJ9912"}}],"not_found":[],"as_of":"2026-12-01T14:09:06+09:00","notice":"가격 · 재고는 응답 시각 기준이며 주문 전 짓닷에서 확인해야 합니다.","price_note":"회원 등급별 가격은 jitdot.com 에서 확인하실 수 있습니다.","source":"짓닷(jitdot.com) 카탈로그","terms_url":"https://jitdot.com/developers/#terms"}
+{"items":[{"code":"BTAJ9912","display_name":"우드룩 그레이 반광 포세린 · 200×1140","category":"타일","sub_category":null,"material":"포세린","finish":"반광","size_mm":{"width":200,"height":1140,"thickness":null},"image":{"url":"https://zydufyymoqxdkulxbnxw.supabase.co/storage/v1/object/public/product-images/BTAJ9912/crop_rep.jpg","restored":false},"design_files":{"skm":false,"pat":true,"dxf":true},"stock":{"status":"in_stock","label":"재고 있음"},"sale_unit":{"code":"box","text":"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -200,6 +199,6 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"query":{"category":"욕실도기","size":null,"material":null,"finish":null,"q":null,"in_stock_only":false,"has_sketchup":false},"total":225,"page":1,"limit":10,"next_page":2,"items":[{"code":"BTAR5941","display_name":"욕실장 그레이 · 600×180×600","category":"욕실도기","sub_category":"거울장","material":"방습보드","finish":"유광",…"stock":{"status":"in_stock","label":"재고 있음"},…},…,{"code":"BTAJ11949","display_name":"소변기 · 325×365×850","category":"욕실도기","sub_category":"소변기","material":"도기질","finish":"유광",…"stock":{"status":"unknown","label":"재고 확인 필요"},…}],"as_of":"2026-12-01T14:09:52+09:00","notice":"가격 · 재고는 응답 시각 기준이며 주문 전 짓닷에서 확인해야 합니다.","price_note":"회원 등급별 가격은 jitdot.com 에서 확인하실 수 있습니다.","source":"짓닷(jitdot.com) 카탈로그","terms_url":"https://jitdot.com/developers/#terms"}
-{"items":[{"code":"BTAJ11949","status":"unknown","label":"재고 확인 필요"}],"not_found":[],"as_of":"2026-12-01T14:09:58+09:00","notice":"재고는 응답 시각 기준입니다. 수량과 출고일은 짓닷에서 확인합니다.","source":"짓닷(jitdot.com) 카탈로그","terms_url":"https://jitdot.com/developers/#terms"}
+{"query":{"category":"욕실도기","size":null,"material":null,"finish":null,"q":null,"in_stock_only":false,"has_sketchup":false},"total":225,"page":1,"limit":10,"next_page":2,"items":[{"code":"BTAR5941","display_name":"욕실장 그레이 · 600×180×600","category":"욕실도기","sub_category":"거울장","material":"방습보드","finish":"유광",…"stock":{"status":"in_stock","label":"재고 있음"},…},…,{"code":"BTAJ11949","display_name":"소변기 · 325×365×850","category":"욕실도기","sub_category":"소변기","material"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

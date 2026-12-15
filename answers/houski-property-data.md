@@ -36,13 +36,8 @@ No field name contains 'Seoul'. Call field_list with no filter to see every fiel
 The property API refused the call with status 400: {"cache_hit":false,"cost_cents":0.0,"data":{"flat":[],"nested":{"countries":[]}},"error":"Invalid API key. UUIDv4 format is incorrect.","is_flat":false,"is_nested":false,"price_quote":false,"result_total":0,"time_ms":0}
 estimate_sale_date_listed
 estimate_days_on_market_until_sale
-demographic_employment_industries_wholesale_trade_percent
-demographic_employment_occupations_sales_and_service_occupations_percent
-estimate_sale_date_sold
-estimate_sale_price
-for_sale
-is_judicial_sale
-estimate_sale_price_per_sq_m
+demographic_employment_industries_wholesale_trad
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

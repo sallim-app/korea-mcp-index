@@ -121,10 +121,8 @@ Pricing: https://lawmadi.com/pricing-en
   "allowance_bucket": "lookup",
   "no_key_per_day": 1,
   "no_key_scope": "per caller (IP+User-Agent)",
-  "resets": "00:00 KST"
-},
-"preview_withholds": "full holding / summary / referenced articles / statute body — those need a key (free to issue)",
-"Notes": "Anonymous queries are not allowed; discovery (initialize/tools/list) is public."
+  "resets": "00:00
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

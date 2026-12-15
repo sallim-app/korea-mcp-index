@@ -32,7 +32,8 @@
 ```
 {"error":"tool_error","message":"Korea Law kr_law_search requires an API key. Pass it via _apiKey — your own OC (Open API user id) from https://open.law.go.kr/LSO/main.do (로그인 -> OPEN API -> OPEN API 신청). Registration requires Korean real-name verification (Korean mobile or i-PIN); Pipeworx never substitutes a platform key for this pack — none exists.
 "error_class":"auth_required"
-{"error":"no_match","filter_gap":"legal authority: 국가계약법 시행령 제26조 등 수의계약 근거 조문 — no listed tool covers Korean legislation or legal doctrine; a Korean law database (국가법령정보센터) lookup would be required"
+{"error":"no_match","filter_gap":"legal authority: 국가계약법 시행령 제26조 등 수의계약 근거 조문
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -62,7 +63,8 @@
 {"error":"tool_error","message":"Korea Law kr_law_search requires an API key. Pass it via _apiKey — your own OC (Open API user id) from https://open.law.go.kr/LSO/main.do (로그인 -> OPEN API -> OPEN API 신청).
 "error_class":"auth_required"
 {"error":"no_match","message":"Sorry — we could not match that question to a source. ... That is a gap on our side rather than a statement about whether the information exists.
-Detail: The question asks for the legal penalty standards for drunk driving under Korea's Road Traffic Act — a question about Korean statutory law, and no listed tool covers Korean statutes (de_statute is Delaware-only, dart_search_filings is corporate disclosures, and the rest are unrelated datasets).
+Detail: The question asks for the legal penalty sta
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

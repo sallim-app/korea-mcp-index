@@ -61,10 +61,8 @@ KBeauty Verified™는 K-뷰티 상품과 성분 정보를 한국, 유럽, 미�
 "data": [
   "MFDS cosmetic ingredient restrictions and functional-cosmetic notice",
   "EU CosIng annexes II–VI",
-  "FDA sunscreen monograph (M020) and cosmetic rules",
-  "brands' own published ingredient lists",
-  "official recall and alert records"
-]
+  "FDA sunscreen monograph (M020)
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

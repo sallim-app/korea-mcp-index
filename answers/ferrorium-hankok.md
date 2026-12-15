@@ -28,13 +28,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"results":[{"id":"p/food/11693384","title":"인기식당 (화순군 화순읍 맛집)","url":"https://daejeon.ferrorium.com/p/food/11693384"},{"id":"p/food/12027759","title":"상품농원 (여주시 산북면 맛집)","url":"https://daejeon.ferrorium.com/p/food/12027759"},{"id":"p/food/17373346","title":"인기식당 (완주군 이서면 맛집)","url":"https://daejeon.ferrorium.com/p/food/17373346"},{"id":"p/food/18294701","title":"인기가든 (고양시 덕양구 행주동 맛집)","url":"https://daejeon.ferrorium.com/p/food/18294701"},{"id":"p/hair/19195162","title":"상품이발관 (여주시 산북면 미용실)","url":"https://daejeon.ferrorium.com/p/hair/19195162"},{"id":"p/food/843218498","title":"인기구이식탁 (원주시 문막읍 맛집)","url":"https://daejeon.ferrorium.com/p/food/843218498"},{"id":"p/food/1660806039","title":"스팸 많이 주는 부대찌개 성환점 (천안시 서북구 성환읍 맛집)","url":"https://daejeon.ferrorium.com/p/food/1660806039"},{"id":"p/food/1426563004","title":"중앙축산 인기생고기구이 (남동구 만수동 맛집)","url":"https://daejeon.ferrorium.com/p/food/1426563004"},{"id":"p/cafe/2067112164","title":"Npay 플레이스 상품권 (업체1) (완도군 청산면 카페)","url":"https://daejeon.ferrorium.com/p/cafe/2067112164"},{"id":"p/cafe/2091458868","title":"지수CRM_리뷰상품 (완도군 노화읍 카페)","url":"https://daejeon.ferrorium.com/p/cafe/2091458868"},{"id":"p/food/1403818342","title":"루나가든 베이커리\u0026다이닝 용인기흥본점 (용인시 기흥구 영덕동 맛집)","url":"https://daejeon.ferrorium.com/p/food/1403818342"},{"id":"p/hair/1565954382","title":"헤어날드 용인기흥점 (용인시 기흥구 상갈동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1565954382"},{"id":"p/nail/1728472403","title":"푸스케어 용인기흥점 (용인시 기흥구 구갈동 네일)","url":"https://daejeon.ferrorium.com/p/nail/1728472403"},{"id":"p/hair/1752210922","title":"오르시헤어 용인기흥점 (용인시 기흥구 서농동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1752210922"},{"id":"p/food/1780927765","title":"목돈72 용인기흥구청점 (용인시 기흥구 구갈동 맛집)","url":"https://daejeon.ferrorium.com/p/food/1780927765"}]}
-# 대전 착한가격업소 — 만원 점심·저렴한 미용실
-
-> 행정안전부가 지정한 대전 착한가격업소 564곳의 대표 메뉴와 가격. 출처: 행정안전부 착한가격업소 현황(공공데이터포털), 기준일 2026-10-18.
-
-- **대박손만두분식** (한식 · 서구) — 찐빵(1개) 500원 · 서구 도솔로302번길 34 (괴정동) 1층
-...
+{"results":[{"id":"p/food/11693384","title":"인기식당 (화순군 화순읍 맛집)","url":"https://daejeon.ferrorium.com/p/food/11693384"},{"id":"p/food/12027759","title":"상품농원 (여주시 산북면 맛집)","url":"https://daejeon.ferrorium.com/p/food/12027759"},{"id":"p/food/17373346","title":"인기식당 (완주군 이서면 맛집)","url":"https://daejeon.ferrorium.com/p/food/17373346"},{"id":"p/food/18294701","title":"인기가든 (고양시 덕양구 행주동 맛집)","url":"https://daejeon.ferrorium.com/p/food/18294701"},{"id":"p/hair/19195
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -70,9 +65,8 @@
 - [리챠드프로헤어 대전 둔산점](https://daejeon.ferrorium.com/p/hair/31414061) — 네이버 예약 가능 · 둔산로 34 씨엔씨타워
 # '히피펌' 디자이너 48명
 
-- [유진 원장](https://daejeon.ferrorium.com/d/3546583) · 어썸포썸 (도안동) · 댄디컷, 발레아쥬, 레이어드컷, 히피펌(젤리펌) · 사진 83장 · 예약 https://m.booking.naver.com/booking/13/bizes/394763/items/3546583
-- [지유 실장](https://daejeon.ferrorium.com/d/5832360) · 엘포엘헤어 대전둔산점 (둔산동) · 리프컷, 히피펌(젤리펌), C컬펌, 애쉬브라운 · 사진 255장 · 예약 https://m.booking.naver.com/booking/13/bizes/1129144/items/5832360
-…외 28명
+- [유진 원장](https://daejeon.ferrorium.com/d/3546583) · 어썸포썸
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -100,7 +94,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"results":[{"id":"p/hair/1731328705","title":"요즘 (종로구 혜화동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1731328705"},{"id":"p/nail/1856552628","title":"요즘 네일 (전주시 완산구 효자동 네일)","url":"https://daejeon.ferrorium.com/p/nail/1856552628"},{"id":"p/hair/1759188945","title":"요즘,미장원 (하남시 감일동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1759188945"},{"id":"p/hair/1874294470","title":"요즘,미장원 (원주시 단계동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1874294470"},{"id":"p/cafe/1533637137","title":"요즘, 붕어빵&카페 (논산시 취암동 카페)","url":"https://daejeon.ferrorium.com/p/cafe/1533637137"},{"id":"p/cafe/1460483092","title":"요즘 갬성어때 본점 (천안시 서북구 쌍용동 카페)","url":"https://daejeon.ferrorium.com/p/cafe/1460483092"},{"id":"p/nail/1051950472","title":"요즘네일 (평택시 신장동 네일)","url":"https://daejeon.ferrorium.com/p/nail/1051950472"},{"id":"p/hair/1233436727","title":"요즘헤어 (강릉시 성덕동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1233436727"},{"id":"p/hair/1611043679","title":"요즘살롱 (부평구 부평동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1611043679"},{"id":"p/hair/2060810515","title":"요즘헤어 (고양시 일산서구 덕이동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/2060810515"},{"id":"p/cafe/1000466189","title":"요즘과일 (달성군 현풍읍 카페)","url":"https://daejeon.ferrorium.com/p/cafe/1000466189"},{"id":"p/hair/1285961236","title":"요즘헤어 (달성군 화원읍 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1285961236"},{"id":"p/cafe/2055826899","title":"요즘식혜 (부천시 오정구 오정동 카페)","url":"https://daejeon.ferrorium.com/p/cafe/2055826899"},{"id":"p/nail/1057887568","title":"요즘네일 (순천시 도사동 네일)","url":"https://daejeon.ferrorium.com/p/nail/1057887568"},{"id":"p/food/12027759","title":"상품농원 (여주시 산북면 맛집)","url":"https://daejeon.ferrorium.com/p/food/12027759"}]}
+{"results":[{"id":"p/hair/1731328705","title":"요즘 (종로구 혜화동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1731328705"},{"id":"p/nail/1856552628","title":"요즘 네일 (전주시 완산구 효자동 네일)","url":"https://daejeon.ferrorium.com/p/nail/1856552628"},{"id":"p/hair/1759188945","title":"요즘,미장원 (하남시 감일동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1759188945"},{"id":"p/hair/1874294470","title":"요즘,미장원 (원주시 단계동 미용실)","url":"https://daejeon.ferrorium.com/p/hair/1874294470
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -134,8 +129,8 @@
 - [정샘물인스피레이션 대전점](https://daejeon.ferrorium.com/p/hair/16170906) — 네이버 예약 가능 · 대덕대로 211 갤러리아타임월드백화점 12층
 - [하렘 둔산점](https://daejeon.ferrorium.com/p/hair/37130953) — 네이버 예약 가능 · 둔산로 30 3층
 - [리챠드프로헤어 대전 둔산점](https://daejeon.ferrorium.com/p/hair/31414061) — 네이버 예약 가능 · 둔산로 34 씨엔씨타워
-- [엘포엘헤어 대전둔산점](https://daejeon.ferrorium.com/p/hair/1902522121) — 네이버 예약 가능 · 둔산로 32-11 3층
-- [뷰시크 타임월드점](https://daejeon.ferrorium.com/p/hair/1035654628) — 네이버 예약 가능 · 둔산로31번길 17 3층
+- [엘포엘헤어 대전둔산점](https://daejeon.ferrorium.com/p/hair/1902522121) — 네이버 예약 가
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -202,15 +197,8 @@
 - [라비드헤어](https://daejeon.ferrorium.com/p/hair/1591838468) — 네이버 예약 가능 · 계룡로583번길 42 탄방캐슬 1층 라비드헤어
 - [티맨즈헤어](https://daejeon.ferrorium.com/p/hair/1138546973) — 네이버 예약 가능 · 문정로2번길 127 2층 205호
 - [대전 바버샵 어네스트](https://daejeon.ferrorium.com/p/hair/1903111022) — 네이버 예약 가능 · 계룡로571번길 23-13 2층 203호
-- [블랑](https://daejeon.ferrorium.com/p/hair/36230422) — 네이버 예약 가능 · 문정로60번길 52 삼우빌딩
-# 대전 탄방동 바로 예약 되는 맛집 42곳
-
-> 탄방동 맛집 중 바로 예약 되는 42곳. 기준: 네이버 예약으로 바로 예약할 수 있는 곳. 출처: 네이버 지도 공개 정보(대전한콕 정리).
-
-- [웁스](https://daejeon.ferrorium.com/p/food/2009626798) — 양식 · 네이버 예약 가능 · 도솔로411번길 20 1층
-- [경탄 대전탄방점](https://daejeon.ferrorium.com/p/food/1098521883) — 육류,고기요리 · 네이버 예약 가능 · 계룡로583번길 6 1층
-- [트리니티 비스트로](https://daejeon.ferrorium.com/p/food/1527852493) — 스파게티,파스타전문 · 네이버 예약 가능 · 계룡로583번길 60 1층
-- [달케디저트카페](https://daejeon.ferrorium.com/p/food/1951627816) — 카페,디저트 · 네이버 예약 가능 · 계룡로 558 1층 달케디저트카페
+- [블랑](https://daejeon.ferrorium.com/p/hair/36230422) — 네이버 예
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

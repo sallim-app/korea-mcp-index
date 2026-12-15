@@ -36,8 +36,8 @@
 (2) quick_stats: "success": false, "answer": "\"서울시 인구 최근 몇 년 추이\"의 지역을 공식 메타데이터로 확인하지 못했습니다.", "validationLevel": "unverified"
 (3) search_statistics: "tableId": "DT_1B04005", "tableName": "시도/성/연령별 주민등록인구"
     "tableId": "INH_1B04005N_11", "tableName": "서울특별시(읍면동)별/5세별 주민등록인구(2011년~)", "period": "2011~2024"
-    "tableId": "DT_1B04006", "tableName": "행정구역(시군구)별/1세별 주민등록인구", "period": "2008~2026"
-(4) get_statistics_data: "success": false, "data": [], "errorCode": "20", "errorMessage": "알 수 없는 오류가 발생했습니다.", "returnedCount": 0
+    "tableId": "DT_1B04006", "tableName": "행정구역(시군구)별/
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -69,11 +69,8 @@
 ```
 (1) search_statistics: "tableName": "울산광역시·산업·종사자성별 사업체수" ... (상위 10건 모두 사업체·종사자 표, 대기질 표 없음)
 (2) get_recommended_statistics: MCP error -32602: Input validation error: Invalid arguments for tool get_recommended_statistics: Invalid enum value. Expected 'population' | 'economy' | 'employment' | 'housing' | 'education' | 'health' | 'environment' | 'transport' | 'social', received '대기질 미세먼지' at topic
-(3) get_recommended_statistics: "topic": {"code": "environment", "name": "환경", "description": "대기질, 미세먼지, 폐기물, 에너지 등"}
-    "tableId": "DT_106N_99_2400001", "tableName": "미세먼지 농도"
-    "tableId": "DT_106N_03_0200176", "tableName": "미세먼지(PM2.5) 월별 대기오염도(측정망별,시도별,도시별,측정지점별)", "period": "2015~2025"
-    "tableId": "DT_106N_03_0200076", "tableName": "미세먼지(PM10) 월별 대기오염도(측정망별,시도별,도시별,측정지점별)", "period": "2010~2025"
-    "tableId": "DT_106N_03_0200077", "tableName": "대기오염 배출시설 관리현황", "period": "2015~2024"
+(3) get_recommended_statistics: "topic": {"code": "environment"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -116,15 +113,8 @@
       "year": "2025",
       "value": 9299548,
       "absoluteChange": -32280,
-      "changeRate": "-0.3%"
-    "📊 **평균 변화율**: -0.7%/년",
-    "🔝 **최고점**: 2016년 (9930616명)",
-    "🔻 **최저점**: 2025년 (9299548명)",
-    "📅 **전체 변화**: 2016→2025년, 절대 변화 -631,068명, 변화율 -6.4%"
-  "tableId": "DT_1B040A3",
-  "tableName": "행정구역(시군구)별 성별 인구수",
-  "unit": "명"
-  "validationLevel": "verified"
+      "c
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -165,15 +155,8 @@
       "statisticsName": "대기오염도현황",
       "period": "2010~2025",
       "orgName": "기상청",
-      "tableId": "DT_14103_B001",
-      "tableName": "제주고산 반응가스",
-      "statisticsName": "지구대기감시통계",
-      "period": "2012~2025",
-      "orgName": "기상청",
-      "tableId": "DT_14103_B002",
-      "tableName": "제주고산 에어로졸",
-      "statisticsName": "지구대기감시통계",
-      "period": "2012~2025",
+      "tableId": "DT_1
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -255,14 +238,7 @@
       "tableId": "DT_14103_B001",
       "tableName": "제주고산 반응가스",
       "statisticsName": "지구대기감시통계",
-      "totalCount": 10,
-      "tableId": "DT_106N_03_0200176",
-      "tableName": "미세먼지(PM2.5) 월별 대기오염도(측정망별,시도별,도시별,측정지점별)",
-      "statisticsName": "대기오염도현황",
-      "period": "2015~2025",
-      "tableId": "DT_106N_03_0200076",
-      "tableName": "미세먼지(PM10) 월별 대기오염도(측정망별,시도별,도시별,측정지점별)",
-      "period": "2010~2025",
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

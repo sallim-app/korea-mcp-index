@@ -24,7 +24,8 @@
 
 ```
 {"tool": "get_service_meta", "ok": true, "result": {"service": "CLNS", "service_subtitle_en": "PRODUCT COMPLIANCE INTELLIGENCE · KOREA", "service_subtitle_ko": "복잡한 한국 수입 규제를 10초 만에 확인", "service_slogan": "Clearance, simplified.", "service_axes": ["CLNS Check", "CLNS Label", "CLNS Intelligence", "CLNS API & MCP"], "stage": "무료 베타 · 결제창 없음", "corpus": {"version": "1.0.8", "verified_on": "2026-11-22", "cases": 25}
-{"tool": "assess_import_case", "ok": true, "result": {"assessment_id": "asm_747de15b18d84b47", "schema_version": "0.1.3", "destination": "KR", "jurisdiction": "KR", "origin": null, "origin_source": null, "engine": {"name": "import-compliance", "version": "1.0.8", "corpus_verified_on": "2026-11-22"}, "query": {"text": "서울시 인구 추이 최근 몇 년간 변화", "facts_resolved": {}}, "verdict": {"code": "info_needed", "label_ko": "추가 정보 필요", "label_en": "More information needed", "determinative": false, "note_ko": "판정은 확률적 검토 결과이며, 법적 확정 판단이 아닙니다."}, "answer": {"headline": "입력하신 내용으로는 해당 규정을 특정하지 못했습니다.", "guidance": ["품목명, HS 코드(가능하면 10자리), 수입 목적(판매/자가소비), 제조국을 함께 알려주시면 더 좁혀 볼 수 있습니다.", "입력에서 규정 신호를 찾지 못했습니다. 품목명·HS·목적을 보강해 주세요."]}, "findings": [], "regulation_tags": [], "missing_information": [], "missing_information_detail": [], "evidence": [], "data_provenance": {"policy": "원본 API 1:1 재전송 금지 · 다기관 결합·정규화 결과만 제공", "sources": [{"state": "corpus_only", "note": "실시간 소스 호출 없음(코퍼스·법령 근거만)"}], "checked_at": "2026-12-01T14:06:07+09:00"}
+{"tool": "assess_import_case", "ok": true, "res
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -45,8 +46,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"tool": "assess_import_case", "ok": true, "result": {"assessment_id": "asm_aa37ea9557b54b25", "schema_version": "0.1.3", "destination": "KR", "jurisdiction": "KR", "origin": null, "origin_source": null, "engine": {"name": "import-compliance", "version": "1.0.8", "corpus_verified_on": "2026-11-22"}, "query": {"text": "대기질 데이터를 공공데이터포털에서 받는 방법", "facts_resolved": {}}, "verdict": {"code": "info_needed", "label_ko": "추가 정보 필요", "label_en": "More information needed", "determinative": false, "note_ko": "판정은 확률적 검토 결과이며, 법적 확정 판단이 아닙니다."}, "answer": {"headline": "입력하신 내용으로는 해당 규정을 특정하지 못했습니다.", "guidance": ["품목명, HS 코드(가능하면 10자리), 수입 목적(판매/자가소비), 제조국을 함께 알려주시면 더 좁혀 볼 수 있습니다.", "입력에서 규정 신호를 찾지 못했습니다. 품목명·HS·목적을 보강해 주세요."]}, "findings": [], "regulation_tags": [], "missing_information": [], "missing_information_detail": [], "evidence": [], "data_provenance": {"policy": "원본 API 1:1 재전송 금지 · 다기관 결합·정규화 결과만 제공", "sources": [{"state": "corpus_only", "note": "실시간 소스 호출 없음(코퍼스·법령 근거만)"}], "checked_at": "2026-12-01T14:06:13+09:00"}
-{"tool": "get_legal_basis", "ok": true, "result": {"query": {"law": "대기환경보전법", "article": ""}, "match_count": 0, "basis": [], "note_ko": "인용문은 요지 발췌이며, 조문 전체는 원문 URL에서 확인해야 합니다. 출처 표시 없이 재배포할 수 없습니다.", "checked_at": "2026-12-01T14:06:14+09:00", "law_live": {"state": "live", "confirmed": [{"law_name": "대기환경보전법", "law_type": "법률", "ministry": "기후에너지환경부", "promulgated_on": "2025-11-11", "effective_from": "2026-11-12", "status": "현행", "law_id": "001773", "mst": "279785", "url": "https://www.law.go.kr/법령/%EB%8C%80%EA%B8%B0%ED%99%98%EA%B2%BD%EB%B3%B4%EC%A0%84%EB%B2%95", "source": "법제처 국가법령정보센터", "exact_match": true}], "errors": [], "attribution_ko": "출처: 법제처 국가법령정보센터", "note_ko": "시행일자는 법제처 현행 법령 기준입니다. 인용 시 '출처: 법제처 국가법령정보센터'를 빠짐없이 표시해야 하며, 출처를 다른 기관으로 바꾸어 표기할 수 없습니다."}, "schema_version": "0.1.3", "destination": "KR", "jurisdiction": "KR", "origin": null, "origin_source": null}}
+{"tool": "assess_import_case", "ok": true, "result": {"assessment_id": "asm_aa37ea9557b54b25", "schema_version": "0.1.3", "destination": "KR", "jurisdiction": "KR", "origin": null, "origin_source": null, "engine": {"name": "import-compliance", "version": "1.0.8", "corpus_verified_on": "2026-11-22"}, "query": {"text": "대기질 데이터를 공공데이터포털에서 받는 방법", "facts_resolved": {}}, "verdict": {"code": "info_needed", "label_ko": "추가 정보 필요", "label_en": "More information need
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -127,7 +128,8 @@
 ```
 {"tool": "get_service_meta", "ok": true, "result": {"service": "CLNS", "service_subtitle_en": "PRODUCT COMPLIANCE INTELLIGENCE · KOREA", "service_subtitle_ko": "복잡한 한국 수입 규제를 10초 만에 확인", ...
 "scope_limits_ko": ["품목분류(HS) 확정, 인증 대행, 통관 대리, 법률 자문을 수행하지 않습니다.", "공공데이터 원본을 그대로 중계하지 않고, 결합·정규화한 판정 결과만 제공합니다.", ...
-{"tool": "assess_import_case", "ok": true, "result": {"assessment_id": "asm_64ee5eb9a70949a9", ..., "query": {"text": "서울시 인구가 최근 몇 년간 어떻게 변했는지", "facts_resolved": {}}, "verdict": {"code": "info_needed", "label_ko": "추가 정보 필요", ...}, "answer": {"headline": "입력하신 내용으로는 해당 규정을 특정하지 못했습니다.", "guidance": ["품목명, HS 코드(가능하면 10자리), 수입 목적(판매/자가소비), 제조국을 함께 알려주시면 더 좁혀 볼 수 있습니다.", "입력에서 규정 신호를 찾지 못했습니다. 품목명·HS·목적을 보강해 주세요."]}, "findings": [], ..., "assessment_status": "UNKNOWN", "assessment_status_label_ko": "판단 불가", ...
+{"tool": "assess_import_case", "ok": true, "result": {"assessment_id": "asm_64ee5eb9a70949a9", ..., "query": {"text": "서울시 인구가 최근 몇 년간 어떻게 변했는지", "facts
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 (위 발췌는 줄 중간을 `...`으로 생략했다. 생략 외에는 원문 그대로다.)
 
@@ -153,7 +155,8 @@
 ```
 {"tool": "get_service_meta", "ok": true, "result": {"service": "CLNS", "service_subtitle_en": "PRODUCT COMPLIANCE INTELLIGENCE · KOREA", "service_subtitle_ko": "복잡한 한국 수입 규제를 10초 만에 확인", ...
 "scope_limits_ko": ["품목분류(HS) 확정, 인증 대행, 통관 대리, 법률 자문을 수행하지 않습니다.", "공공데이터 원본을 그대로 중계하지 않고, 결합·정규화한 판정 결과만 제공합니다.", ...
-{"tool": "assess_import_case", "ok": true, "result": {"assessment_id": "asm_5c753212e78748e3", ..., "query": {"text": "공공데이터포털에서 대기질 데이터를 어디서 받을 수 있는지", "facts_resolved": {}}, "verdict": {"code": "info_needed", "label_ko": "추가 정보 필요", ...}, "answer": {"headline": "입력하신 내용으로는 해당 규정을 특정하지 못했습니다.", "guidance": ["품목명, HS 코드(가능하면 10자리), 수입 목적(판매/자가소비), 제조국을 함께 알려주시면 더 좁혀 볼 수 있습니다.", "입력에서 규정 신호를 찾지 못했습니다. 품목명·HS·목적을 보강해 주세요."]}, "findings": [], ..., "assessment_status": "UNKNOWN", "assessment_status_label_ko": "판단 불가", ...
+{"tool": "assess_import_case", "ok": true, "result": {"assessment_id": "asm_5c753212e78748e3", ..., "query": {"text": "공공데이터포털에서 대기질 데이터를 어디서 받을 수 있는지",
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 (위 발췌는 줄 중간을 `...`으로 생략했다. 생략 외에는 원문 그대로다.)
 

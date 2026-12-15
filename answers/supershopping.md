@@ -41,11 +41,8 @@
 
 "product_id":"29cm:itemno:2117551","title":"[BEST] Membagi pants _16 Colors","min_price":75000,"reason":"'BEST' 라벨이 붙은 16가지 컬러의 팬츠로, 현재 플랫폼 내에서 많은 선택을 받는 인기 의류입니다."
 
-"product_id":"29cm:itemno:2588863","title":"[BEST] Diagonal jogger pants (Unisex)_19 Colors","min_price":105000,"reason":"베스트 상품으로 선정된 남녀공용 조거 팬츠로 높은 수요와 트렌디한 스타일을 보유하고 있습니다."
-
-"product_id":"29cm:itemno:3918052","title":"[유영PICK]Airy Band String Shirt Jacket","min_price":118000,"reason":"'유영PICK' 인플루언서 추천 상품으로 최신 트렌드를 반영하여 화제성과 인기를 얻고 있습니다."
-
-"product_id":"zigzag:product:155800454","title":"[당일 출고] 져니 빅 숄더백 (9COLORS)","min_price":25370,"reason":"지그재그 내에서 당일 출고되는 트렌디한 빅 숄더백으로 2030 여성층에게 인기 있는 가방입니다."
+"product_id":"29cm:itemno:2588863","title":"[BEST] Diagonal jogger pants (Unisex)_19 Colors","min_price":105000,"reason":"베스트 상품으로 선정된 남
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -120,9 +117,8 @@
 ```
 {"product_id":"29cm:itemno:3251921","title":"[재구매 1위] 무압박 팬티 라라쇼츠 - 4Colors","min_price":11900,"reason":"상품명에 '재구매 1위'가 명시되어 있어 높은 고객 만족도와 인기도를 입증하는 대표적인 인기 상품입니다."}
 {"product_id":"29cm:itemno:3196511","title":"[BEST][홀가먼트] 데일리 2.0 팬티","min_price":10000,"reason":"상품명에 'BEST' 태그가 포함되어 있어 높은 판매량과 인기를 자랑하는 베스트셀러 상품입니다."}
-{"product_id":"29cm:itemno:3664964","title":"[7차 재입고][925 Silver] Grain Earrings (Silver)","min_price":32000,"reason":"'7차 재입고' 표기를 통해 지속적이고 높은 수요를 입증하는 베스트 인기도 상품입니다."}
-{"product_id":"29cm:itemno:3015048","title":"[14KGF][BEST] 볼드 물방울 원터치귀걸이_3color","min_price":25900,"reason":"상품명에 'BEST' 태그가 명시되어 있어 사용자 인기 상품 검색 요구에 적합합니다."}
-{"product_id":"29cm:itemno:3015061","title":"[14KGF][BEST] 미니 볼드 물방울 원터치 귀걸이_3color","min_price":25900,"reason":"상품명에 'BEST' 태그가 붙은 검증된 인기 악세서리 상품입니다."}
+{"product_id":"29cm:itemno:3664964","title":"[7차 재입고][925 Silver] Grain Earrings (Silver)","min_price":32000,"reason":"'7차 재입고' 표기를 통해 지속적이고 높은
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -154,7 +150,7 @@
 {"product_id":"29cm:itemno:3944007","title":"[예약발송] WOMAN 드레이프 셔링 저지 블라우스 [CHARCOAL] / GF2LTS527","min_price":44000}
 {"product_id":"29cm:itemno:4020207","title":"[7.15 예약발송] 니즈 드레이핑 슬리브 니트 블루그레이","min_price":51300}
 {"product_id":"29cm:itemno:3993414","title":"[29EDITION] [7/14 예약발송] Near Flat Dote Bag _ Black","min_price":61200}
-{"product_id":"29cm:itemno:3956881","title":"[7th 7/22 예약배송] 까로뜨 니트 스커트 - 블랙","min_price":74100}
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -189,8 +185,8 @@
 ```
 {"product_id":"musinsa:goodsno:2678989","title":"FUSION RING","brand":"FUSION","min_price":27300,"key_specs":{"종류":"반지"},"rating":4.9,"review_count":2307},
 {"product_id":"musinsa:goodsno:4641082","title":"크링클 페들러 백 [블랙]","brand":"크링클","min_price":15900,"key_specs":{"색상":"블랙","타입":"페들러 백"},"rating":4.9,"review_count":241},
-{"product_id":"musinsa:goodsno:6120456","title":"TCM 3-way mini flap bag (black)","brand":"TCM","min_price":75600,"key_specs":{"색상":"블랙","타입":"플랩백","크기":"미니"},"rating":5.0,"review_count":5},
-{"product_id":"musinsa:goodsno:6661240","title":"[SET] 쿨링 셔츠 세트","brand":"SET","min_price":39900,"rating":5.0,"review_count":1}
+{"product_id":"musinsa:goodsno:6120456","title":"TCM 3-way mini flap bag (black)","brand":"TCM","min_price":75600,"key_specs":{"색상":"블랙","타
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

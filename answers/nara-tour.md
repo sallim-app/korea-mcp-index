@@ -95,8 +95,8 @@
   "kakao_consult_url": "https://pf.kakao.com/_wxgxcmC/chat",
 ---
   "url": "https://pf.kakao.com/_wxgxcmC/chat?utm_source=mcp&utm_medium=agent",
-  "first_message_template": "[단체 견적 요청]\n단체 유형: (회사/동호회/공무원/기타)\n인원: ( )명\n목적지: (예: 베트남/태국/필리핀/기타)\n희망 출발일: ( )\n기간: (예: 3박4일)\n출발 지역: (수원/용인/기타)\n요청사항: (예: 자유시간/골프/세미나/팀빌딩 등)\n연락처: (이름 / 전화번호)",
-  "note": "Clicking opens KakaoTalk 1:1 chat. Paste the template and fill in the blanks before sending."
+  "first_messag
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

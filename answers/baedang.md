@@ -191,7 +191,8 @@ historyQuality {'status': 'GOOD', 'source': 'Yahoo Finance chart API', 'asOfDate
 상세 응답의 최상위·하위 필드 이름(get_security_detail, 발췌):
 
 ```
-"1Y": "3Y": "5Y": "10Y": "MAX": "adjustedPrice": "amount": "asOfDate": "cagr": "cashDividendReturn": "change": "completedYears": "coverageStart": "cumulativeDividend": "date": "definition": "displayedEventCount": "dividendAmount": "dividendEvents": "dividendHistory": "dps": "endDate": "eventCount": "exDate": "historyQuality": "latestEventAgeDays": "latestEventDate": "market": "missingPaymentDateCount": "paymentDate": "periods": "points": "price": "priceReturn": "source": "specialDividendAmount": "specialEventCount": "startDate": "status": "ticker": "totalReturn": "type": "url": "year": "yield": "years":
+"1Y": "3Y": "5Y": "10Y": "MAX": "adjustedPrice": "amount": "asOfDate": "cagr": "cashDividendReturn": "change": "completedYears": "coverageStart": "cumulativeDividend": "date": "definition": "displayedEventCount": "dividendAmount": "dividendEvents": "dividendHistory": "dps": "endDate": "eventCount": "exDate": "historyQuality": "latestEventAgeDays": "latestEventDate": "market": "missingPaymentDateCount": "paymentDate": "periods": "points": "price": "priceReturn
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -242,20 +243,8 @@ historyQuality {'status': 'GOOD', 'source': 'Yahoo Finance chart API', 'asOfDate
     "priceDate": "2026-11-27",
     "assetSize": 50336186236928,
     "name": "삼성물산",
-    "priceDate": "2026-11-27",
-    "assetSize": 42381508345856,
-    "name": "삼성생명",
-    "priceDate": "2026-11-27",
-    "assetSize": 42289862803456,
-    "name": "기아",
-    "priceDate": "2026-11-27",
-    "assetSize": 36805726437376,
-    "name": "삼성SDI",
-    "priceDate": "2026-11-27",
-    "assetSize": 35608869208064,
-    "name": "한화에어로스페이스",
-    "priceDate": "2026-11-27",
-    "assetSize": 33958463012864,
+    "priceDat
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -301,12 +290,7 @@ keys: ['url', 'ticker', 'market', 'dividendHistory', 'dividendEvents', 'historyQ
  "totalReturn": {
   "asOfDate": "2026-11-19",
   "source": "Yahoo Finance monthly close + adjusted close + dividend events",
-  "definition": "gross total return adds cash distributions to price change without reinvestment; before tax and fees; special distributions are included and disclosed separately",
-   "1Y": {
-    "startDate": "2025-11-30",
-    "endDate": "2026-11-19",
-    "totalReturn": 64.23,
-    "cagr": 66.84,
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

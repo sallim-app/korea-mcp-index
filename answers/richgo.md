@@ -55,21 +55,8 @@
  "sub_regions_by_price": [
   {
    "name": "압구정동",
-   "bjd_code": "1168011000",
-   "price_per_pyeong_manwon": 15193.4,
-   "year_change_pct": -10.4,
-   "danji_count": 21
-  },
-  {
-   "name": "대치동",
-   "bjd_code": "1168010600",
-   "price_per_pyeong_manwon": 9980.2,
-   "year_change_pct": -8.2,
-   "danji_count": 41
-  },
-(… 이하 생략: 하위 지역 나머지 11개)
- ],
- "note": "리치고 아파트 평당 시세(만원, 리치고 추정)와 지역 상세 페이지의 지표입니다. 하위 지역은 평당 시세 높은 순.",
+   "
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -119,16 +106,8 @@
    "appraised_price_manwon": 29200,
    "appraised_price": "2억 9,200만",
    "lowest_price_manwon": 18688,
-   "lowest_price": "1억 8,688만",
-   "lowest_to_appraised_pct": 64,
-   "failed_count": 2,
-   "bidding_date": "2026-12-01",
-   "building_area_m2": 30.03,
-   "land_area_m2": 11.74,
-   "url": "https://m.richgo.ai/auctionMobile/C01HLFKL"
-  },
-(… 이하 생략: 같은 10건 중 나머지 9건 — 유찰 0~2회)
- "note": "진행 중 물건을 매각기일 가까운 순으로. 금액 단위 만원(감정가·최저매각가). 매각기일이 지난 항목은 결과 반영 전이라 뺐습니다.",
+   "lowest_pri
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -191,11 +170,8 @@
  "listings_change_pct": 3.1,
  "name": "압구정동",
  "price_per_pyeong_manwon": 15193.4,
- "year_change_pct": -10.4,
- "name": "대치동",
- "price_per_pyeong_manwon": 9980.2,
- "year_change_pct": -8.2,
- "note": "리치고 아파트 평당 시세(만원, 리치고 추정)와 지역 상세 페이지의 지표입니다. 하위 지역은 평당 시세 높은 순.",
+ "year_change_pct
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -249,19 +225,8 @@
  "bidding_date": "2026-12-09",
  "building_area_m2": 94.76,
  "auction_id": "C03NDQOM",
- "case_number": "2025타경102969",
- "court": "서울중앙지방법원",
- "address": "서울특별시 강남구 역삼동 681-26 역삼동하나빌  6층602호",
- "item_type": "아파트",
- "appraised_price_manwon": 45200,
- "appraised_price": "4억 5,200만",
- "lowest_price_manwon": 14811,
- "lowest_price": "1억 4,811만",
- "lowest_to_appraised_pct": 32.8,
- "failed_count": 5,
- "bidding_date": "2026-12-10",
- "building_area_m2": 28.44,
- "note": "진행 중 물건을 매각기일 가까운 순으로. 금액 단위 만원(감정가·최저매각가). 매각기일이 지난 항목은 결과 반영 전이라 뺐습니다.",
+ "case_numbe
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -315,15 +280,8 @@
  "listings": 12143,
  "listings_change_pct": 3.1,
    "name": "압구정동",
-   "price_per_pyeong_manwon": 15193.4,
-   "year_change_pct": -10.4,
-   "name": "대치동",
-   "price_per_pyeong_manwon": 9980.2,
-   "year_change_pct": -8.2,
-   "name": "율현동",
-   "price_per_pyeong_manwon": 5267.5,
-   "year_change_pct": 15.4,
- "note": "리치고 아파트 평당 시세(만원, 리치고 추정)와 지역 상세 페이지의 지표입니다. 하위 지역은 평당 시세 높은 순.",
+   "price_per_pyeong_manw
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -373,26 +331,8 @@
    "lowest_price": "2,362만",
    "lowest_to_appraised_pct": 8.6,
    "failed_count": 11,
-   "bidding_date": "2026-12-08",
-   "case_number": "2025타경104508",
-   "court": "서울중앙지방법원",
-   "address": "서울특별시 강남구 역삼동 735-15  6층612호",
-   "item_type": "상가,오피스텔,근린",
-   "appraised_price_manwon": 21600,
-   "lowest_price_manwon": 11059,
-   "lowest_to_appraised_pct": 51.2,
-   "failed_count": 3,
-   "bidding_date": "2026-12-02",
-   "case_number": "2025타경104525",
-   "address": "서울특별시 강남구 역삼동 823-33 강남루덴스오피스텔  6층605호",
-   "failed_count": 3,
-   "case_number": "2025타경2058",
-   "address": "서울특별시 강남구 청담동 132-16 엘프론트청담  지하2층비213호",
-   "failed_count": 3,
-   "case_number": "2025타경104315",
-   "address": "서울특별시 강남구 논현동 247-1 아나하  5층502호",
-   "failed_count": 2,
- "note": "진행 중 물건을 매각기일 가까운 순으로. 금액 단위 만원(감정가·최저매각가). 매각기일이 지난 항목은 결과 반영 전이라 뺐습니다.",
+   "bidding_date
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

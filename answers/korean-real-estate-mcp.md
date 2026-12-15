@@ -35,7 +35,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-"resolved_sigungu":"서울특별시 강남구","type":"apartment","trade_type":"sale","period":"2025-12~2026-11","count":2208,"price_avg":2852695707,"price_min":100000000,"price_max":21800000000,"returned":100,"transactions":[{"date":"2026-10-30","price":1160000000,"area_m2":59.97,"complex":"강남한양수자인(4단지)","dong":"자곡동"},{"date":"2026-10-30","price":3045000000,"area_m2":76.79,"complex":"은마","dong":"대치동"},{"date":"2026-10-29","price":2500000000,"area_m2":84.97,"complex":"삼성","dong":"수서동"},{"date":"2026-10-28","price":5100000000,"area_m2":136.68,"complex":"선경1차(1동-7동)","dong":"대치동"},{"date":"2026-10-27","price":3190000000,"area_m2":76.79,"complex":"은마","dong":"대치동"},{"date":"2026-10-24","price":6900000000,"area_m2":152.39,"complex":"신현대9차","dong":"압구정동"},{"date":"2026-10-21","price":3150000000,"area_m2":76.79,"complex":"은마","dong":"대치동"},{"date":"2026-10-21","price":9200000000,"area_m2":182.95,"complex":"신현대12차","dong":"압구정동"},"source":"MOLIT via data.go.kr (국토교통부 실거래가 공개시스템)"
+"resolved_sigungu":"서울특별시 강남구","type":"apartment","trade_type":"sale","period":"2025-12~2026-11","count":2208,"price_avg":2852695707,"price_min":100000000,"price_max":21800000000,"returned":100,"transactions":[{"date":"2026-10-30","price":1160000000,"area_m2":59.97,"complex":"강남한양수자인(4단지)","dong":"자곡동"},{"date":"2026-10-30","price":3045000000,"area_m2":76.79,"complex":"은마","dong":"대치동"},{"date":"2026-10-29","price":2500000000,"area_m2":84.97,"complex":"삼성","d
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -100,9 +101,8 @@
 최근 거래 사례들:
 {"date":"2026-10-30","price":3045000000,"area_m2":76.79,"complex":"은마","dong":"대치동"}
 {"date":"2026-10-30","price":1160000000,"area_m2":59.97,"complex":"강남한양수자인(4단지)","dong":"자곡동"}
-{"date":"2026-10-21","price":9200000000,"area_m2":182.95,"complex":"신현대12차","dong":"압구정동"}
-{"date":"2026-10-19","price":9200000000,"area_m2":183.41,"complex":"신현대11차","dong":"압구정동"}
-{"date":"2026-10-23","price":3550000000,"area_m2":84.5978,"complex":"개포자이프레지던스","dong":"개포동"}
+{"date":"2026-10-21","price":9200000000,"area_m2":182.95,"complex":"신현대
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -174,12 +174,8 @@
   "returned": 100,
   "transactions": [
     {"date": "2026-10-30", "price": 1160000000, "area_m2": 59.97, "floor": 7, "complex": "강남한양수자인(4단지)", "dong": "자곡동"},
-    {"date": "2026-10-30", "price": 3045000000, "area_m2": 76.79, "floor": 1, "complex": "은마", "dong": "대치동"},
-    {"date": "2026-10-29", "price": 2500000000, "area_m2": 84.97, "floor": 5, "complex": "삼성", "dong": "수서동"},
-    {"date": "2026-10-29", "price": 1430000000, "area_m2": 74.758, "floor": 3, "complex": "우민", "dong": "논현동"}
-  ],
-  "source": "MOLIT via data.go.kr (국토교통부 실거래가 공개시스템)"
-}
+    {"date": "2026-10-30",
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

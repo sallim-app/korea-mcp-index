@@ -28,7 +28,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error": "opendart API key required", "message": "DART 오픈API 키가 필요해요. 금융감독원이 무료로 발급해 주고, 신청하면 바로 받을 수 있어요.", "how_to": "① https://opendart.fss.or.kr 에서 인증키를 신청하세요(무료·즉시 발급) ② 커넥터 설정의 서버 주소 끝에 키를 붙여 다시 추가하세요 — https://open-proxy-mcp.fly.dev/mcp?opendart=<발급받은 키>", "why": "키는 사용자마다 따로 쓰입니다. 그래야 한 사람의 조회가 다른 사람의 한도에 영향을 주지 않아요.", "for_assistant": "This connector URL has no DART key, so no tool ran. Tell the user, in their language, to fix the connector's server URL as above. Do not retry, do not suggest reconnecting or logging in, and do not answer from memory."}
+{"error": "opendart API key required", "message": "DART 오픈API 키가 필요해요. 금융감독원이 무료로 발급해 주고, 신청하면 바로 받을 수 있어요.", "how_to": "① https://opendart.fss.or.kr 에서 인증키를 신청하세요(무료·즉시 발급) ② 커넥터 설정의 서버 주소 끝에 키를 붙여 다시 추가하세요 — https://open-proxy-mcp.fly.dev/mcp?opendart=<발급받은 키>", "why": "키는 사용자마다 따로 쓰입니다. 그래야 한 사람의 조회가 다른 사람의 한도에 영향을 주지 않아요.", "for_assistant": "This connector URL has no DART key, so no tool ran. Tell the user, in their language, to fix the connector's server
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -53,5 +54,6 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error": "opendart API key required", "message": "DART 오픈API 키가 필요해요. 금융감독원이 무료로 발급해 주고, 신청하면 바로 받을 수 있어요.", "how_to": "① https://opendart.fss.or.kr 에서 인증키를 신청하세요(무료·즉시 발급) ② 커넥터 설정의 서버 주소 끝에 키를 붙여 다시 추가하세요 — https://open-proxy-mcp.fly.dev/mcp?opendart=<발급받은 키>", "why": "키는 사용자마다 따로 쓰입니다. 그래야 한 사람의 조회가 다른 사람의 한도에 영향을 주지 않아요.", "for_assistant": "This connector URL has no DART key, so no tool ran. Tell the user, in their language, to fix the connector's server URL as above. Do not retry, do not suggest reconnecting or logging in, and do not answer from memory."}
+{"error": "opendart API key required", "message": "DART 오픈API 키가 필요해요. 금융감독원이 무료로 발급해 주고, 신청하면 바로 받을 수 있어요.", "how_to": "① https://opendart.fss.or.kr 에서 인증키를 신청하세요(무료·즉시 발급) ② 커넥터 설정의 서버 주소 끝에 키를 붙여 다시 추가하세요 — https://open-proxy-mcp.fly.dev/mcp?opendart=<발급받은 키>", "why": "키는 사용자마다 따로 쓰입니다. 그래야 한 사람의 조회가 다른 사람의 한도에 영향을 주지 않아요.", "for_assistant": "This connector URL has no DART key, so no tool ran. Tell the user, in their language, to fix the connector's server
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

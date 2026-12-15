@@ -32,9 +32,8 @@
 
 ```
 {"t":1775520000000,"date":"20260407","title":"삼성전자 1분기 영업익 57.2조, 역대 최대","summary":"잠정 매출 133조, 영업이익 57.2조. 시장 예상(40~50조) 크게 상회.","source":"edaily.co.kr","url":"https://www.edaily.co.kr/News/Read?newsId=02361606645413824&mediaCodeNo=257","kind":"curated"},
-{"t":1783382400000,"date":"20260707","title":"삼성전자 2분기 영업익 89.4조","summary":"잠정 매출 171조, 영업이익 89.4조. 3분기 연속 최대.","source":"ytn.co.kr","url":"https://www.ytn.co.kr/_ln/0102_202607071439476043","kind":"curated"},
-{"t":1791417600000,"date":"20261008","title":"삼성전자 영업익 107조, 주가는 하락","summary":"3분기 잠정 영업이익 107.4조로 국내 첫 분기 100조. 이후 실망 매물에 10/20까지 약 19% 하락.","source":"ytn.co.kr","url":"https://www.ytn.co.kr/_ln/0102_202610080945200200","kind":"curated"},
-{"asset":"SMSN","name":"삼성전자","session":"regular","mode":"live","krx":{"price":194800,"prevClose":187800,"changePct":3.73,"high":198700,"low":189200,"open":192300,"tradeValue":0,"source":"toss"}
+{"t":1783382400000,"date":"20260707","title":"삼성전자 2분기 영업익 89.4조","summary":"잠정 매출 171조, 영업이익 89.4조. 3분기 연속 최대.","source":"ytn.co.kr","url":"https://www.ytn.co.kr/_ln/0102_202607071439476043","kind":"curate
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -56,8 +55,8 @@
 ```
 [{"asset":"SMSN","name":"삼성전자","session":"regular","mode":"live","krx":{"price":194800,"prevClose":187800,"changePct":3.73,"high":198700,"low":189200,"open":192300,"tradeValue":0,"source":"toss"},
 {"asset":"SKHX","name":"SK하이닉스","session":"regular","mode":"live","krx":{"price":1294000,"prevClose":1201000,"changePct":7.74,"high":1329000,"low":1236000,"open":1237000,"tradeValue":0,"source":"toss"},
-{"asset":"HYUNDAI","name":"현대차","session":"regular","mode":"live","krx":{"price":279000,"prevClose":282000,"changePct":-1.06,"high":284500,"low":277000,"open":281500,"tradeValue":0,"source":"toss"},
-{"asset":"SKHY","name":"SK하이닉스 ADR","session":"regular","mode":"live","krx":{"price":129400,"prevClose":120100,"changePct":7.74,"high":132900,"low":123600,"open":123700,"tradeValue":0,"source":"toss"},
+{"asset":"HYUNDAI","name":"현대차","session":"regular","mode":"liv
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -91,8 +90,8 @@
 
 ```
 {"t":1775520000000,"date":"20260407","title":"삼성전자 1분기 영업익 57.2조, 역대 최대","summary":"잠정 매출 133조, 영업이익 57.2조. 시장 예상(40~50조) 크게 상회.","source":"edaily.co.kr","url":"https://www.edaily.co.kr/News/Read?newsId=02361606645413824&mediaCodeNo=257","kind":"curated"}
-{"t":1783382400000,"date":"20260707","title":"삼성전자 2분기 영업익 89.4조","summary":"잠정 매출 171조, 영업이익 89.4조. 3분기 연속 최대.","source":"ytn.co.kr","url":"https://www.ytn.co.kr/_ln/0102_202607071439476043","kind":"curated"}
-{"t":1791417600000,"date":"20261008","title":"삼성전자 영업익 107조, 주가는 하락","summary":"3분기 잠정 영업이익 107.4조로 국내 첫 분기 100조. 이후 실망 매물에 10/20까지 약 19% 하락.","source":"ytn.co.kr","url":"https://www.ytn.co.kr/_ln/0102_202610080945200200","kind":"curated"}
+{"t":1783382400000,"date":"20260707","title":"삼성전자 2분기 영업익 89.4조","summary":"잠정 매출 171조, 영업이익 89.4조. 3분기 연속 최대.","source":"ytn.co.kr","url":"https://www.ytn.co.kr/_ln/0102_202607071439476043","kind":"curated
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -122,8 +121,8 @@
 ```
 [{"asset":"SMSN","name":"삼성전자","session":"regular","mode":"live","krx":{"price":194000,"prevClose":187800,"changePct":3.3,"high":198700,"low":189200,"open":192300,"tradeValue":0,"source":"toss"},
 {"asset":"SKHX","name":"SK하이닉스","session":"regular","mode":"live","krx":{"price":1290000,"prevClose":1201000,"changePct":7.41,"high":1329000,"low":1236000,"open":1237000,"tradeValue":0,"source":"toss"},
-{"asset":"HYUNDAI","name":"현대차","session":"regular","mode":"live","krx":{"price":279000,"prevClose":282000,"changePct":-1.06,"high":284500,"low":277000,"open":281500,"tradeValue":0,"source":"toss"},
-{"asset":"SKHY","name":"SK하이닉스 ADR","session":"regular","mode":"live","krx":{"price":129000,"prevClose":120100,"changePct":7.41,"high":132900,"low":123600,"open":123700,"tradeValue":0,"source":"toss"},
+{"asset":"HYUNDAI","name":"현대차","session":"regular","mode":"live
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -154,8 +153,8 @@
 
 ```
 {"t":1775520000000,"date":"20260407","title":"삼성전자 1분기 영업익 57.2조, 역대 최대","summary":"잠정 매출 133조, 영업이익 57.2조. 시장 예상(40~50조) 크게 상회.","source":"edaily.co.kr","url":"https://www.edaily.co.kr/News/Read?newsId=02361606645413824&mediaCodeNo=257","kind":"curated"}
-{"t":1783382400000,"date":"20260707","title":"삼성전자 2분기 영업익 89.4조","summary":"잠정 매출 171조, 영업이익 89.4조. 3분기 연속 최대.","source":"ytn.co.kr","url":"https://www.ytn.co.kr/_ln/0102_202607071439476043","kind":"curated"}
-{"t":1791417600000,"date":"20261008","title":"삼성전자 영업익 107조, 주가는 하락","summary":"3분기 잠정 영업이익 107.4조로 국내 첫 분기 100조. 이후 실망 매물에 10/20까지 약 19% 하락.","source":"ytn.co.kr","url":"https://www.ytn.co.kr/_ln/0102_202610080945200200","kind":"curated"}
+{"t":1783382400000,"date":"20260707","title":"삼성전자 2분기 영업익 89.4조","summary":"잠정 매출 171조, 영업이익 89.4조. 3분기 연속 최대.","source":"ytn.co.kr","url":"https://www.ytn.co.kr/_ln/0102_202607071439476043","kind":"curated
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -185,9 +184,8 @@
 
 ```
 [{"asset":"SMSN","name":"삼성전자","session":"regular","mode":"live","krx":{"price":194200,"prevClose":187800,"changePct":3.41,"high":198700,"low":189200,"open":192300,"tradeValue":0,"source":"toss"},"perp":{"coin":"xyz:SMSN","mid":146.57,"mark":146.55,"oracle":146.56,"changePct":3.3639,"fundingHourly":-0.000004049,"openInterest":174398.138,"volume24hUsd":50147721,"maxLeverage":10},
-{"asset":"SKHX","name":"SK하이닉스","session":"regular","mode":"live","krx":{"price":1291000,"prevClose":1201000,"changePct":7.49,"high":1329000,"low":1236000,"open":1237000,"tradeValue":0,"source":"toss"},
-{"asset":"HYUNDAI","name":"현대차","session":"regular","mode":"live","krx":{"price":279000,"prevClose":282000,"changePct":-1.06,"high":284500,"low":277000,"open":281500,"tradeValue":0,"source":"toss"},
-{"asset":"SKHY","name":"SK하이닉스 ADR","session":"regular","mode":"live","krx":{"price":129100,"prevClose":120100,"changePct":7.49,"high":132900,"low":123600,"open":123700,"tradeValue":0,"source":"toss"},
+{"asset":"SKHX","name":"SK하이닉스","session":"regular","mode":"live","krx":{"price":
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

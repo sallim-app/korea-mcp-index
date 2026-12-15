@@ -30,7 +30,8 @@
 
 ```
 {"case_id": "B000210_2026타경101212_1", "case_no": "2026타경101212", "court": "서울중앙지방법원", "address": "서울특별시 강남구 대치동 650 5층501호", "usage": "아파트", "appraisal_won": 3563000000, "min_bid_won": 3563000000, "failed_bids_this_cycle": 0, "sale_date": "20261202", "url": "https://www.pagong.net/court/B000210_2026-tg-101212_1?utm_source=mcp", "expected_yield": null, "market_ratio": null, "assumption": null, "share_sale": null}
-{"case_id": "B000210_2026타경48_1", "case_no": "2026타경48", "court": "서울중앙지방법원", "address": "서울특별시 강남구 세곡동 533 세곡푸르지오 203동 9층901호", "usage": "아파트", "appraisal_won": 1900000000, "min_bid_won": 1900000000, "failed_bids_this_cycle": 0, "sale_date": "20261202", "url": "https://www.pagong.net/court/B000210_2026-tg-48_1?utm_source=mcp", "expected_yield": null, "market_ratio": null, "assumption": null, "share_sale": null}
+{"case_id": "B000210_2026타경48_1", "case_no": "2
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 (출력 발췌는 응답 전체 JSON 중 아파트 두 건만 옮긴 것이며, 실거래 필드는 응답에 없었음)
@@ -63,8 +64,8 @@
 
 ```
 {"error": "invalid_input", "message": "sort 값이 허용 목록에 없습니다.", "field": "sort", "allowed": ["deadline", "expected_yield", "price"]}
-{"case_id": "B000212_2023타경126956_1", "case_no": "2023타경126956", "court": "서울남부지방법원", "address": "서울특별시 강서구 송정로 53 제101동 제4층 제404호 (공항동, 발쿠치네하우스)", "usage": "아파트", "appraisal_won": 159000000, "min_bid_won": 1833000, "failed_bids_this_cycle": 20, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2023-tg-126956_1?utm_source=mcp", "expected_yield": {"expected_yield_pct": null, "not_applicable_reason": null, "rent_sample_n": null, "rent_comparison_tier": null}, "market_ratio": null, "assumption": {"status": "assumed_deposit", "assumed_deposit_won": 135000000, "assumed_deposit_floor_won": 135000000, "extra_reasons": []}, "share_sale": false}
-{"case_id": "B000212_2024타경147684_1", "case_no": "2024타경147684", "court": "서울남부지방법원", "address": "서울특별시 양천구 목동동로 401 제19층 제1908호 (목동, 부영그린타운2차)", "usage": "아파트", "appraisal_won": 1940000000, "min_bid_won": 1940000000, "failed_bids_this_cycle": 0, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2024-tg-147684_1?utm_source=mcp", "expected_yield": null, "market_ratio": null, "assumption": null, "share_sale": null}
+{"case_id": "B000212_2023타경126956_1", "case_no": "2023타경126956", "court": "서울남부지방법원", "address": "서울특별시 강서구 송정로 53 제101동 제4층 제404호 (공항동, 발쿠치네하우스)", "usage": "아파트", "appraisal_won": 159000000, "min_bid_won": 1833000, "failed_bids_this_cycle": 20, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2023-tg-126956_1
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 (세 번째 호출의 limit 30 요청은 응답 limit이 10으로 나와 같은 10건만 왔음. 세 번째 응답의 items는 두 번째와 동일함.)
@@ -94,8 +95,8 @@
 
 ```
 {"items": [], "count": 0, "limit": 10, "sort": "deadline", "note": "계산값(예상 수익률·시세 대비·인수 여부)은 상위 3건만 채웁니다. 나머지는 url에서 확인하세요. 판정·추천이 아닌 사실 수치입니다."}
-{"case_id": "B000210_2025타경104525_1", "case_no": "2025타경104525", "court": "서울중앙지방법원", "address": "서울특별시 강남구 역삼동 823-33 강남루덴스오피스텔 6층605호", "usage": "오피스텔", "appraisal_won": 489000000, "min_bid_won": 312960000, "failed_bids_this_cycle": 3, "sale_date": "20261202", "url": "https://www.pagong.net/court/B000210_2025-tg-104525_1?utm_source=mcp", "expected_yield": {"expected_yield_pct": 6.71, "not_applicable_reason": null, "rent_sample_n": 7, "rent_comparison_tier": "같은단지·같은평형·유사연식"}, "market_ratio": {"ratio_pct": 67.3, "comparison_tier": "같은단지·같은평형", "sample_n": 3}, "assumption": {"status": "none_confirmed", "assumed_deposit_won": null, "assumed_deposit_floor_won": null, "extra_reasons": []}, "share_sale": false}
-{"items": [...강남구 10건...], "count": 10, "limit": 10, "sort": "deadline", "note": "계산값(예상 수익률·시세 대비·인수 여부)은 상위 3건만 채웁니다. 나머지는 url에서 확인하세요. 판정·추천이 아닌 사실 수치입니다."}
+{"case_id": "B000210_2025타경104525_1", "case_no": "2025타경104525", "court": "서울중앙지방법원", "address": "서울특별시 강남구 역삼동 823-33 강남루덴스오피스텔 6층605호", "usage": "오피스텔", "appraisal_won": 489000000, "min_bid_won": 312960000, "failed_bids_this_cycle": 3, "sale_date": "20261202", "url": "https://www.pagong.net/court/B000210_2025-tg-1
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -122,9 +123,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"case_id": "B000212_2023타경126956_1", "case_no": "2023타경126956", "court": "서울남부지방법원", "address": "서울특별시 강서구 송정로 53 제101동 제4층 제404호 (공항동, 발쿠치네하우스)", "usage": "아파트", "appraisal_won": 159000000, "min_bid_won": 1833000, "failed_bids_this_cycle": 20, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2023-tg-126956_1?utm_source=mcp", "found": true, "expected_yield": {"expected_yield_pct": null, "not_applicable_reason": null, "rent_sample_n": null, "rent_comparison_tier": null}, "market_ratio": null, "real_cost_won": 136833000, "assumption": {"status": "assumed_deposit", "assumed_deposit_won": 135000000, "assumed_deposit_floor_won": 135000000, "extra_reasons": []}, "share_sale": false, "details_at_url": "매각물건명세서 원문·임차인 상세·사진·권리 근거는 url에서 확인하세요."}
-{"case_id": "B000212_2024타경147684_1", "case_no": "2024타경147684", "court": "서울남부지방법원", "address": "서울특별시 양천구 목동동로 401 제19층 제1908호 (목동, 부영그린타운2차)", "usage": "아파트", "appraisal_won": 1940000000, "min_bid_won": 1940000000, "failed_bids_this_cycle": 0, "sale_date": "20261201"}
-{"items": [...10건, 아파트 외 용도 다수 포함...], "count": 10, "limit": 10, "sort": "deadline"}
+{"case_id": "B000212_2023타경126956_1", "case_no": "2023타경126956", "court": "서울남부지방법원", "address": "서울특별시 강서구 송정로 53 제101동 제4층 제404호 (공항동, 발쿠치네하우스)", "usage": "아파트", "appraisal_won": 159000000, "min_bid_won": 1833000, "failed_bids_this_cycle": 20, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2023-tg-126956_1?utm_source=mcp", "found": true, "expected_yield": {"expected_yield_pct": null, "not_applicable_reason": null, "rent_sample_n": nul
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -160,7 +160,8 @@
 
 ```
 {"found": true, "metric": "시세 대비", "definition": "실부담 ÷ 비교군 거래가 중간값(주거는 총액, 토지는 ㎡당 단가끼리 비교). 비교군 층위(같은 지번·같은 단지·같은 동·반경 등)를 함께 표기하고, 표본 3건 미만이거나 동네·반경 비교군 중간값이 감정가의 2.5배를 넘으면(이질 표본) 표시하지 않습니다. 지분 매각은 전체 면적 거래와 비교할 수 없어 산출하지 않습니다. 최저가가 유찰로 내려가면 조회 시점 최저가로 다시 계산합니다.", "source": "https://www.pagong.net/llms.txt"}
-{"items": [{"case_id": "B000210_2025타경101212_1", "case_no": "2026타경101212", "court": "서울중앙지방법원", "address": "서울특별시 강남구 대치동 650 5층501호", "usage": "아파트", "appraisal_won": 3563000000, "min_bid_won": 3563000000, "failed_bids_this_cycle": 0, "sale_date": "20261202", "url": "https://www.pagong.net/court/B000210_2026-tg-101212_1?utm_source=mcp", "expected_yield": null, "market_ratio": null, "assumption": null, "share_sale": null}, {"case_id": "B000210_2026타경48_1", "case_no": "2026타경48", "court": "서울중앙지방법원", "address": "서울특별시 강남구 세곡동 533 세곡푸르지오 203동 9층901호", "usage": "아파트", "appraisal_won": 1900000000, "min_bid_won": 1900000000, "failed_bids_this_cycle": 0, "sale_date": "20261202", "url": "https://www.pagong.net/court/B000210_2026-tg-48_1?utm_source=mcp", "expected_yield": null, "market_ratio": null, "assumption": null, "share_sale": null}, "…(중략: 나머지 8건 생략, 원문 줄 그대로 두면 실제로는 10건 전체가 한 줄에 있음)…"], "count": 10, "limit": 10, "sort": "deadline", "note": "계산값(예상 수익률·시세 대비·인수 여부)은 상위 3건만 채웁니다. 나머지는 url에서 확인하세요. 판정·추천이 아닌 사실 수치입니다."}
+{"items": [{"case_id": "B000210_2025타경101212_1", "case_no": "2026타경101212", "court": "서울중앙지방법원", "address": "서울특별시 강남구 대치동 650 5층501호", "usage": "아파트",
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -195,11 +196,13 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"items": [{"case_id": "B000212_2022타경121060_1", "case_no": "2022타경121060", "court": "서울남부지방법원", "address": "서울특별시 양천구 목동로11길 45 제5층 제501호 (신정동, 아인스빌1)", "usage": "다세대주택", "appraisal_won": 253000000, "min_bid_won": 253000000, "failed_bids_this_cycle": 0, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2022-tg-121060_1?utm_source=mcp", "expected_yield": {"expected_yield_pct": 3.32, "not_applicable_reason": null, "rent_sample_n": 102, "rent_comparison_tier": "동일동·유사면적"}, "market_ratio": {"ratio_pct": 68.4, "comparison_tier": "동일동·유사면적", "sample_n": 91}, "assumption": {"status": "unknown", "assumed_deposit_won": null, "assumed_deposit_floor_won": null, "extra_reasons": []}, "share_sale": false}, {"case_id": "B000212_2023타경126956_1", "case_no": "2023타경126956", "court": "서울남부지방법원", "address": "서울특별시 강서구 송정로 53 제101동 제4층 제404호 (공항동, 발쿠치네하우스)", "usage": "아파트", "appraisal_won": 159000000, "min_bid_won": 1833000, "failed_bids_this_cycle": 20, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2023-tg-126956_1?utm_source=mcp", "expected_yield": {"expected_yield_pct": null, "not_applicable_reason": null, "rent_sample_n": null, "rent_comparison_tier": null}, "market_ratio": null, "assumption": {"status": "assumed_deposit", "assumed_deposit_won": 135000000, "assumed_deposit_floor_won": 135000000, "extra_reasons": []}, "share_sale": false}, "…(중략: 나머지 8건 생략, 원문에는 10건 전체가 한 줄)…"], "count": 10, "limit": 10, "sort": "deadline", "note": "계산값(예상 수익률·시세 대비·인수 여부)은 상위 3건만 채웁니다. 나머지는 url에서 확인하세요. 판정·추천이 아닌 사실 수치입니다."}
+{"items": [{"case_id": "B000212_2022타경121060_1", "case_no": "2022타경121060", "court": "서울남부지방법원", "address": "서울특별시 양천구 목동로11길 45 제5층 제501호 (신정동, 아인스빌1)", "usage": "다세대주택", "appraisal_won": 253000000, "min_bid_won": 253000000, "failed_bids_this_cycle": 0, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2022-tg-121060_1?utm_source=mcp", "expected_yield": {"expected_yield_pct": 3.32, "not_applicable_reason": null, "rent_sample_n": 102, "ren
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ```
-{"case_id": "B000212_2023타경126956_1", "case_no": "2023타경126956", "court": "서울남부지방법원", "address": "서울특별시 강서구 송정로 53 제101동 제4층 제404호 (공항동, 발쿠치네하우스)", "usage": "아파트", "appraisal_won": 159000000, "min_bid_won": 1833000, "failed_bids_this_cycle": 20, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2023-tg-126956_1?utm_source=mcp", "found": true, "expected_yield": {"expected_yield_pct": null, "not_applicable_reason": null, "rent_sample_n": null, "rent_comparison_tier": null}, "market_ratio": null, "real_cost_won": 136833000, "assumption": {"status": "assumed_deposit", "assumed_deposit_won": 135000000, "assumed_deposit_floor_won": 135000000, "extra_reasons": []}, "share_sale": false, "details_at_url": "매각물건명세서 원문·임차인 상세·사진·권리 근거는 url에서 확인하세요."}
+{"case_id": "B000212_2023타경126956_1", "case_no": "2023타경126956", "court": "서울남부지방법원", "address": "서울특별시 강서구 송정로 53 제101동 제4층 제404호 (공항동, 발쿠치네하우스)", "usage": "아파트", "appraisal_won": 159000000, "min_bid_won": 1833000, "failed_bids_this_cycle": 20, "sale_date": "20261201", "url": "https://www.pagong.net/court/B000212_2023-tg-126956_1?utm_source=mcp", "found": true, "expected_yield": {"expected_yield_pct": null, "not_applicable_reason": null, "rent_sample_n": nul
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

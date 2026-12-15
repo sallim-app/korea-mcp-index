@@ -33,8 +33,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"query":null,"total":2,"offset":0,"limit":10,"nextOffset":null,"products":[{"name":"[햇살과농부] 사용 원재료 100% 국내산 살맛나는 우리 콩 청국장 350g x 3팩","slug":"cheonggukjang-domestic-soybean-350g-x3","url":"https://oneulsanji.com/products/cheonggukjang-domestic-soybean-350g-x3","price":22000,"priceText":"22,000원","composition":"350g x 3팩 · 총 1.05kg","freeShipping":true,"availability":"in_stock","availabilityText":"판매중","producer":"햇살과농부","region":"충남 천안","category":"집밥·가공식품","summary":"국내산 대두·천일염·표고버섯가루·고춧가루만 사용한, 구수한 맛과 넉넉한 1.05kg 구성의 우리콩 청국장","priceAsOf":"2026-12-01T05:05:25.848Z"},{"name":"[향과씨] 천안 고설재배 설향딸기 500g·1kg·2kg·3kg·4kg 무료배송","slug":"hyanggwassi-seolhyang-strawberry","url":"https://oneulsanji.com/products/hyanggwassi-seolhyang-strawberry","price":25000,"priceText":"25,000원","composition":"용량 5가지 중 선택","freeShipping":true,"availability":"in_stock","availabilityText":"판매중","producer":"향과씨","region":"충남 천안","category":"농산물","summary":"충남 천안 스마트팜에서 청년농부가 고설 재배해, 수확 당일 4중 포장으로 보내는 설향딸기","priceAsOf":"2026-12-01T05:05:25.848Z"}],"dataAsOf":"2026-12-01T05:05:25.848Z","source":{"name":"오늘산지","url":"https://oneulsanji.com"}}
-{"events":[],"dataAsOf":"2026-12-01T05:05:33.504Z","source":{"name":"오늘산지","url":"https://oneulsanji.com"}}
+{"query":null,"total":2,"offset":0,"limit":10,"nextOffset":null,"products":[{"name":"[햇살과농부] 사용 원재료 100% 국내산 살맛나는 우리 콩 청국장 350g x 3팩","slug":"cheonggukjang-domestic-soybean-350g-x3","url":"https://oneulsanji.com/products/cheonggukjang-domestic-soybean-350g-x3","price":22000,"priceText":"22,000원","composition":"350g x 3팩 · 총 1.05kg","freeShipping":true,"availability":"in_stock","availabilityText":"판매중","producer":"햇살과농부","region":"충남 천안","category":"집밥·가공식품","
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -69,8 +69,8 @@
 ```
 {"name":"오늘산지","url":"https://oneulsanji.com","description":"가격과 품질을 보고 골라 소개하는 산지 셀렉트 마켓. 전국 산지와 지역 생산자의 먹거리를 MD가 직접 선별합니다.","model":"산지 공급사가 생산·포장·출고하고, 이 스토어가 선별·판매·주문 응대를 맡는 판매중개형 스토어입니다.","shipping":["공급사(산지)에서 직접 택배로 발송합니다.","배송비와 제주·도서산간 추가 운임은 상품마다 다르며, 상품 상세의 '배송 · 교환 · 반품'에 상품별로 안내합니다."],
 {"question":"비회원도 주문할 수 있나요?","answer":"네. 비회원 주문 후에는 주문번호와 주문자 이메일로 주문을 조회할 수 있습니다."},
-{"question":"주문을 취소하고 싶어요.","answer":"공급사에 주문이 전달되기 전(결제 대기·결제 완료 상태)에는 주문 상세 화면에서 직접 취소할 수 있습니다. 이후에는 고객센터로 문의해 주세요."},
-{"query":"예약","total":0,"offset":0,"limit":10,"nextOffset":null,"products":[],"note":"조건에 맞는 판매 중 상품이 없습니다. 검색어를 줄이거나 list_categories 로 카테고리를 확인해 보세요.","dataAsOf":"2026-12-01T05:05:35.834Z","source":{"name":"오늘산지","url":"https://oneulsanji.com"}}
+{"question":"주문을 취소하고 싶어요.","answer":"공급사에 주문이 전달되기 전(결제 대기·결제 완료 상태)에는 주문
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -102,8 +102,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"query":null,"total":2,"offset":0,"limit":10,"nextOffset":null,"products":[{"name":"[햇살과농부] 사용 원재료 100% 국내산 살맛나는 우리 콩 청국장 350g x3팩","slug":"cheonggukjang-domestic-soybean-350g-x3","url":"https://oneulsanji.com/products/cheonggukjang-domestic-soybean-350g-x3","price":22000,"priceText":"22,000원","composition":"350g x 3팩 · 총 1.05kg","freeShipping":true,"availability":"in_stock","availabilityText":"판매중","producer":"햇살과농부","region":"충남 천안","category":"집밥·가공식품","summary":"국내산 대두·천일염·표고버섯가루·고춧가루만 사용한, 구수한 맛과 넉넉한 1.05kg 구성의 우리콩 청국장","priceAsOf":"2026-12-01T05:10:09.592Z"},{"name":"[향과씨] 천안 고설재배 설향딸기 500g·1kg·2kg·3kg·4kg 무료배송","slug":"hyanggwassi-seolhyang-strawberry","url":"https://oneulsanji.com/products/hyanggwassi-seolhyang-strawberry","price":25000,"priceText":"25,000원","composition":"용량 5가지 중 선택","freeShipping":true,"availability":"in_stock","availabilityText":"판매중","producer":"향과씨","region":"충남 천안","category":"농산물","summary":"충남 천안 스마트팜에서 청년농부가 고설 재배해, 수확 당일 4중 포장으로 보내는 설향딸기","priceAsOf":"2026-12-01T05:10:09.592Z"}],"dataAsOf":"2026-12-01T05:10:09.592Z","source":{"name":"오늘산지","url":"https://oneulsanji.com"}}
-{"events":[],"dataAsOf":"2026-12-01T05:10:17.024Z","source":{"name":"오늘산지","url":"https://oneulsanji.com"}}
+{"query":null,"total":2,"offset":0,"limit":10,"nextOffset":null,"products":[{"name":"[햇살과농부] 사용 원재료 100% 국내산 살맛나는 우리 콩 청국장 350g x3팩","slug":"cheonggukjang-domestic-soybean-350g-x3","url":"https://oneulsanji.com/products/cheonggukjang-domestic-soybean-350g-x3","price":22000,"priceText":"22,000원","composition":"350g x 3팩 · 총 1.05kg","freeShipping":true,"availability":"in_stock","availabilityText":"판매중","producer":"햇살과농부","region":"충남 천안","category":"집밥·가공식품","s
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -129,7 +129,8 @@
 
 ```
 {"query":"예약","total":0,"offset":0,"limit":10,"nextOffset":null,"products":[],"note":"조건에 맞는 판매 중 상품이 없습니다. 검색어를 줄이거나 list_categories 로 카테고리를 확인해 보세요.","dataAsOf":"2026-12-01T05:10:23.382Z","source":{"name":"오늘산지","url":"https://oneulsanji.com"}}
-{"name":"오늘산지","url":"https://oneulsanji.com","description":"가격과 품질을 보고 골라 소개하는 산지 셀렉트 마켓. 전국 산지와 지역 생산자의 먹거리를 MD가 직접 선별합니다.","model":"산지 공급사가 생산·포장·출고하고, 이 스토어가 선별·판매·주문 응대를 맡는 판매중개형 스토어입니다.","shipping":["공급사(산지)에서 직접 택배로 발송합니다.","배송비와 제주·도서산간 추가 운임은 상품마다 다르며, 상품 상세의 '배송 · 교환 · 반품'에 상품별로 안내합니다."],"returns":{"summary":"상품 하자·오배송은 무료 교환·반품 (접수 기간은 상품별 안내)","details":["상품 하자·파손·오배송은 수령 즉시 사진과 함께 고객센터로 알려 주세요. 왕복 배송비는 판매자가 부담합니다.","식품 특성상 단순 변심에 의한 반품은 개봉·훼손 등으로 상품 가치가 현저히 감소한 경우 제한될 수 있습니다.","냉장·발효식품은 수령 즉시 상태를 확인해 주시고, 문제가 있으면 사진과 함께 알려주세요."],"returnDays":7},"customerService":{"email":"[이메일]","phone":"070-8095-1619","hours":"평일 10:00 – 17:00 (점심 12:00 – 13:00, 주말·공휴일 휴무)"},"business":{"companyName":"블루버튼","representative":"전병훈","registrationNo":"480-25-02207","privacyOfficer":"블루버튼 개인정보보호팀 ([이메일])"},"faqs":[{"question":"주문을 취소하고 싶어요.","answer":"공급사에 주문이 전달되기 전(결제 대기·결제 완료 상태)에는 주문 상세 화면에서 직접 취소할 수 있습니다. 이후에는 고객센터로 문의해 주세요."},{"question":"비회원도 주문할 수 있나요?","answer":"네. 비회원 주문 후에는 주문번호와 주문자 이메일로 주문을 조회할 수 있습니다."}]
+{"name":"오늘산지","url":"https://oneulsanji.com","description":"가격과 품질을 보고 골라 소개하는 산지 셀렉트 마켓. 전국 산지와 지역 생산자의 먹거리를 MD가 직접 선별합니다.","model":"산지 공급사가 생산·포장·출고하고, 이 스토어가 선별·판매·주문 응대를 맡는 판매중개형 스토어입니다.","shipping":["공급사(산지)에서
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -160,8 +161,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"query":null,"total":2,"offset":0,"limit":10,"nextOffset":null,"products":[{"name":"[햇살과농부] 사용 원재료 100% 국내산 살맛나는 우리 콩 청국장 350g x 3팩","slug":"cheonggukjang-domestic-soybean-350g-x3","url":"https://oneulsanji.com/products/cheonggukjang-domestic-soybean-350g-x3","price":22000,"priceText":"22,000원","composition":"350g x 3팩 · 총 1.05kg","freeShipping":true,"availability":"in_stock","availabilityText":"판매중","producer":"햇살과농부","region":"충남 천안","category":"집밥·가공식품","summary":"국내산 대두·천일염·표고버섯가루·고춧가루만 사용한, 구수한 맛과 넉넉한 1.05kg 구성의 우리콩 청국장","priceAsOf":"2026-12-01T05:12:48.644Z"},{"name":"[향과씨] 천안 고설재배 설향딸기 500g·1kg·2kg·3kg·4kg 무료배송","slug":"hyanggwassi-seolhyang-strawberry","url":"https://oneulsanji.com/products/hyanggwassi-seolhyang-strawberry","price":25000,"priceText":"25,000원","composition":"용량 5가지 중 선택","freeShipping":true,"availability":"in_stock","availabilityText":"판매중","producer":"향과씨","region":"충남 천안","category":"농산물","summary":"충남 천안 스마트팜에서 청년농부가 고설 재배해, 수확 당일 4중 포장으로 보내는 설향딸기","priceAsOf":"2026-12-01T05:12:48.644Z"}],"dataAsOf":"2026-12-01T05:12:48.644Z","source":{"name":"오늘산지","url":"https://oneulsanji.com"}}
-{"events":[],"dataAsOf":"2026-12-01T05:12:51.023Z","source":{"name":"오늘산지","url":"https://oneulsanji.com"}}
+{"query":null,"total":2,"offset":0,"limit":10,"nextOffset":null,"products":[{"name":"[햇살과농부] 사용 원재료 100% 국내산 살맛나는 우리 콩 청국장 350g x 3팩","slug":"cheonggukjang-domestic-soybean-350g-x3","url":"https://oneulsanji.com/products/cheonggukjang-domestic-soybean-350g-x3","price":22000,"priceText":"22,000원","composition":"350g x 3팩 · 총 1.05kg","freeShipping":true,"availability":"in_stock","availabilityText":"판매중","producer":"햇살과농부","region":"충남 천안","category":"집밥·가공식품","
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -192,8 +193,8 @@
 "description":"가격과 품질을 보고 골라 소개하는 산지 셀렉트 마켓. 전국 산지와 지역 생산자의 먹거리를 MD가 직접 선별합니다."
 "question":"주문을 취소하고 싶어요.","answer":"공급사에 주문이 전달되기 전(결제 대기·결제 완료 상태)에는 주문 상세 화면에서 직접 취소할 수 있습니다. 이후에는 고객센터로 문의해 주세요."
 "question":"비회원도 주문할 수 있나요?","answer":"네. 비회원 주문 후에는 주문번호와 주문자 이메일로 주문을 조회할 수 있습니다."
-"question":"향과씨 설향딸기는 언제 받을 수 있나요?","answer":"올겨울 향과씨 설향딸기는 수확을 시작해 지금 주문 순서대로 배송하고 있습니다. 매일 수확해 그날 4중 포장으로 보내며, 제주·도서산간을 포함해 전 지역 무료배송입니다."
-"customerService":{"email":"[이메일]","phone":"070-8095-1619","hours":"평일 10:00 – 17:00 (점심 12:00 – 13:00, 주말·공휴일 휴무)"}
+"question":"향과씨 설향딸기는 언제 받을 수 있나요?","answer":"올겨울 향과씨 설향딸기는 수확을 시작해 지금 주문 순서대로 배송하고 있습니다. 매일 수확해 그날 4중 포장으로 보내며,
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

@@ -38,7 +38,8 @@ Median apartment rent and jeonse in Gangnam-gu, Seoul, by month:
 2026-08: rent ₩1,600,000 (deposit ₩300,000,000, 605 contracts), jeonse ₩945,000,000 (598 contracts)
 2026-09: rent ₩1,150,000 (deposit ₩200,000,000, 731 contracts), jeonse ₩840,000,000 (533 contracts)
 
-n/a: too few contracts that month. Source: Reported contracts from the Ministry of Land, Infrastructure and Transport (국토교통부) real transaction price system. https://seoulstart.com/housing/rent/gangnam-gu?utm_source=mcp
+n/a: too few contracts that month. Source: Reported contracts from the Ministry of Land, Infrast
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ```
@@ -72,11 +73,8 @@ Source: Reported contracts from the Ministry of Land, Infrastructure and Transpo
 ```
 search_jobs	필수=-	Search open jobs for foreigners on Seoulstart: jobs in South Korea that hire people on foreign visas, remote jobs, global jobs (including Japan) and A
 jobs_overview	필수=-	Counts of the open jobs on Seoulstart Jobs: how many jobs in South Korea for foreigners, remote, global (including Japan) and AI training jobs, with t
-visa_sponsoring_companies	필수=-	Employers in South Korea with open jobs on Seoulstart that mention visa sponsorship or are professional roles that usually hire on the E-7 visa, ranke
-housing_median	필수=area	Median monthly rent and deposit, jeonse deposit, or apartment sale price in an area of South Korea, from reported contracts (MOLIT). Fits questions ab
-housing_trend	필수=area	Month by month median apartment rent, deposit and jeonse deposit in an area of South Korea for each of the most recent months (up to 12), from reporte
-housing_compare	필수=area_a,area_b	Median monthly rent, jeonse deposit and apartment sale price side by side for two areas of South Korea, from reported contracts (MOLIT). Fits choosing
-housing_report	필수=-	The nationwide and Seoul summary of reported housing contracts (MOLIT): median monthly rent, jeonse deposit and apartment sale price by home type, how
+visa_sponsoring_companies	필수=-	Employers in South Korea with open jobs on Seoulstart that mention visa sponsorship or are pro
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -112,22 +110,8 @@ housing_report	필수=-	The nationwide and Seoul summary of reported housing con
 
 ```
 No area called "서울 강남구" in the Seoulstart housing data. Try a district such as "Mapo-gu", a city such as "Suwon-si", or a province such as "Gyeonggi".
-Median monthly rent (월세) for apartments in Gangnam-gu, Seoul: ₩1,150,000 a month with a ₩200,000,000 deposit (Contracts signed in 2026-09, 731 contracts, median size 59.9 m²). Source: Reported contracts from the Ministry of Land, Infrastructure and Transport (국토교통부) real transaction price system. https://seoulstart.com/housing/rent/gangnam-gu?utm_source=mcp
-Median reported housing prices, contracts signed in 2026-09.
-
-South Korea:
-  apartments: rent ₩500,000 (deposit ₩40,000,000), jeonse ₩300,000,000
-  officetels: rent ₩580,000 (deposit ₩10,000,000), jeonse ₩197,000,000
-  villas (multi-family houses): rent ₩450,000 (deposit ₩20,000,000), jeonse ₩187,000,000
-  apartment sales: ₩373,875,000
-
-Seoul:
-  apartments: rent ₩700,000 (deposit ₩122,300,000), jeonse ₩588,000,000
-  officetels: rent ₩680,000 (deposit ₩20,000,000), jeonse ₩240,000,000
-  villas (multi-family houses): rent ₩490,000 (deposit ₩60,000,000), jeonse ₩230,000,000
-  apartment sales: ₩850,000,000
-
-Source: Reported contracts from the Ministry of Land, Infrastructure and Transport (국토교통부) real transaction price system. Full report: https://seoulstart.com/housing/report?utm_source=mcp
+Median monthly rent (월세) for apartments in Gangnam-gu, Seoul: ₩1,150,000 a month with a ₩200,000,000 deposit (Contracts signed in 2026-09, 731 contracts, median size 59.9 m²). Source: Reported contracts from the Ministry of Land, Infrastructure and Transport (국토교통부) real transaction price system. https://seouls
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -151,11 +135,8 @@ Source: Reported contracts from the Ministry of Land, Infrastructure and Transpo
 ```
 search_jobs	필수=-	Search open jobs for foreigners on Seoulstart: jobs in South Korea that hire people on foreign visas, remote jobs, global jobs (including Japan) and A
 jobs_overview	필수=-	Counts of the open jobs on Seoulstart Jobs: how many jobs in South Korea for foreigners, remote, global (including Japan) and AI training jobs, with t
-visa_sponsoring_companies	필수=-	Employers in South Korea with open jobs on Seoulstart that mention visa sponsorship or are professional roles that usually hire on the E-7 visa, ranke
-housing_median	필수=area	Median monthly rent and deposit, jeonse deposit, or apartment sale price in an area of South Korea, from reported contracts (MOLIT). Fits questions ab
-housing_trend	필수=area	Month by month median apartment rent, deposit and jeonse deposit in an area of South Korea for each of the most recent months (up to 12), from reporte
-housing_compare	필수=area_a,area_b	Median monthly rent, jeonse deposit and apartment sale price side by side for two areas of South Korea, from reported contracts (MOLIT). Fits choosing
-housing_report	필수=-	The nationwide and Seoul summary of reported housing contracts (MOLIT): median monthly rent, jeonse deposit and apartment sale price by home type, how
+visa_sponsoring_companies	필수=-	Employers in South Korea with open jobs on Seoulstart that mention visa sponsorship or are pro
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -194,11 +175,8 @@ Median apartment rent and jeonse in Gangnam-gu, Seoul, by month:
 2025-10: rent ₩1,600,000 (deposit ₩300,000,000, 1076 contracts), jeonse ₩900,000,000 (997 contracts)
 2026-01: rent ₩1,780,000 (deposit ₩315,000,000, 1078 contracts), jeonse ₩850,000,000 (1238 contracts)
 2026-03: rent ₩1,100,000 (deposit ₩241,400,000, 1245 contracts), jeonse ₩850,000,000 (847 contracts)
-2026-06: rent ₩820,000 (deposit ₩172,650,000, 1356 contracts), jeonse ₩890,000,000 (757 contracts)
-2026-08: rent ₩1,600,000 (deposit ₩300,000,000, 605 contracts), jeonse ₩945,000,000 (598 contracts)
-2026-09: rent ₩1,150,000 (deposit ₩200,000,000, 731 contracts), jeonse ₩840,000,000 (533 contracts)
-
-n/a: too few contracts that month. Source: Reported contracts from the Ministry of Land, Infrastructure and Transport (국토교통부) real transaction price system. https://seoulstart.com/housing/rent/gangnam-gu?utm_source=mcp
+2026-06: rent ₩820,000 (deposit ₩172,650,000, 1356 contracts), jeonse ₩890,000,000 (757 contr
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ```

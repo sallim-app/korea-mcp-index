@@ -31,7 +31,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"found":true,...,"company":{"corp_code":"00126380","stock_code":"005930","name_en":"SAMSUNG ELECTRONICS CO,.LTD","name_ko":"삼성전자(주)","market":"KOSPI",...,"financials":{"fiscal_year":2025,"basis":"CFS","currency":"KRW","revenue":333605938000000,"operating_income":43601051000000,"net_income":45206805000000,"total_assets":566942110000000,"total_liabilities":130621773000000,"total_equity":436320337000000,"prior_year":{"fiscal_year":2024,"revenue":300870903000000,"operating_income":32725961000000,"net_income":34451351000000,...},"source_url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820","verified_at":"2026-11-01T02:28:10.820Z"},...
+{"found":true,...,"company":{"corp_code":"00126380","stock_code":"005930","name_en":"SAMSUNG ELECTRONICS CO,.LTD","name_ko":"삼성전자(주)","market":"KOSPI",...,"financials":{"fiscal_year":2025,"basis":"CFS","currency":"KRW","revenue":333605938000000,"operating_income":43601051000000,"net_income":45206805000000,"total_assets":566942110000000,"total_liabilities":130621773000000,"total_equity":436320337000000,"prior_year":{"fiscal_year":2024,"revenue":300870903000000
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -53,7 +54,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"query":"코스피 시가총액 상위","count":0,"name_labels":{...},"candidates":[],"record_url":null,"methodology_url":"https://comepass.xyz/methodology","citation":"Compiled and cross-linked by ComePass (https://agents.comepass.xyz) from Korea FSS OpenDART, PPS KONEPS, and COMWEL (via data.go.kr); verified 2026-11-01.","source_url":"https://opendart.fss.or.kr/","verified_at":"2026-11-01T00:00:00Z","notice":"Data from Korea's Financial Supervisory Service (OpenDART) and Public Procurement Service (KONEPS contract and supplier records via data.go.kr). ..."}
+{"query":"코스피 시가총액 상위","count":0,"name_labels":{...},"candidates":[],"record_url":null,"methodology_url":"https://comepass.xyz/methodology","citation":"Compiled and cross-linked by ComePass (https://agents.comepass.xyz) from Korea FSS OpenDART, PPS KONEPS, and COMWEL (via data.go.kr); verified 2026-11-01.","source_url":"https://opendart.fss.or.kr/","verified_at":"2026-11-01T00:00:00Z","notice":"Data from Korea's Financial Supervisory Service (OpenDART) and Pu
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -86,7 +88,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"found":true,"name_labels":{"name_en":"English name (as registered with DART)","name_ko":"Korean legal name"},"company":{"corp_code":"00126380","stock_code":"005930","name_en":"SAMSUNG ELECTRONICS CO,.LTD","name_ko":"삼성전자(주)","alternate_names":["삼성전자"],"market":"KOSPI","ceo_name":"전영현, 노태문","business_registration_no":"1248100998","corporate_registration_no":"1301110006246","address":"경기도 수원시 영통구  삼성로 129 (매탄동)","homepage":"https://www.samsung.com/sec","established_date":"1969-01-13","fiscal_month":"12","industry_code":"264","financials":{"fiscal_year":2025,"basis":"CFS","currency":"KRW","revenue":333605938000000,"operating_income":43601051000000,"net_income":45206805000000,"total_assets":566942110000000,"total_liabilities":130621773000000,"total_equity":436320337000000,"prior_year":{"fiscal_year":2024,"revenue":300870903000000,"operating_income":32725961000000,"net_income":34451351000000,"total_assets":514531948000000,"total_liabilities":112339878000000,"total_equity":402192070000000},"source_url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820","verified_at":"2026-11-01T02:28:10.820Z"},"recent_filings":[{"receipt_no":"20261130001730","filed_date":"2026-11-30","title_ko":"임원ㆍ주요주주특정증권등소유상황보고서"
+{"found":true,"name_labels":{"name_en":"English name (as registered with DART)","name_ko":"Korean legal name"},"company":{"corp_code":"00126380","stock_code":"005930","name_en":"SAMSUNG ELECTRONICS CO,.LTD","name_ko":"삼성전자(주)","alternate_names":["삼성전자"],"market":"KOSPI","ceo_name":"전영현, 노태문","business_registration_no":"1248100998","corporate_registration_no":"1301110006246","address":"경기도 수원시 영통구  삼성로 129 (매탄동)","homepage":"https://www.samsung.com/sec","estab
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -140,7 +143,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"found":true,"name_labels":{"name_en":"English name (as registered with DART)","name_ko":"Korean legal name"},"company":{"corp_code":"00126380","stock_code":"005930","name_en":"SAMSUNG ELECTRONICS CO,.LTD","name_ko":"삼성전자(주)","alternate_names":["삼성전자"],"market":"KOSPI","ceo_name":"전영현, 노태문","business_registration_no":"1248100998","corporate_registration_no":"1301110006246","address":"경기도 수원시 영통구  삼성로 129 (매탄동)","homepage":"https://www.samsung.com/sec","established_date":"1969-01-13","fiscal_month":"12","industry_code":"264","financials":{"fiscal_year":2025,"basis":"CFS","currency":"KRW","revenue":333605938000000,"operating_income":43601051000000,"net_income":45206805000000,"total_assets":566942110000000,"total_liabilities":130621773000000,"total_equity":436320337000000,"prior_year":{"fiscal_year":2024,"revenue":300870903000000,"operating_income":32725961000000,"net_income":34451351000000,"total_assets":514531948000000,"total_liabilities":112339878000000,"total_equity":402192070000000},"source_url":"https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820","verified_at":"2026-11-01T02:28:10.820Z"},"recent_filings":[{"receipt_no":"20261130001730","filed_date":"2026-11-30","title_ko":"임원ㆍ주요주주특정증권등소유상황보고서"
+{"found":true,"name_labels":{"name_en":"English name (as registered with DART)","name_ko":"Korean legal name"},"company":{"corp_code":"00126380","stock_code":"005930","name_en":"SAMSUNG ELECTRONICS CO,.LTD","name_ko":"삼성전자(주)","alternate_names":["삼성전자"],"market":"KOSPI","ceo_name":"전영현, 노태문","business_registration_no":"1248100998","corporate_registration_no":"1301110006246","address":"경기도 수원시 영통구  삼성로 129 (매탄동)","homepage":"https://www.samsung.com/sec","estab
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -160,5 +164,6 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"query":"코스피 시가총액 상위","count":0,"name_labels":{"name_en":"English name (as registered with DART)","name_ko":"Korean legal name"},"candidates":[],"record_url":null,"methodology_url":"https://comepass.xyz/methodology","citation":"Compiled and cross-linked by ComePass (https://agents.comepass.xyz) from Korea FSS OpenDART, PPS KONEPS, and COMWEL (via data.go.kr); verified 2026-11-01.","source_url":"https://opendart.fss.or.kr/","verified_at":"2026-11-01T00:00:00Z","notice":"Data from Korea's Financial Supervisory Service (OpenDART) and Public Procurement Service (KONEPS contract and supplier records via data.go.kr). FSS and PPS do not guarantee accuracy or completeness. Figures as filed or contracted, in the currency shown (usually KRW); corporate suppliers only (sole proprietors excluded). Not investment advice. English names are as registered with DART and may differ from the Korean legal name. Use corp_code, stock_code, or business registration number to identify a company."}
+{"query":"코스피 시가총액 상위","count":0,"name_labels":{"name_en":"English name (as registered with DART)","name_ko":"Korean legal name"},"candidates":[],"record_url":null,"methodology_url":"https://comepass.xyz/methodology","citation":"Compiled and cross-linked by ComePass (https://agents.comepass.xyz) from Korea FSS OpenDART, PPS KONEPS, and COMWEL (via data.go.kr); verified 2026-11-01.","source_url":"https://opendart.fss.or.kr/","verified_at":"2026-11-01T00:00:00Z
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

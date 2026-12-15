@@ -56,19 +56,8 @@
 ```
 1 The cases in which a negotiated contract may be concluded pursuant to the proviso to Article 7(1) of the Act are as follows:
   1. Cases where there is no time to put the contract out to competition, or where it is determined that putting the contract out to competition would make it difficult to achieve the purpose of the contract, falling under any of the following items:
-    가. Natural disasters, prevention and containment of the spread of infectious diseases, operational troop movements, urgent events, emergency disasters such as flood damage requiring urgent restoration, sudden surges in raw material prices, urgent safety inspections and facility improvements for accident prevention, and other cases equivalent thereto;
-    나. Cases involving national security, national defense plans and intelligence activities, management of military facilities, diplomatic relations, or other equivalent matters, where there is a need for security or where the acts of State agencies need to be carried out in secret;
-
-  2. Cases where competition cannot be established, such as where a specific person's technology is required or where there is only one producer of the relevant goods, falling under any of the following items:
-    가. Cases where, in connection with construction work, it is difficult to allocate responsibility for future defects in the facilities, and a contract is made with the immediately preceding or current contractor;
-    자. Cases where there is only one producer or holder of the relevant goods, and the purpose of the project cannot be achieved by having other goods manufactured, purchased, or leased;
-    차. Contracts for surveys, design, supervision, special surveying, or training that require the technology, quality, experience, or qualifications of a specific person;
-    
-  3. Cases where the following products, directly produced by a small and medium enterprise under Article 2, subparagraph 1 of the Small and Medium Enterprises Promotion Act, are manufactured by, or purchased or leased from, that small and medium enterprise:
-    가. Products that have received performance certification...
-    
-  5. Cases, other than those under subparagraphs 1 through 4, where it is determined, in light of the purpose, nature, etc. of the contract, that concluding the contract through competition would be inefficient, falling under any of the following items:
-    가. A contract falling under any of the following: 1) A contract for construction work... with an estimated price of KRW 400 million or less
+    가. Natural disasters, prevention and containment of the spread of infectious dise
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -111,15 +100,8 @@ Article 44, paragraph 4: The standard for the state of intoxication in which dri
 
 Article 148-2, paragraph 3:
   1. A person whose blood alcohol concentration is 0.2 percent or higher: Imprisonment with labor for not less than 2 years but not more than 5 years, or a fine of not less than KRW 10 million but not more than KRW 20 million;
-  2. A person whose blood alcohol concentration is 0.08 percent or higher but less than 0.2 percent: Imprisonment with labor for not less than 1 year but not more than 2 years, or a fine of not less than KRW 5 million but not more than KRW 10 million;
-  3. A person whose blood alcohol concentration is 0.03 percent or higher but less than 0.08 percent: Imprisonment with labor for not more than 1 year, or a fine not exceeding KRW 5 million.
-
-Article 148-2, paragraph 1:
-  1. A person who violates Article 44(2) or (5) shall be punished by imprisonment with labor for not less than 1 year but not more than 6 years, or by a fine of not less than KRW 5 million but not more than KRW 30 million;
-  2. A person who violates Article 44(1) and whose blood alcohol concentration is 0.2 percent or higher shall be punished by imprisonment with labor for not less than 2 years but not more than 6 years, or by a fine of not less than KRW 10 million but not more than KRW 30 million;
-
-Article 148-2, paragraph 2:
-  1. A person for whom there are reasonable grounds to believe that he or she is under the influence of alcohol and who refuses to comply with a test by a police officer under Article 44(2)... shall be punished by imprisonment with labor for not less than 1 year but not more than 5 years, or by a fine of not less than KRW 5 million but not more than KRW 20 million
+  2. A person whose b
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -159,12 +141,8 @@ Article 148-2, paragraph 2:
 "Article 27: Second Public Notice of Tender and Negotiated Contract"
 
 "1 A negotiated contract may be made if a competitive tendering procedure results in any one of the following cases:
-  1. Where only one tenderer participates in a competitive tendering procedure conducted pursuant to Article 10, and it is deemed obvious that only one person meets the requirements for qualification for participation in tendering under Article 12 even if tenders are invited by the second public notice under Article 20(2)
-  2. Where tenders have been invited by the second public notice under Article 20(2) but there is no tenderer or successful tenderer"
-
-"2 In the case of a negotiated contract under paragraph (1), the price and other terms and conditions determined at the time of the initial tender may not be changed, except for the bond and the time limit"
-
-"3 Notwithstanding subparagraph 1 of paragraph (1), where the Minister of Finance and Economy has publicly notified a period in order to overcome a disaster under subparagraph 1 of Article 3 of the Framework Act on the Management of Disasters and Safety or a national economic crisis caused by an economic recession, mass unemployment, etc., a negotiated contract may be made if only one tenderer participates in a competitive tendering procedure conducted pursuant to Article 10, even if tenders are not invited by the second public notice under Article 20(2)."
+  1. Where only one tenderer participates in a competitive tendering procedure conducted pursuant to Article 10, and it is deemed obvious that only one person meets the requirements for qualification for participation in tendering under Article 12 even if tenders are invited
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 **법률 출처:**
@@ -220,13 +198,8 @@ Article 148-2, paragraph 2:
 "Article 148-2: Penalties"
 
 "3 A person who drives a motor vehicle, etc. or a tram while under the influence of alcohol in violation of Article 44(1) shall be punished according to the following classification:
-  1. A person whose blood alcohol concentration is 0.2 percent or higher: Imprisonment with labor for not less than 2 years but not more than 5 years, or a fine of not less than KRW 10 million but not more than KRW 20 million;
-  2. A person whose blood alcohol concentration is 0.08 percent or higher but less than 0.2 percent: Imprisonment with labor for not less than 1 year but not more than 2 years, or a fine of not less than KRW 5 million but not more than KRW 10 million;
-  3. A person whose blood alcohol concentration is 0.03 percent or higher but less than 0.08 percent: Imprisonment with labor for not more than 1 year, or a fine not exceeding KRW 5 million."
-
-"1 A person who violates Article 44(1), (2), or (5) (limited to cases of driving a motor vehicle, etc. or a tram, but excluding cases of driving a personal mobility device; hereinafter the same shall apply in this Article), is sentenced to a fine or heavier punishment, and again violates Article 44(1), (2), or (5) within 10 years from the date on which the sentence became final (including a person whose sentence has lapsed) shall be punished according to the following classification:
-  2. A person who violates Article 44(1) and whose blood alcohol concentration is 0.2 percent or higher shall be punished by imprisonment with labor for not less than 2 years but not more than 6 years, or by a fine of not less than KRW 10 million but not more than KRW 30 million;
-  3. A person who violates Article 44(1) and whose blood alcohol concentration is 0.03 percent or higher but less than 0.2 percent shall be punished by imprisonment with labor for not less than 1 year but not more than 5 years, or by a fine of not less than KRW 5 million but not more than KRW 20 million."
+  1. A person whose blood alco
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 **법률 출처:**
@@ -284,13 +257,8 @@ Enforcement Decree of the Act on Contracts to Which the State Is a Party, Articl
 "Cases Where Negotiated Contracts May Be Used"
 
 1 The cases in which a negotiated contract may be concluded pursuant to the proviso to Article 7(1) of the Act are as follows:
-  1. Cases where there is no time to put the contract out to competition, or where it is determined that putting the contract out to competition would make it difficult to achieve the purpose of the contract, falling under any of the following items:
-    가. Natural disasters, prevention and containment of the spread of infectious diseases, operational troop movements, urgent events, emergency disasters such as flood damage requiring urgent restoration, sudden surges in raw material prices, urgent safety inspections and facility improvements for accident prevention, and other cases equivalent thereto;
-    나. Cases involving national security, national defense plans and intelligence activities, management of military facilities, diplomatic relations, or other equivalent matters, where there is a need for security or where the acts of State agencies need to be carried out in secret;
-  2. Cases where competition cannot be established, such as where a specific person's technology is required or where there is only one producer of the relevant goods, falling under any of the following items:
-    가. Cases where, in connection with construction work, it is difficult to allocate responsibility for future defects in the facilities, and a contract is made with the immediately preceding or current contractor;
-    라. Cases of construction work carried out in special areas such as areas adjacent to the front line, where competition is practically impossible;
-  5. Cases, other than those under subparagraphs 1 through 4, where it is determined, in light of the purpose, nature, etc. of the contract, that concluding the contract through competition would be inefficient, falling under any of the following items:
+  1. Cases where there is no time to put the contract out to competition, or where it is determined that putting the contract out to competition would make it difficult to achieve the purpose of the cont
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -331,14 +299,6 @@ Enforcement Decree of the Act on Contracts to Which the State Is a Party, Articl
 Road Traffic Act, Article 44 "Prohibition on Driving While Intoxicated"
 
 4 The standard for the state of intoxication in which driving is prohibited under paragraph (1) is a driver's blood alcohol concentration of 0.03 percent or more.
-5 A person for whom there are reasonable grounds to believe that he or she is intoxicated shall not, after driving a motor vehicle, etc. or a tram, or riding a bicycle, consume additional alcohol, or use an item prescribed by Ordinance of the Ministry of the Interior and Safety, such as a medicine that may affect blood alcohol concentration, for the purpose of making a measurement under paragraph (2) or (3) difficult.
-
----
-
-Act on Special Cases concerning the Settlement of Traffic Accidents, Article 3 "Special Cases for Punishment"
-
-1 A driver of a vehicle who commits the crime under Article 268 of the Criminal Act by reason of a traffic accident shall be punished by imprisonment without prison labor for not more than 5 years or by a fine not exceeding KRW 20 million.
-
-2 A public prosecution may not be instituted, against the express will of the victim, against a driver who, through the traffic of a vehicle, commits the crime of bodily injury by occupational negligence or the crime of bodily injury by gross negligence among the crimes under paragraph (1)... provided, that this shall not apply where... the driver fails to comply with a demand for an alcohol test in violation of Article 44(2) of the Road Traffic Act... or commits an act interfering with an alcohol test in violation of Article 44(5) of the Road Traffic Act; and where the same crime is committed through an act falling under any of the following subparagraphs:
-  8. Where the driver drove while intoxicated in violation of Article 44(1) of the Road Traffic Act
+5 A person for whom there are reasonable grounds to believe that he or she is intoxicated shall not, after driving a motor vehicle, etc. or a tram, or riding a bicycle, consume additional alcohol, or use an item prescribed by O
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

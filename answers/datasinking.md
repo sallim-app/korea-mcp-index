@@ -76,7 +76,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"exchange":"ksc","total":4704,"items":[{"stock_code":"000020","stock_name":"동화약품","report_count":116},{"stock_code":"000040","stock_name":"다이나맥","report_count":139},{"stock_code":"000050","stock_name":"경방","report_count":115},{"stock_code":"000070","stock_name":"삼양홀딩스","report_count":86},{"stock_code":"000080","stock_name":"하이트진로","report_count":100},{"stock_code":"000100","stock_name":"유한양행","report_count":82},{"stock_code":"000120","stock_name":"CJ대한통운","report_count":120},{"stock_code":"000140","stock_name":"하이트진로홀딩스","report_count":99},{"stock_code":"000150","stock_name":"두산","report_count":97},{"stock_code":"000180","stock_name":"성창기업지주","report_count":91},{"stock_code":"000210","stock_name":"DL","report_count":126},{"stock_code":"000220","stock_name":"유유제약","report_count":85},{"stock_code":"000230","stock_name":"일동홀딩스","report_count":117},{"stock_code":"000240","stock_name":"한국앤컴퍼니","report_count":130},{"stock_code":"000270","stock_name":"기아","report_count":96},{"stock_code":"000300","stock_name":"DH오토넥스","report_count":113},{"stock_code":"000320","stock_name":"노루홀딩스","report_count":119},{"stock_code":"000370","stock_name":"한화손해보험","report_count":139},{"stock_code":"000390","stock_name":"SP삼화","report_count":112},{"stock_code":"000400","stock_name":"롯데손해보험","report_count":115}]}
+{"exchange":"ksc","total":4704,"items":[{"stock_code":"000020","stock_name":"동화약품","report_count":116},{"stock_code":"000040","stock_name":"다이나맥","report_count":139},{"stock_code":"000050","stock_name":"경방","report_count":115},{"stock_code":"000070","stock_name":"삼양홀딩스","report_count":86},{"stock_code":"000080","stock_name":"하이트진로","report_count":100},{"stock_code":"000100","stock_name":"유한양행","report_count":82},{"stock_code":"000120","stock_name":"CJ대한통운","r
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -128,8 +129,8 @@
 | 부채총계 | 177,730,304 | 130,621,773 | 112,339,878 |
 | 자본총계 | 614,111,577 | 436,320,337 | 402,192,070 |
 |  | 2026년 1월~9월 | 2025년 1월~12월 | 2024년 1월~12월 |
-| 매출액 | 500,626,123 | 333,605,938 | 300,870,903 |
-| 영업이익 | 254,165,691 |
+| 매출액 | 5
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 (출처 표기: 응답의 `source` = DART 금융감독원 (opendart.fss.or.kr), 절 `III. 재무에 관한 사항`, 보고서 `분기보고서 (2026.09)`. 응답 본문 길이 466,636바이트 중 도구 출력 30,000바이트 제한으로 표시 범위가 잘렸으므로, 이 발췌는 "출력 잘림" 상태에서 옮긴 앞부분이다.)
@@ -184,7 +185,8 @@
 
 ```
 {"error":"未找到章节「요약재무정보」","available":["【 대표이사 등의 확인 】","I. 회사의 개요","II. 사업의 내용","III. 재무에 관한 사항","IV. 이사의 경영진단 및 분석의견","V. 회계감사인의 감사의견 등","VI. 이사회 등 회사의 기관에 관한 사항","VII. 주주에 관한 사항","VIII. 임원 및 직원 등에 관한 사항","IX. 계열회사 등에 관한 사항","X. 대주주 등과의 거래내용","XI. 그 밖에 투자자 보호를 위하여 필요한 사항","XII. 상세표","【 전문가의 확인 】"]}
-{"total":111,"items":[{"id":5822420,"exchange":"ksc","stock_code":"005930","stock_name":"삼성전자","announcement_id":"20261116001482","doc_type":"q3","report_period":"2026-09-30","title":"분기보고서 (2026.09)","adjunct_url":"","word_count":560660,"announcement_time":1794758400000,"parser_version":20,"symbol":"005930.KS","source":"DART 금융감독원 (opendart.fss.or.kr)"},{"id":525684,"exchange":"ksc","stock_code":"005930","stock_name":"삼성전자","announcement_id":"20260814003699","doc_type":"semiannual","report_period":"2026-06-30","title":"반기보고서 (2026.06)","adjunct_url":"","word_count":843367,"announcement_time":1786636800000,"parser_version":19,"symbol":"005930.KS","source":"DART 금융감독원 (opendart.fss.or.kr)"}
+{"total":111,"items":[{"id":5822420,"exchange":"ksc","stock_code":"005930","stock_name":"삼성전자","announcement_id":"20261116001482","doc_type":"q3","report_period":
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -213,5 +215,6 @@
 
 ```
 ["at","be","bj","br","by","dk","es","fi","fr","gr","is","it","jpx","koe","ksc","lk","lse","lt","nasdaq","nl","no","np","nyse","otc","pk","pt","rs","ru","se","sse","szse","tpex","tr","twse"]
-{"exchange":"ksc","total":4704,"items":[{"stock_code":"000020","stock_name":"동화약품","report_count":116},{"stock_code":"000040","stock_name":"다이나맥","report_count":139},{"stock_code":"000050","stock_name":"경방","report_count":115},{"stock_code":"000070","stock_name":"삼양홀딩스","report_count":86},{"stock_code":"000080","stock_name":"하이트진로","report_count":100}
+{"exchange":"ksc","total":4704,"items":[{"stock_code":"000020","stock_name":"동화약품","report_count":116},{"stock_code":"000040","stock_name":"다이나맥","report_count":139},{"stock_code":"000050","stock_name":"경방","report_count":115},{"stock_code":"000070","stock_name":"삼양홀딩스","r
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

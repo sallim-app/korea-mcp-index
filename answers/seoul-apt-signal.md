@@ -22,7 +22,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error": "tools/call 실패: HTTP 402", "body": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://seoul-apt-signal.airblock2026.workers.dev/mcp\",\"description\":\"Bit Monk Seoul Apartments bottom/top signal (A2MCP)\",\"mimeType\":\"\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:196\",\"amount\":\"10000\",\"asset\":\"0x779ded0c9e1022225f8e0630b35a9b54be713736\",\"payTo\":\"0xb4cb25019c18c7f1663150e249aeeabcab67fbc6\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USDT₀\",\"version\":\"1\"}}]}
+{"error": "tools/call 실패: HTTP 402", "body": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://seoul-apt-signal.airblock2026.workers.dev/mcp\",\"description\":\"Bit Monk Seoul Apartments bottom/top signal (A2MCP)\",\"mimeType\":\"\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"eip155:196\",\"amount\":\"10000\",\"asset\":\"0x779ded0c9e1022225f8e0630b35a9b54be713736\",\"payTo\":\"0xb4cb25019c18c7f1663150e249aeeabcab67fbc6\"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -121,9 +122,8 @@ accepts: [{"scheme":"exact","network":"eip155:196","amount":"10000","asset":"0x7
 
 ```
 "market":{"id":"sa","label":"Seoul apartments (25 districts · official MOLIT actual-transaction prices, 2016~now)","engine":"SeoulAptAI composite verdict — VERDICT-2IND-LOCK standard model, SCAN_VER 11","timeframes":["daily","weekly","monthly"],"sampleSymbol":"강남구","provenance":{"source":"MOLIT (Korean Ministry of Land) official closed-transaction records — real registered closings, not asking prices"}}
-"live":{"symbol":"강남구","zone":"neutral","verdictKo":"중립","score":-50.9,"timeframes":{"daily":{"verdict":"strong_sell","verdictKo":"강한매도"},"weekly":{"verdict":"neutral","verdictKo":"중립"},"monthly":{"verdict":"neutral","verdictKo":"중립"}}}
-"youGet":{"free":"headline verdict for this market's showcase symbol only (1 symbol, zone + score + coarse per-timeframe lean)","paid":"any symbol in the universe: the fused bottom/top verdict + -100..+100 score, the daily/weekly/monthly breakdown with vote counts behind it, and the engine rule that produced it"}
-"error": "Payment required"
+"live":{"symbol":"강남구","zone":"neutral","verdictKo":"중립"
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

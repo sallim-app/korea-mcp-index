@@ -52,9 +52,8 @@
 ```
 {"id":"post:2a77aa3a-5cda-401d-8e20-fe3e2a7ab68a:ko","title":"🇯🇵 일본 병원, 예약 없이 가도 될까?","url":"https://kimchi-sushi.com/post/2a77aa3a-5cda-401d-8e20-fe3e2a7ab68a"}
 {"id":"post:eb8e6a57-dc87-4b69-9554-68944cdae237:ko","title":"한국 병원은 예약 없이 가도 괜찮아요?","url":"https://kimchi-sushi.com/post/eb8e6a57-dc87-4b69-9554-68944cdae237"}
-{"id":"post:64867890-6107-4a48-add9-2cfb10371c94:ko","title":"숙소 예약 취소 수수료 언제부터 붙어요?","url":"https://kimchi-sushi.com/post/64867890-6107-4a48-add9-2cfb10371c94"}
-{"id":"post:1e2cb76d-57d8-4f4c-b9b0-5f431484c866:ko","title":"료칸 예약 사이트마다 표기가 달라서 헷갈림","url":"https://kimchi-sushi.com/post/1e2cb76d-57d8-4f4c-b9b0-5f431484c866"}
-{"id":"post:3b027844-f4b7-4bba-8da1-61802965981f:ko","title":"일본 호텔 혼자 예약할 때 침대 사이즈 함정","url":"https://kimchi-sushi.com/post/3b027844-f4b7-4bba-8da1-61802965981f"}
+{"id":"post:64867890-6107-4a48-add9-2cfb10371c94:ko","title":"숙소 예약 취소 수수료 언제부터 붙어요?","url":"https://kimchi-sushi.com/post/64867890-6107-4a4
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

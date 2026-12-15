@@ -106,10 +106,8 @@
   "who_can_buy": "Any business or individual in the United States or Canada. No application or account is required.",
   "payment": "Full payment at checkout on celadonbeauty.com.",
   "cancellation": "Orders can be cancelled within 6 hours of placing them by emailing [이메일]; after that they cannot be cancelled or changed.",
-  "delivery": "Delivered within 5 business days after the cancellation window closes. US and Canadian addresses only.",
-  "starter_kits": "Ready-made kits for spas (facial kit), salons (retail shelf) and barbershops (men's skincare), each over $150 so shipping is free",
-  "contact": "[이메일]"
-}
+  "delivery": "Delivered within 5 business days after the cancellation window
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -194,9 +192,8 @@ VT: 26개 상품
 
 "cancellation": "Orders can be cancelled within 6 hours of placing them by emailing [이메일]; after that they cannot be cancelled or changed."
 
-"delivery": "Delivered within 5 business days after the cancellation window closes. US and Canadian addresses only. For Canadian orders Celadon pays Canadian import duties and GST/HST, so nothing is due on delivery."
-
-"starter_kits": "Ready-made kits for spas (facial kit), salons (retail shelf) and barbershops (men's skincare), each over $150 so shipping is free"
+"delivery": "Delivered within 5 business days after the cancellation window closes. US and Canadian addresses only. Fo
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -248,29 +245,8 @@ Celadon의 도매 카탈로그에 현재 489개 상품이 있습니다. 판매�
 {
   "handle": "aplb-adenosine-vitamin-c-facial-cream-55ml-wholesale",
   "name": "APLB Adenosine Vitamin C Facial Cream 55ml",
-  "brand": "APLB",
-  "category": "Moisturizer",
-  "size": "55ml",
-  "units_per_case": 96,
-  "unit_price_usd": 5.6,
-  "case_price_usd": 537.6,
-  "us_retail_price_usd": 10.7,
-  "retail_margin_pct": 48,
-  "in_stock": true
-},
-{
-  "handle": "aplb-aha-bha-pha-centella-facial-toner-160ml-wholesale",
-  "name": "APLB AHA BHA PHA Centella Facial Toner 160ml",
-  "brand": "APLB",
-  "category": "Toner & Essence",
-  "size": "160ml",
-  "units_per_case": 60,
-  "unit_price_usd": 5.6,
-  "case_price_usd": 336,
-  "us_retail_price_usd": 10.7,
-  "retail_margin_pct": 48,
-  "in_stock": true
-}
+  "brand":
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -318,8 +294,6 @@ Celadon의 도매 카탈로그에 현재 489개 상품이 있습니다. 판매�
 "who_can_buy": "Any business or individual in the United States or Canada. No application or account is required. US resellers can buy tax-exempt by emailing a resale certificate.",
 "pricing": "Prices are in USD and include import duties. Shipping to a US or Canadian address is free on wholesale orders of $150 or more; orders below $150 pay a flat $39.90 shipping fee.",
 "case_packs": "Every product is sold by the case; the case size is shown per product.",
-"payment": "Full payment at checkout on celadonbeauty.com.",
-"cancellation": "Orders can be cancelled within 6 hours of placing them by emailing [이메일]; after that they cannot be cancelled or changed.",
-"delivery": "Delivered within 5 business days after the cancellation window closes. US and Canadian addresses only.",
-"starter_kits": "Ready-made kits for spas (facial kit), salons (retail shelf) and barbershops (men's skincare), each over $150 so shipping is free"
+"p
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```

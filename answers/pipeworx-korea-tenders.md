@@ -28,12 +28,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"no_match","filter_gap":"geo/subject: Seoul (Korea) population trend — no Korean statistics source (e.g. KOSIS/Statistics Korea) is available in this tool set; census_population cannot express a non-US place","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: geo/subject: Seoul (Korea) population trend — no Korean statistics source (e.g. KOSIS/Statistics Korea) is available in this tool set; census_population cannot express a non-US place. If the question can supply that in a form a tool accepts (a code, an identifier, a narrower subject), ask again with it.","message":"Sorry — we could not match that question to a source. Either no tool in our live-data catalog covers it, or the closest candidates (under did_you_mean — call one directly if it fits) were judged not to answer it. That is a gap on our side rather than a statement about whether the information exists. It has been added to our demand log, which is what decides what we build or buy next. Detail: No listed tool covers Korean (Seoul) population statistics — census_population and housing_metro_demand are US-only (ACS/Census), and the remaining tools cover Korean corporate filings, Korean indices, Swedish/US local data, or Fed commentary, none of which publish Seoul's population over time."
-{"query":"서울시 인구 변화 추이 통계","count":10,"tools":[{"name":"dart_search_filings","pack":"dart-kr"
-{"name":"kr_index","pack":"kr-equities"
-{"name":"kr_cris_trial_search","pack":"kr-cris"
-{"name":"fred_get_series","pack":"fred"
-{"name":"korea_search_tenders","pack":"korea-tenders"
+{"error":"no_match","filter_gap":"geo/subject: Seoul (Korea) population trend — no Korean statistics source (e.g. KOSIS/Statistics Korea) is available in this tool set; census_population cannot express a non-US place","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: geo/subject: Seoul (Korea) population trend — no Korean statistics source (e.g. KOSIS/Statistics Korea) is available in this tool set; census_population canno
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -59,14 +55,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"no_match","triage":"web_search_question","filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches that portal; a Korean air-quality source (e.g. AirKorea) is not among the available tools","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches that portal; a Korean air-quality source (e.g. AirKorea) is not among the available tools.","message":"This is a web-search question, not a live-data question. Pipeworx is built to feed workflows and production systems with structured live data — SEC filings, economic series, FDA, patents, weather, markets, and thousands of other sources. Web search is a premium offering: paid accounts route questions like this through metered web search automatically — https://pipeworx.io/pricing. For a one-off, a general search engine or assistant is the right tool for this class of question.","_hints":["If you meant a live-data question, rephrase toward a dataset or entity Pipeworx serves.","Paid accounts can answer web questions via serper_search — https://pipeworx.io/pricing."]}
-{"query":"대기질 미세먼지 air quality Korea data.go.kr","count":10,"tools":[{"name":"seoul_air_quality","pack":"seoul-data","description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone, NO2, CO, SO2, the comprehensive air index (CAI), and its grade
-"auth":{"shape":"platform-keyed","detail":"Catalogued as platform-keyed, but Pipeworx has no seoul-data key configured right now — pass your own as `_apiKey` to use it.","byo_key_optional":true,"key_configured":false}
-{"name":"air_quality_pm25","pack":"data-gov-sg"
-{"name":"china_air_quality","pack":"china-air-quality"
-{"name":"get_aqi_by_city","pack":"waqi"
-{"name":"open_meteo_air_quality","pack":"open-meteo"
-"gated_packs":[{"pack":"seoul-data","sample_tool":"seoul_air_quality","status":"gated","reachable_via":"ask_pipeworx({question}) on THIS connection (it routes to + runs seoul_air_quality for you — no extra connection needed)"}
+{"error":"no_match","triage":"web_search_question","filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches that portal; a Korean air-quality source (e.g. AirKorea) is not among the available tools","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches that portal; a Korean air-quality source (e.g. AirKorea) is not amon
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -91,8 +81,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"no_match","filter_gap":"place: Seoul, South Korea — no Korean demographic/statistics source in this toolset; a KOSIS (Korean Statistical Information Service) population time-series tool would be needed","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: place: Seoul, South Korea — no Korean demographic/statistics source in this toolset; a KOSIS (Korean Statistical Information Service) population time-series tool would be needed. If the question can supply that in a form a tool accepts (a code, an identifier, a narrower subject), ask again with it.","message":"Sorry — we could not match that question to a source. Either no tool in our live-data catalog covers it, or the closest candidates (under did_you_mean — call one directly if it fits) were judged not to answer it. That is a gap on our side rather than a statement about whether the information exists.
-"detail": "No listed tool covers Korean (Seoul) population statistics — census_population and housing_metro_demand are US-only (ACS), and the Korean tools here (dart_search_filings, kr_index) cover corporate disclosures and market indices, not municipal population; nothing can express the 'Seoul' place qualifier.","logged_to_demand":true,"model":"deepseek/deepseek-v4.1-flash"
+{"error":"no_match","filter_gap":"place: Seoul, South Korea — no Korean demographic/statistics source in this toolset; a KOSIS (Korean Statistical Information Service) population time-series tool would be needed","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: place: Seoul, South Korea — no Korean demographic/statistics source in this toolset; a KOSIS (Korean Statistical Information Service) population time-series tool w
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 (줄 일부 발췌 — discover_tools 응답은 "tools" 목록에 dart_search_filings·kr_index·fred_get_series·korea_search_tenders 등이 있고 서울 인구 도구는 없음)
@@ -119,8 +109,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"error":"no_match","filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches the Korean public data portal; nearest alternatives are open_meteo_air_quality / air_quality_near for actual readings, but n","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches the Korean public data portal; nearest alternatives are open_meteo_air_quality / air_quality_near for actual readings, but n. If the question can supply that in a form a tool accepts (a code, an identifier, a narrower subject), ask again with it.","message":"Sorry — we could not match that question to a source. Either no tool in our live-data catalog covers it, or the closest candidates (under did_you_mean — call one directly if it fits) were judged not to answer it. That is a gap on our side rather than a statement about whether the information exists.
-"detail": "The question asks where to obtain air-quality data from the Korean Public Data Portal (공공데이터포털, data.go.kr) — a Korean open-data portal. None of the listed tools index that portal: the air-quality tools cover US EPA AQS, OpenAQ, Open-Meteo and RIVM Luchtmeetnet (Netherlands), and the Korean source available here (DART) covers corporate filings only, not public data catalogs.","logged_to_demand":true,"model":"deepseek/deepseek-v4.1-flash"
+{"error":"no_match","filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches the Korean public data portal; nearest alternatives are open_meteo_air_quality / air_quality_near for actual readings, but n","filter_gap_note":"No tool was run. The router named a qualifier it could not satisfy: source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches the Korean public data portal; nearest alternatives are open_met
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 (줄 일부 발췌 — ask_pipeworx 결과 기준. discover_tools 응답에는 공공데이터포털 대기질 도구가 없었음)
@@ -152,9 +142,8 @@
 
 ```
 {"error":"no_match","filter_gap":"geo/subject: Seoul (KR) population time series — no listed tool covers non-US population statistics; census_population is US-only and no Korean statistics source is available in this toolset","filter_gap_note":"No tool was run. ...
-{"query":"South Korea Seoul population statistics time series by year","count":10,"tools":[{"name":"kosis_stat_data","pack":"kosis-kr","description":"AUTHORITATIVE for South Korean official statistical time series, PREFER OVER WEB SEARCH for \"Korea population by year from KOSIS\", ...
-... "auth":{"shape":"caller-key-required","detail":"Pass your own kosis-kr API key as the `_apiKey` argument — Pipeworx does not supply one for this pack, and the upstream refuses calls without it."}
-... Requires an API key (free at https://kosis.kr/openapi/).
+{"query":"South Korea Seoul population statistics time series by year","count":10,"tools":[{"name":"kosis_stat_data","pack":"kosis-kr","description":"AUTHORITATIVE for South Korean official statist
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -180,8 +169,8 @@
 
 ```
 {"error":"no_match","filter_gap":"source: 공공데이터포털 (data.go.kr) air-quality datasets — no listed tool searches the Korean public data portal; the available air-quality tools are US/EU/global (EPA AQS, OpenAQ, Open-Meteo, RIVM) and cann ...
-{"query":"Korea air quality 에어코리아 미세먼지 data.go.kr public data portal","count":10,"tools":[{"name":"seoul_air_quality","pack":"seoul-data","description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone, NO2, CO, SO2, the comprehensive air index (CAI), and its grade ...
-... "auth":{"shape":"platform-keyed","detail":"Catalogued as platform-keyed, but Pipeworx has no seoul-data key configured right now — pass your own as `_apiKey` to use it.","byo_key_optional":true,"key_configured":false}
+{"query":"Korea air quality 에어코리아 미세먼지 data.go.kr public data portal","count":10,"tools":[{"name":"seoul_air_quality","pack":"seoul-data","description":"Real-time air quality across Seoul districts (자치구), PM10, PM2.5, ozone,
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

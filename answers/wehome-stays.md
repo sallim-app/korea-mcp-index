@@ -31,14 +31,8 @@
 
 | 2028266 | **[Family House] 10 guests / 4 super singles / 3 doubles / #Jamsil #KSPO Dome ... | Gangdong-gu, Seoul | ₩105,400 | House | 4.91 (45 reviews) | Yes | ...
 | 10003277 | **[Popular Accommodation - Yeonhui's ONDO] Hongdae·Sinchon·Yeonnam / ... | Seodaemun-gu, Seoul | ₩145,000 | Villa | 4.78 (9 reviews) | Yes | ...
-| 2021008 | **(Popular Accommodation) Seoul Forest Station Ttukseom Station Seongsu Station / ... | Seongdong-gu, Seoul | ₩165,700 | Apartment | 4.89 (124 reviews) | No | ...
-
-*Showing 15 of 225. View more on [Wehome Search](...)
-
-### Suggestions for "인기":
-
-- [인기숙소- 연희의ONDO] 홍대·신촌·연남 | 연세대·세브란스 | 퀸베드3 | 최대6인
-- (인기숙소) #서울숲역 #뚝섬역 #성수역 | 주차가능 | Stay Roah
+| 2021008 | **(Popular Accommodation) Seoul Forest Station Ttukseom Station Seongsu Station / ... | Seongdong-g
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -69,10 +63,8 @@
 
 | 2032705 | **Aewol Hyu Village (2024 Newly Built Private House) ...** | Jeju-si, Jeju | ₩159,800 | House | 4.93 (44 reviews) | No | [View Details](https://www.wehome.me/rooms/2032705?...) |
 | 2035064 | **3-min Drive to Hyeopjae Beach / Private Year-Round Indoor Heated Pool ...** | Jeju-si, Jeju | ₩220,000 | Pension | 5 (23 reviews) | No | [View Details](https://www.wehome.me/rooms/2035064?...) |
-| 2021401 | **Yunseul / Hangyeong-myeon / Hot Water Outdoor Bath / ...** | Jeju-si, Jeju | ₩110,000 | Officetel | 5 (4 reviews) | No | [View Details](https://www.wehome.me/rooms/2021401?...) |
-
-### Suggestions for "예약 가능": (없음)
-No suggestions found for your query.
+| 2021401 | **Yunseul / Hangyeong-mye
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -105,9 +97,8 @@ No suggestions found for your query.
 | ID | Title | Area | Price (Night) | Type | Rating (Reviews) | Instant Book | Link |
 |---|---|---|---|---|---|---|---|
 | 2021317 | **SweetGreen Quiet House / Double Station Area 1st Floor near Sinseoldong Station and Bomun Station** | Seongbuk-gu, Seoul | ₩140,000 | House | 4.97 (69 reviews) | No | [View Details](https://www.wehome.me/rooms/2021317?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
-| 10003277 | **[Popular Accommodation - Yeonhui's ONDO] Hongdae·Sinchon·Yeonnam / Yonsei University·Severance / 3 Queen Beds / Up to 6 Guests** | Seodaemun-gu, Seoul | ₩145,000 | Villa | 4.78 (9 reviews) | Yes | [View Details](https://www.wehome.me/rooms/10003277?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
-
-*Showing 15 of 225. View more on [Wehome Search](https://www.wehome.me/s?query=%EC%9D%B8%EA%B8%B0&num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent)*
+| 10003277 | **[Popular A
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -143,15 +134,14 @@ No suggestions found for your query.
 
 | ID | Title | Area | Price (Night) | Type | Rating (Reviews) | Instant Book | Link |
 |---|---|---|---|---|---|---|---|
-| 2032705 | **Aewol Hyu Village (2024 Newly Built Private House) Duplex, Countryside, Value for money, Projector, Primavera Towels, Late check-out at 12 PM** | Jeju-si, Jeju | ₩159,800 | House | 4.93 (44 reviews) | No | [View Details](https://www.wehome.me/rooms/2032705?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
-| 2035064 | **3-min Drive to Hyeopjae Beach / Private Year-Round Indoor Heated Pool / Family Trip / Ocean View / Rooftop / Sunset / Liverpool-Unit 201** | Jeju-si, Jeju | ₩220,000 | Pension | 5 (23 reviews) | No | [View Details](https://www.wehome.me/rooms/2035064?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
-
-*Showing 15 of 18. View more on [Wehome Search](https://www.wehome.me/s?query=%EC%A0%9C%EC%A3%BC&num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent)*
+| 2032705 | **Aewol Hyu Village (2024 Newly Built Private House) Duplex, Countryside, Value for money, Projector, Primavera Towels, Late check-out at 12 PM** | Jeju-si, Jeju | ₩159,800 | House | 4.93 (44 reviews) | No | [View Details](https://www.wehome.me/rooms/2032705?num_adults=1&utm_source=wehome_mcp&utm_medium
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ```
 | 2016843 | **#Up to 12 people based on 4 people#Free parking/EV charging#Family trip #Motion bed & beam screen#3-story private house#Optimal transportation for Busan tourism** | Nam-gu, Busan | ₩290,000 | House | 4.99 (70 reviews) | Yes | [View Details](https://www.wehome.me/rooms/2016843?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
-| 2032016 | **2 Min to Amsa Station / Hangang Park / KSPO DOME / Lotte World / Jamsil Baseball Stadium / Amsa General Market / Asan Medical Center** | Gangdong-gu, Seoul | ₩95,000 | House | 5 (39 reviews) | Yes | [View Details](https://www.wehome.me/rooms/2032016?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
+| 2032016 | **2 Min to Amsa Station / Hangang Park / KSPO DOME / Lotte World / Jamsil Baseball Stadium / Amsa Gene
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -182,9 +172,8 @@ No suggestions found for your query.
 ### 224 Wehome stays found
 
 | 2021008 | **(Popular Accommodation) Seoul Forest Station Ttukseom Station Seongsu Station / Parking available / Stay Roah** | Seongdong-gu, Seoul | ₩165,700 | Apartment | 4.89 (124 reviews) | No | [View Details](https://www.wehome.me/rooms/2021008?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
-| 10003277 | **[Popular Accommodation - Yeonhui's ONDO] Hongdae·Sinchon·Yeonnam / Yonsei University·Severance / 3 Queen Beds / Up to 6 Guests** | Seodaemun-gu, Seoul | ₩145,000 | Villa | 4.78 (9 reviews) | Yes | [View Details](https://www.wehome.me/rooms/10003277?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
-
-*Showing 15 of 224. View more on [Wehome Search](https://www.wehome.me/s?query=%EC%9D%B8%EA%B8%B0&num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent)*
+| 10003277 | **[Popular Accommodation - Yeonhui's ONDO] Hongdae·Sinchon·Yeonnam / Yonsei University·Severance / 3 Queen Beds /
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -227,8 +216,8 @@ No suggestions found for your query.
 
 | ID | Title | Area | Price (Night) | Type | Rating (Reviews) | Instant Book | Link |
 |---|---|---|---|---|---|---|---|
-| 2032016 | **2 Min to Amsa Station / Hangang Park / KSPO DOME / Lotte World / Jamsil Baseball Stadium / Amsa General Market / Asan Medical Center** | Gangdong-gu, Seoul | ₩95,000 | House | 5 (39 reviews) | Yes | [View Details](https://www.wehome.me/rooms/2032016?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
-| 2016843 | **#Up to 12 people based on 4 people#Free parking/EV charging#Family trip #Motion bed & beam screen#3-story private house#Optimal transportation for Busan tourism** | Nam-gu, Busan | ₩290,000 | House | 4.99 (70 reviews) | Yes | [View Details](https://www.wehome.me/rooms/2016843?num_adults=1&utm_source=wehome_mcp&utm_medium=ai_agent) |
+| 2032016 | **2 Min to Amsa Station / Hangang Park / KSPO DOME / Lotte World / Jamsil Baseball Stadium / Amsa General Market / Asan Medical Center** | Gangdo
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---

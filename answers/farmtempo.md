@@ -71,7 +71,8 @@
 ```
 
 ```
-{"rfqs":[],"count":0,"farm_approved":null,"_provenance":{"as_of":null,"as_of_field":null,"age_days":null,"stale":false,"source":null,"kind":"observed_or_model","served_at":"2026-12-01T05:07:53+00:00","note":"참고용 정보입니다. 사고팔지는 사람이 정합니다. 기준일이 오래됐거나 없으면 최신 값으로 말하지 마세요.","warnings":["기준일 없음 — 최신으로 단정하지 말 것"],"overseas_trade":{"url":"https://app.farmtempo.com/?contact=trade","note_en":"Overseas trade proposals: a person submits this form; FarmTempo introduces licensed Korean exporters/importers and does not export or hold payment itself."}}
+{"rfqs":[],"count":0,"farm_approved":null,"_provenance":{"as_of":null,"as_of_field":null,"age_days":null,"stale":false,"source":null,"kind":"observed_or_model","served_at":"2026-12-01T05:07:53+00:00","note":"참고용 정보입니다. 사고팔지는 사람이 정합니다. 기준일이 오래됐거나 없으면 최신 값으로 말하지 마세요.","warnings":["기준일 없음 — 최신으로 단정하지 말 것"],"overseas_trade":{"url":"https://app.farmtempo.com/?contact=trade","note_en":"Overseas trade proposals: a person submits this form; FarmTempo introduces licen
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -101,7 +102,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"as_of":"2026-12-01T05:11:46+00:00","basis_date":"2026-12-01","compare_date":"2026-11-30","unit":"원/kg","currency":"KRW","provisional":true,"collected_at":"2026-12-01T12:35:34","floor":{"min_trades":50,"min_qty_kg":1000.0,"excluded_thin":2},"items":[{"item":"파프리카","price_krw_kg":1778.6,"change_pct":-15.6},{"item":"멜론","price_krw_kg":3704.9,"change_pct":13.1},{"item":"딸기","price_krw_kg":17145.1,"change_pct":-13.0},{"item":"당근","price_krw_kg":1289.3,"change_pct":12.7},{"item":"깻잎","price_krw_kg":7714.6,"change_pct":-11.7},{"item":"감귤","price_krw_kg":1978.0,"change_pct":-10.5},{"item":"배추얼갈이","price_krw_kg":1405.2,"change_pct":-9.6},{"item":"풋고추","price_krw_kg":4145.2,"change_pct":-7.9},{"item":"시금치","price_krw_kg":3905.5,"change_pct":-7.4},{"item":"브로콜리","price_krw_kg":2497.8,"change_pct":-7.4},{"item":"상추","price_krw_kg":4567.7,"change_pct":-6.9},{"item":"수박","price_krw_kg":1645.6,"change_pct":6.8}],"note":"2026-12-01 경매 진행 중 잠정 집계입니다 — 오후 경매 미포함, 값이 바뀔 수 있습니다."
+{"as_of":"2026-12-01T05:11:46+00:00","basis_date":"2026-12-01","compare_date":"2026-11-30","unit":"원/kg","currency":"KRW","provisional":true,"collected_at":"2026-12-01T12:35:34","floor":{"min_trades":50,"min_qty_kg":1000.0,"excluded_thin":2},"items":[{"item":"파프리카","price_krw_kg":1778.6,"change_pct":-15.6},{"item":"멜론","price_krw_kg":3704.9,"change_pct":13.1},{"item":"딸기","price_krw_kg":17145.1,"change_pct":-13.0},{"item":"당근","price_krw_kg":1289.3,"change_pc
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ```
@@ -174,8 +176,8 @@
 ### 근거로 쓴 응답 발췌
 
 ```
-{"as_of":"2026-12-01T05:14:17+00:00","basis_date":"2026-12-01","compare_date":"2026-11-30","unit":"원/kg","currency":"KRW","provisional":true,"collected_at":"2026-12-01T12:35:34","floor":{"min_trades":50,"min_qty_kg":1000.0,"excluded_thin":2},"items":[{"item":"파프리카","price_krw_kg":1778.6,"change_pct":-15.6},{"item":"멜론","price_krw_kg":3704.9,"change_pct":13.1},{"item":"딸기","price_krw_kg":17145.1,"change_pct":-13.0},{"item":"당근","price_krw_kg":1289.3,"change_pct":12.7},{"item":"깻잎","price_krw_kg":7714.6,"change_pct":-11.7},{"item":"감귤","price_krw_kg":1978.0,"change_pct":-10.5},{"item":"배추얼갈이","price_krw_kg":1405.2,"change_pct":-9.6},{"item":"풋고추","price_krw_kg":4145.2,"change_pct":-7.9},{"item":"시금치","price_krw_kg":3905.5,"change_pct":-7.4},{"item":"브로콜리","price_krw_kg":2497.8,"change_pct":-7.4},{"item":"상추","price_krw_kg":4567.7,"change_pct":-6.9},{"item":"수박","price_krw_kg":1645.6,"change_pct":6.8}],"note":"2026-12-01 경매 진행 중 잠정 집계입니다 — 오후 경매 미포함, 값이 바뀔 수 있습니다."
-{"items":[],"_provenance":{"as_of":null,"as_of_field":null,"age_days":null,"stale":false,"source":null,"kind":"observed_or_model","served_at":"2026-12-01T05:14:22+00:00","warnings":["기준일 없음 — 최신으로 단정하지 말 것"]}}
+{"as_of":"2026-12-01T05:14:17+00:00","basis_date":"2026-12-01","compare_date":"2026-11-30","unit":"원/kg","currency":"KRW","provisional":true,"collected_at":"2026-12-01T12:35:34","floor":{"min_trades":50,"min_qty_kg":1000.0,"excluded_thin":2},"items":[{"item":"파프리카","price_krw_kg":1778.6,"change_pct":-15.6},{"item":"멜론","price_krw_kg":3704.9,"change_pct":13.1},{"item":"딸기","price_krw_kg":17145.1,"change_pct":-13.0},{"item":"당근","price_krw_kg":1289.3,"change_pc
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
 
 ---
@@ -205,5 +207,6 @@
 
 ```
 {"rfqs":[],"count":0,"farm_approved":null,"_provenance":{"as_of":null,"as_of_field":null,"age_days":null,"stale":false,"source":null,"kind":"observed_or_model","served_at":"2026-12-01T05:14:28+00:00","note":"참고용 정보입니다. 사고팔지는 사람이 정합니다. 기준일이 오래됐거나 없으면 최신 값으로 말하지 마세요.","warnings":["기준일 없음 — 최신으로 단정하지 말 것"]}}
-{"roles":[{"code":"BUYER","status":"OPEN","label":"구매 사업장","one_liner":"식당·카페·마트·반찬가게·급식 — 농산물을 상시 구매하는 곳"},{"code":"FARM","status":"OPEN","label":"산지 농가","one_liner":"직접 재배해 출하하는 생산자·작목반·APC"},{"code":"LOGISTICS","status":"OPEN","label":"물류 파트너","one_liner":"차량·운송사가 직접 등록해 운송 요청을 받습니다. 우리는 차를 갖지 않습니다 — 연결만 합니다"},{"code":"DEVELOPER","status":"OPEN","label":"개발자 · AI 에이전트"}],"note":"설치가 필요 없습니다 — 웹에서 바로 씁니다."
+{"roles":[{"code":"BUYER","status":"OPEN","label":"구매 사업장","one_liner":"식당·카페·마트·반찬가게·급식 — 농산물을 상시 구매하는 곳"},{"code":"FARM","status":"OPEN","label":"산지 농가","
+…(이하 생략 — 발췌 500자 상한, 원문은 해당 MCP 호출)
 ```
