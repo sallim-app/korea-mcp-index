@@ -34,6 +34,7 @@ import subprocess
 import sys
 
 import population
+import tool_drift
 import unranked
 from observed import MISFILED, RENAMED, SCOPE, SOURCE_CLOSED, classification_with_renames
 from render_readme import (
@@ -605,6 +606,17 @@ def vacated_why(n: str, ctx) -> str:
         return "이번 주 응답은 했지만 비교할 도구 값을 못 얻음"
     return "이번 주 후보에서 빠졌다"
 
+def why_of(ctx, name: str, why: str, n: int | None = None) -> str:
+    """순위 이유 + 채점 뒤 도구 목록 변경 공시(tool_drift.py — render_readme와 같은 계산).
+
+    n이 있으면 본문만 자른다 — 공시 표지는 자르지 않는다."""
+    info = ctx.get("drift_of", {}).get(name)
+    if n is not None:
+        return tool_drift.render_why(why, info, n, clip)
+    head, body = tool_drift.split_why(why, info)
+    return (head + " " + body) if head else why
+
+
 def cat_block(ctx, c, full=True) -> list[str]:
     """분야 하나. 목록 페이지와 분야 페이지가 **같은 함수**를 쓴다 — 둘이 어긋날 수 없다."""
     live, cls, rank_of = ctx["live"], ctx["cls"], ctx["rank_of"]
@@ -639,7 +651,7 @@ def cat_block(ctx, c, full=True) -> list[str]:
         for r in judged:
             rank, why = rank_of[r["name"]]
             o.append(f'<li value="{rank}"><strong>{e(disp(r["name"]))}</strong> — '
-                     f'{e(clip(why, 300 if full else 160))}</li>')
+                     f'{e(why_of(ctx, r["name"], why, 300 if full else 160))}</li>')
         o.append("</ol>")
         here = {r["name"] for r in judged} | {r["name"] for r in mis}
         here |= {RENAMED[n] for n in here if n in RENAMED}
@@ -897,7 +909,7 @@ def server_page(ctx, rec) -> None:
               f'받은 것이다.</strong> 지금 표기는 <code>{e(name)}</code>이고 엔드포인트가 '
               f'같아 같은 서버로 이었다 — 채점 원자료(<a href="{REPO}/tree/main/grades">grades/'
               f'</a>)에는 옛 이름으로만 적혀 있다.</p>')
-        W(f'<blockquote>{e(why)}</blockquote>')
+        W(f'<blockquote>{e(why_of(ctx, name, why))}</blockquote>')
         runs = ctx["cat_runs"].get(cat, 1)
         W('<p class="sub">순위는 지표 가중합이 아니라 <strong>실제로 물어본 답변을 채점한 '
           '결과</strong>다. '
@@ -1241,7 +1253,7 @@ def build_index(ctx) -> None:
           # 총평의 길이가 서버마다 달라서, 우리 행은 41%만 보이고(남은 107자가 전부 칭찬,
           # 잘린 156자가 전부 감점) 남의 행은 82~100%가 보였다. 화면 효과는
           # "우리 행만 순수 칭찬"이다. 표가 길어지는 대가로 편향을 없앤다.
-          f'<td class="pr">{e(why)}</td></tr>')
+          f'<td class="pr">{e(why_of(ctx, winner["name"], why))}</td></tr>')
     W('</tbody></table></div>',
       '<p>종합 1등은 없다. 가중치를 우리가 정하면 우리가 상위권인 이 표에서 그 설계를 반박할 '
       '방법이 없기 때문이다. 순위는 분야 안에서만 매긴다.</p>')
@@ -1817,6 +1829,9 @@ def build_machine(ctx) -> None:
             "described_pct": (rm.get("quality") or {}).get("described_pct"),
             "annotated_pct": (rm.get("quality") or {}).get("annotated_pct"),
             "rank_in_category": rk[0] if rk else None,
+            # 채점 뒤 도구 목록이 바뀌었나(tool_drift.py). 월간 채점 회차가 '도구 목록이 달라진
+            # 서버'를 고를 때 읽는 값이다 — null은 바뀌지 않았거나 비교 기록이 없다는 뜻.
+            "tools_changed_since_grade": ctx.get("drift_of", {}).get(r["name"]),
             "rank_round": (ctx["graded"] if rk else None),
             "rank_graded_as": (RENAMED.get(r["name"]) if rk else None),
             "rank_is_current": (None if not rk else not stale),
@@ -2196,6 +2211,11 @@ def main() -> int:
                       for r in probed}}
     # **순위 밖 사유**(2026-11-10, T-2026W46-14) — 순위표에 서 있지 않은 모든 줄에 왜 없는지를
     # 판정 기록에서 파생해 붙인다. 이름 예외표 없음(근거·어휘는 unranked.py).
+    ctx["drift_of"], _drift_none = tool_drift.compute(
+        [t["name"] for v in rk.values() for t in v["top"]], d["items"],
+        specs=tool_drift.load_specs(), renamed=RENAMED)
+    print(f"채점 뒤 도구 목록 바뀜 공시 {len({id(x) for x in ctx['drift_of'].values()})}건 · "
+          f"{tool_drift.summary(_drift_none)}", file=sys.stderr)
     ctx["judging"] = unranked.Judging()
     ctx["unranked"] = unranked.derive_all(
         ctx["judging"], live=live, unmeasured=unmeasured, dead=dead, off=off,

@@ -910,6 +910,11 @@ def measure_remote(url: str) -> dict:
     if isinstance(tools, list):
         live["quality"] = _tool_quality(tools)
         live["specs"] = tool_specs(tools)
+        # **도구 이름은 measured.json에 남긴다**(2026-12-20, tool_drift.py). 스키마 전문은
+        # schemas/(gitignore)로 빠지므로 이 이름이 없으면 git 이력에 개수만 남아, 채점 뒤
+        # 무엇이 빠졌는지(io.boim/vendors 입찰 도구 종료) 다음 렌더가 이름으로 말하지 못한다.
+        live["tool_names"] = sorted({t["name"] for t in tools
+                                     if isinstance(t, dict) and isinstance(t.get("name"), str)})
     return live
 
 

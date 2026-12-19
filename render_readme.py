@@ -18,6 +18,7 @@ import re
 import sys
 
 import population
+import tool_drift
 from observed import MISFILED, RENAMED, SCOPE, SOURCE_CLOSED, classification_with_renames
 
 OURS = ("app.sallim/", "sallim-app/", "build.naru/")  # build.naru = 운영자 옛 이름공간(contract-compass)
@@ -380,6 +381,14 @@ def main() -> int:
     for v in rk.values():
         graded_of.setdefault(v["category"], []).extend(
             (t["rank"], t["name"]) for t in v["top"])
+    # **채점 뒤 도구 목록이 바뀐 서버는 순위 줄에서 그렇다고 적는다**(2026-12-20, tool_drift.py).
+    # 문장은 채점 회차 기록이고 도구는 매주 잰다 — 실사고: io.boim/vendors가 입찰 도구를 종료했는데
+    # 순위 줄은 "공공 입찰공고를 찾는 서버"였다. 못 비교한 것은 공시하지 않고 센다(못 봄 ≠ 같음).
+    drift_of, drift_none = tool_drift.compute(
+        [t["name"] for v in rk.values() for t in v["top"]], d["items"],
+        specs=tool_drift.load_specs(), renamed=RENAMED)
+    print(f"채점 뒤 도구 목록 바뀜 공시 {len({id(x) for x in drift_of.values()})}건 · "
+          f"{tool_drift.summary(drift_none)}", file=sys.stderr)
 
     items, merged = dedupe_by_endpoint(d["items"])
     for it in items:
@@ -584,7 +593,8 @@ def main() -> int:
         n_err = err_of.get(winner["name"])
         A(f"| [{c}](#{c.replace('·', '')}) | {link(winner)}"
           f"{' 🏠' if winner['name'].startswith(OURS) else ''} | "
-          f"{(str(n_err) + '건') if n_err else '0건'} | {clip(why, 110)} |")
+          f"{(str(n_err) + '건') if n_err else '0건'} | "
+          f"{tool_drift.render_why(why, drift_of.get(winner['name']), 110, clip)} |")
     A("")
     A("종합 1등은 없다. 가중치를 우리가 정하면 우리가 상위권인 이 표에서 그 설계를 "
       "반박할 방법이 없기 때문이다. 순위는 분야 안에서만 매긴다.")
@@ -699,7 +709,8 @@ def main() -> int:
         if judged:
             for r in judged:
                 rank, why = rank_of[r["name"]]
-                A(f"{rank}. **{disp(r['name'])}** — {clip(why, 300)}")
+                A(f"{rank}. **{disp(r['name'])}** — "
+                  f"{tool_drift.render_why(why, drift_of.get(r['name']), 300, clip)}")
             A("")
             # **빠진 등수를 설명한다.** 채점(매월) 뒤에 죽거나 후보에서 빠진 서버는
             # 이번 주 표에 없다. 아무 말 없이 빼면 독자는 이 빠진 번호를 렌더 버그로
