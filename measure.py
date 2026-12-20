@@ -1329,6 +1329,12 @@ def main() -> int:
     print(f"측정 모집단 {len(items)}건 = {a.bucket} "
           f"{len(items) - prom}건 + 분류기 승격 {prom}건(review인데 데이터 제공형)")
     if a.limit:
+        if len(items) > a.limit:
+            # 잘린 서버는 measured.json에서 통째로 빠지고 README에서 사라진다 — 지난주 살아있던
+            # 서버가 '조용히 증발'한다(2026-12-20 실사고: 모집단 1142에 --limit 900 → 살아있음 73건 소실).
+            print(f"경고: --limit {a.limit}이 모집단 {len(items)}건을 자른다 — "
+                  f"{len(items) - a.limit}건이 이번 회차 게시에서 빠진다. 전수 측정이면 상한을 올려라.",
+                  file=sys.stderr)
         items = items[:a.limit]
 
     # 측정 **전에** 센다 — 여러 프로젝트에 같이 적힌 주소를 뒤로 미루려면 미리 알아야 한다.
