@@ -26,7 +26,9 @@
 예의: 서버당 `tools/list` 1회, 사이에 간격을 두고, User-Agent로 우리를 밝힌다. 남의 서버를
 두드리는 일이니 정체를 숨기지 않는다(기치 3절 상생).
 
-실행: python3 measure.py [--limit N]
+실행: python3 measure.py            (상한 없음 = 모집단 전수. 정규 회차는 이것만 쓴다)
+      python3 measure.py --dry-run  (모집단과 상한 판정만 찍고 원격 호출 없이 끝난다)
+      python3 measure.py --limit N --allow-truncate  (수동 디버그 전용 — 게시용 아님)
 """
 import argparse
 import bisect
@@ -1285,9 +1287,37 @@ def measure_axes() -> int:
     return 0
 
 
+def limit_verdict(population_n: int, limit: int, allow_truncate: bool = False) -> tuple[bool, str]:
+    """측정 상한이 모집단을 자르는지 판정한다 — (진행해도 되나, 한 줄 설명).
+
+    **상한은 모집단에서 파생한다 — 숫자로 박지 않는다**(2026-12-21). 2026-12-20 회차가
+    프롬프트의 `--limit 900`으로 모집단 1142건을 잘라 지난주 살아있던 서버 73건을 게시에서
+    지웠고(measured.json은 처음부터 다시 쓰인다), 상한을 1500으로 올려 전수를 다시 재느라
+    회차가 3시간 상한에 걸려 죽었다. 모집단은 한 주에 832→1142로 는다 — 어떤 숫자를 박아도
+    언젠가 다시 자른다. 그래서 기본은 상한 없음(전수)이고, 모집단보다 작은 상한은 경고가
+    아니라 **거부**다. 디버그로 일부만 재려면 `--allow-truncate`를 명시해야 한다.
+    """
+    if not limit or limit >= population_n:
+        lim = "상한 없음" if not limit else f"상한 {limit}"
+        return True, f"상한 판정: 통과 — 모집단 {population_n}건 전수 측정({lim})"
+    cut = population_n - limit
+    if allow_truncate:
+        return True, (f"상한 판정: 경고 — --limit {limit}이 모집단 {population_n}건 중 {cut}건을 "
+                      "자른다(--allow-truncate). 이 measured.json은 부분본이다 — 게시하지 마라")
+    return False, (f"상한 판정: 거부(rc=2) — --limit {limit}이 모집단 {population_n}건 중 {cut}건을 "
+                   "자른다. 잘린 서버는 measured.json에서 통째로 빠져 게시에서 사라진다. "
+                   "정규 회차는 --limit 없이 돌려라(디버그면 --allow-truncate)")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--limit", type=int, default=0,
+                    help="수동 디버그용 상한. 0(기본)=모집단 전수. 모집단보다 작으면 "
+                         "--allow-truncate 없이는 거부한다(rc=2)")
+    ap.add_argument("--allow-truncate", action="store_true",
+                    help="모집단을 자르는 --limit을 허용(디버그 전용 — measured.json이 부분본이 된다)")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="모집단·상한 판정만 출력하고 원격 호출·파일 쓰기 없이 끝낸다")
     ap.add_argument("--bucket", default="keep")
     ap.add_argument("--repair-packages", action="store_true",
                     help="measured.json의 패키지 축만 재측정(원격 서버 미접촉)")
@@ -1328,13 +1358,14 @@ def main() -> int:
     prom = len(items) - sum(1 for i in src["items"] if i["verdict"] == a.bucket)
     print(f"측정 모집단 {len(items)}건 = {a.bucket} "
           f"{len(items) - prom}건 + 분류기 승격 {prom}건(review인데 데이터 제공형)")
+    ok, verdict = limit_verdict(len(items), a.limit, a.allow_truncate)
+    cut = bool(a.limit) and a.limit < len(items)
+    print(verdict, file=sys.stderr if cut else sys.stdout)
+    if not ok:
+        return 2
+    if a.dry_run:
+        return 0
     if a.limit:
-        if len(items) > a.limit:
-            # 잘린 서버는 measured.json에서 통째로 빠지고 README에서 사라진다 — 지난주 살아있던
-            # 서버가 '조용히 증발'한다(2026-12-20 실사고: 모집단 1142에 --limit 900 → 살아있음 73건 소실).
-            print(f"경고: --limit {a.limit}이 모집단 {len(items)}건을 자른다 — "
-                  f"{len(items) - a.limit}건이 이번 회차 게시에서 빠진다. 전수 측정이면 상한을 올려라.",
-                  file=sys.stderr)
         items = items[:a.limit]
 
     # 측정 **전에** 센다 — 여러 프로젝트에 같이 적힌 주소를 뒤로 미루려면 미리 알아야 한다.
