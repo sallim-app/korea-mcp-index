@@ -1178,6 +1178,26 @@ def pick_endpoint(remotes: list, shared: dict) -> tuple:
     return None, ""
 
 
+class _HealthOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """`/health` 조회는 **`/health`로 가는 리다이렉트만** 따라간다(2026-12-21).
+
+    다른 경로로 보내는 리다이렉트는 공시가 아니다 — 실측 apick.app은 `/mcp/<서버>/health`에
+    302 `Location: /error`를 주고, 종전 코드는 그 오류 HTML(6KB)을 한 번 더 받아 JSON 파싱에
+    실패한 뒤 `disclosed: False`로 적었다. 판정은 같고 요청만 서버당 1건 더 나갔다(그 호스트
+    309곳 = 309건). 따라가지 않으면 HTTPError로 올라와 같은 `disclosed: False`가 된다.
+    `/health`로 끝나는 곳(경로 정규화·호스트 이전)은 종전대로 따라간다.
+    """
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        path = urllib.parse.urlsplit(newurl).path.rstrip("/")
+        if not path.endswith("/health"):
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_HEALTH_OPENER = urllib.request.build_opener(_HealthOnlyRedirect)
+
+
 def measure_paid_disclosure(mcp_url: str) -> dict:
     """유료 게이트를 **서버가 스스로 밝히는가**.
 
@@ -1193,7 +1213,7 @@ def measure_paid_disclosure(mcp_url: str) -> dict:
     base = mcp_url.split("?")[0].rstrip("/")
     try:
         req = urllib.request.Request(base + "/health", headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=10) as r:
+        with _HEALTH_OPENER.open(req, timeout=10) as r:
             d = json.load(r)
     except Exception:
         return {"disclosed": False}
