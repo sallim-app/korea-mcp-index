@@ -53,7 +53,7 @@ DOUBLE_EMPH = re.compile(r'\*{4,}')
 STATUS_LABEL = {"live": "살아있음 확인", "unverified": "확인 못 함", "down": "죽음 확인"}
 # '죽음 확인' 증거 판정은 measure._down_evidence 하나뿐이다 — 종전엔 신호 목록이 여기에
 # 복제돼 있었고, 일시적 DNS 실패(EAI_AGAIN)까지 '죽음'으로 읽었다(T-2026W42-10).
-from measure import DNS_TRANSIENT_SIGNS, _down_evidence
+from measure import DNS_TRANSIENT_SIGNS, WORKERS as MEASURE_WORKERS, _down_evidence
 
 
 def protocol_revisions(path: str = "PROTOCOL.md") -> int:
@@ -897,7 +897,10 @@ def main() -> int:
       "매주 재호출하는 것은 새 정보가 아니라 남의 서버에 지우는 부하다.")
     A("")
     A("두드릴 때는 `tools/list` 3회(콜드 1 + 웜 2), 사이에 간격을 두고, "
-      "User-Agent로 우리를 밝힌다.")
+      "User-Agent로 우리를 밝힌다. "
+      # 2026-12-21: 측정이 순차에서 호스트별 줄로 바뀌었다 — 같은 서버가 받는 부하는 그대로다.
+      "같은 호스트는 한 번에 하나씩만 두드리고 같은 서버 호출 사이 간격도 그대로 두며, "
+      f"서로 다른 호스트만 동시에(최대 {MEASURE_WORKERS}곳) 잰다.")
     A("")
     # 종전 문구 "**돌리면 같은 표가 나온다**"는 과장이었다. 가동 지표는 재현되지만
     # 순위는 LLM 채점이라 그대로 재현되지 않는다 — 실제로 같은 질문을 다시 던졌더니

@@ -37,6 +37,7 @@ import population
 import tool_drift
 import unranked
 from observed import MISFILED, RENAMED, SCOPE, SOURCE_CLOSED, classification_with_renames
+from measure import WORKERS as MEASURE_WORKERS
 from render_readme import (
     CAT_EN,
     CATS,
@@ -1661,7 +1662,9 @@ def build_method(ctx) -> None:
       '<p><strong>가동은 매주, 순위는 매월 첫 화요일</strong>(14:00 KST)에 다시 잰다. 서버가 안 바뀌면 채점 결과도 '
       '안 바뀌는데 매주 재호출하는 것은 새 정보가 아니라 남의 서버에 지우는 부하다.</p>',
       '<p>두드릴 때는 <code>tools/list</code>를 보내고, <strong>200이 온 서버에 한해</strong> '
-      '간격을 두고 2회 더 불러 웜을 잰다(콜드 1 + 웜 2). User-Agent로 우리를 밝힌다.</p>',
+      '간격을 두고 2회 더 불러 웜을 잰다(콜드 1 + 웜 2). User-Agent로 우리를 밝힌다. '
+      '같은 호스트는 한 번에 하나씩만 두드리고 같은 서버 호출 사이 간격도 그대로 두며, '
+      f'서로 다른 호스트만 동시에(최대 {MEASURE_WORKERS}곳) 잰다.</p>',
       '<p><strong>200이 안 온 서버는 그렇지 않다.</strong> 재시도는 연결 실패·5xx일 때만 '
       '1회이고, 4xx는 <strong>한 번 부른 결과가 그대로 명단에 오른다</strong>. 종전에 이 '
       '자리에 “3회”라고만 적어 두었는데, 실패한 서버에는 사실이 아니었다 — '

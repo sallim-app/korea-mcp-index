@@ -25,6 +25,9 @@
 
 예의: 서버당 `tools/list` 1회, 사이에 간격을 두고, User-Agent로 우리를 밝힌다. 남의 서버를
 두드리는 일이니 정체를 숨기지 않는다(기치 3절 상생).
+  **같은 호스트는 한 번에 하나다**(2026-12-21). 서로 다른 호스트는 동시에 최대 `WORKERS`곳을
+  잰다 — 어느 한 서버의 부하도 늘지 않는다. 같은 호스트의 서버들은 한 줄(lane)에 묶여 종전처럼
+  한 건씩, 호출 사이 간격(PAUSE·웜 0.4초·재시도 3초)도 그대로다. 타임아웃·판정 기준은 불변.
 
 실행: python3 measure.py            (상한 없음 = 모집단 전수. 정규 회차는 이것만 쓴다)
       python3 measure.py --dry-run  (모집단과 상한 판정만 찍고 원격 호출 없이 끝난다)
@@ -33,6 +36,7 @@
 import argparse
 import bisect
 import collections
+import concurrent.futures
 import http.client
 import ipaddress
 import json
@@ -55,6 +59,15 @@ UA = "sallim-mcp-index/0.1 (+https://github.com/sallim-app; measuring MCP availa
 TIMEOUT = 15
 MAX_BODY = 8 * 1024 * 1024   # 폭주 방어 상한. 걸리면 숨기지 않고 공시한다.
 PAUSE = 1.0
+# **서로 다른 호스트를 동시에 몇 곳까지 재나**(2026-12-21). 같은 호스트는 늘 한 번에 하나다
+# (아래 run_lanes). 8의 근거(2026-12-20 measured.json 분해): 원격 측정 줄 전체 합 ≈1,884초 중
+# 가장 긴 줄이 apick.app 309건 ≈637초다 — 그 줄은 예의상 직렬이라 벽시계의 바닥이고, 나머지
+# ≈1,247초를 N-1 줄이 나눠 그 바닥 안에 끝내려면 N≥3이면 된다. 주당 170~310건 증가분은 대부분
+# 새 호스트라 8로 여유를 둔다. 자원: 일꾼 하나가 동시에 쥐는 소켓 ≤2(SSE 스트림+POST), 응답
+# 본문 상한 MAX_BODY 8MB → 최악 64MB 남짓으로 mem-guard 기본 상한(3G) 안이다.
+WORKERS = 8
+# 레지스트리 호스트 — 패키지 축은 서버가 아니라 이 둘을 친다. 각각 동시 1(아래 _host_gate).
+REGISTRY_HOSTS = {"npm": "registry.npmjs.org", "pypi": "pypi.org", "python": "pypi.org"}
 
 # 측정 시점은 **잰 날**이지 문서를 뽑은 날이 아니다 (2026-08-21, T-2026W34-109).
 # 종전에는 render_readme.py가 `datetime.now()`를 "마지막 측정"으로 게시했다 — 재측정 없이
@@ -815,6 +828,109 @@ def attribute_retired(rec: dict) -> None:
                  f"안내가 {note['operator_repo']}를 가리킨다(이 저장소 README가 그 주소를 안내했다)")
 
 
+# ── 호스트별 줄(lane) — 같은 호스트는 한 번에 하나, 다른 호스트는 동시에 ────────────────
+# 2026-12-21. 측정은 순차였고 12-20 회차 1,142건이 46분이었다(모집단은 주당 170~310건씩 는다).
+# 종전 간격은 **남의 서버에 지우는 부하**를 줄이려는 예의다(README). 그 예의의 단위는 서버이지
+# 우리 측정 전체가 아니다 — 서로 다른 서버를 동시에 재는 것은 어느 서버의 부하도 늘리지 않는다.
+# 그래서 줄을 호스트로 나눈다: 한 줄 안은 종전과 똑같이 한 건씩(간격 포함), 줄끼리만 병렬이다.
+_GATES: dict = {}
+_GATES_LOCK = threading.Lock()
+
+
+def _host_gate(host: str) -> threading.Lock:
+    """그 호스트에 대한 호출을 한 번에 하나로 묶는 자물쇠(줄 밖에서 같은 호스트를 칠 때의 그물)."""
+    with _GATES_LOCK:
+        return _GATES.setdefault((host or "").lower(), threading.Lock())
+
+
+def host_of(url: str) -> str:
+    try:
+        return (urllib.parse.urlsplit(url).hostname or "").lower() or url
+    except ValueError:
+        return url
+
+
+def host_aliases(prev_items: list | None) -> dict:
+    """지난 측정에서 **리다이렉트로 이어진 호스트들**을 한 줄로 묶는 지도 `{호스트: 대표}`.
+
+    주소 A가 B로 옮겨 갔으면 A를 재는 일은 곧 B를 치는 일이다 — A·B를 다른 줄에 두면 B가
+    동시에 두 번 맞을 수 있다. 대표는 묶음 안 사전순 최소(결정적). **못 잡는 것(정직하게)**:
+    이번 회차에 처음 생긴 리다이렉트, 이름은 다르지만 같은 기계(공유 IP·CDN)인 호스트.
+    """
+    parent: dict = {}
+
+    def find(x):
+        while parent.setdefault(x, x) != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for r in prev_items or []:
+        rm = (r or {}).get("remote") or {}
+        if rm.get("redirected_from") and rm.get("url"):
+            a, b = find(host_of(rm["redirected_from"])), find(host_of(rm["url"]))
+            if a != b:
+                parent[max(a, b)] = min(a, b)
+    return {h: find(h) for h in list(parent)}
+
+
+def run_lanes(tasks: list, workers: int = WORKERS, on_done=None) -> list:
+    """`tasks` = [(줄 이름 | None, 인자 없는 함수)]. 결과를 **입력 순서대로** 돌려준다.
+
+    - 같은 줄의 일은 입력 순서대로 한 번에 하나 — 겹치지 않는다(간격은 일 안의 sleep이 둔다).
+    - 줄 이름이 None이면 네트워크를 안 치는 일이라 혼자 한 줄이다.
+    - `workers<=1`이면 줄을 짓지 않고 입력 순서 그대로 돈다(종전 순차와 같은 호출 순서).
+    - 한 일이 예외를 내면 남은 일을 시작하지 않고 그 예외를 그대로 올린다(종전 순차와 같다 —
+      GitHub 401을 삼키지 않는다).
+    """
+    results: list = [None] * len(tasks)
+    done = [0]
+    lock = threading.Lock()
+
+    def _tick():
+        with lock:
+            done[0] += 1
+            n = done[0]
+        if on_done:
+            on_done(n, len(tasks))
+
+    if workers <= 1:
+        for i, (_k, fn) in enumerate(tasks):
+            results[i] = fn()
+            _tick()
+        return results
+    lanes: dict = {}
+    for i, (k, fn) in enumerate(tasks):
+        lanes.setdefault(("solo", i) if k is None else ("host", k), []).append((i, fn))
+    # 긴 줄부터 — 가장 긴 줄(apick.app 309건)이 벽시계의 바닥이라 늦게 시작하면 그만큼 늘어난다.
+    order = sorted(lanes, key=lambda k: -len(lanes[k]))
+    stop = threading.Event()
+
+    def _lane(key):
+        for i, fn in lanes[key]:
+            if stop.is_set():
+                return
+            try:
+                results[i] = fn()
+            except BaseException:
+                stop.set()
+                raise
+            _tick()
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers,
+                                               thread_name_prefix="lane") as ex:
+        futs = [ex.submit(_lane, k) for k in order]
+        err = None
+        for f in futs:
+            try:
+                f.result()
+            except BaseException as e:  # noqa: BLE001 — 첫 예외를 그대로 올린다
+                err = err or e
+    if err is not None:
+        raise err
+    return results
+
+
 def measure_remote(url: str) -> dict:
     """한 서버를 두드려 **세 갈래 판정**을 낸다 — 살아있음 확인 / 확인 못 함 / 죽음 확인.
 
@@ -1124,7 +1240,9 @@ def measure_package(p: dict) -> dict:
         return {"type": kind, "id": ident, "installable": None, "why": f"조회 경로 없음({kind})"}
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        # 레지스트리 하나엔 한 번에 하나 — 줄이 다른 일(--repair-packages의 README 재추출 줄)이
+        # 같은 레지스트리를 칠 때도 겹치지 않게 자물쇠로 한 번 더 묶는다.
+        with _host_gate(host_of(url)), urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             d = json.load(r)
         # 설치형(stdio) 서버는 원격 호출로 잴 수 없다. 대신 **배포가 실제로 있고 언제인지**가
         # 그 서버의 '지금 되냐'다 — 패키지가 없으면 README가 뭐라 하든 설치가 안 된다.
@@ -1144,7 +1262,7 @@ def measure_package(p: dict) -> dict:
         return {"type": kind, "id": ident, "installable": None, "why": f"미확인 {type(e).__name__}"}
 
 
-def repair_packages() -> int:
+def repair_packages(workers: int = WORKERS) -> int:
     """이미 나간 measured.json의 패키지 축만 다시 잰다 (2026-08-20, T-2026W34-107).
 
     **남의 MCP 서버는 두드리지 않는다** — README와 npm/PyPI 레지스트리만 본다. 파서를 고쳤을 때
@@ -1157,11 +1275,8 @@ def repair_packages() -> int:
     import enrich
     d = json.load(open("measured.json", encoding="utf-8"))
     token = enrich.github_token()
-    changed = []
-    for r in d["items"]:
+    def _one(r):
         pkg = r.get("package")
-        if not pkg or not pkg.get("id"):
-            continue
         before = dict(pkg)
         ident, kind = pkg["id"], pkg.get("type") or ""
         why = _implausible(ident)
@@ -1196,10 +1311,21 @@ def repair_packages() -> int:
                 after = measure_package({"type": kind, "id": ident})
         # `self_hostable`은 건드리지 않는다 — 그 값은 '설치 명령이 있었다'는 뜻이고 그건 여전히
         # 사실이다(패키지명을 못 읽은 것과 소스 설치가 안 되는 것은 다른 얘기다).
+        time.sleep(0.2)
+        return before, after
+
+    # 줄은 이 레코드가 칠 외부 호스트로 — 이름을 못 읽은 것은 GitHub(README 재추출)부터 친다.
+    # GitHub은 공식 안내가 '한 사용자의 요청은 직렬로'라 한 줄이다. 레지스트리 호출은
+    # measure_package의 자물쇠가 줄을 가로질러서도 한 번에 하나로 묶는다.
+    todo = [r for r in d["items"] if (r.get("package") or {}).get("id")]
+    tasks = [("api.github.com" if _implausible(r["package"]["id"])
+              else REGISTRY_HOSTS.get((r["package"].get("type") or "").lower()),
+              (lambda r=r: _one(r))) for r in todo]
+    changed = []
+    for r, (before, after) in zip(todo, run_lanes(tasks, workers)):
         if after != before:
             r["package"] = after
             changed.append((r["name"], before, after))
-        time.sleep(0.2)
     # 원격 서버를 안 두드린 런이므로 `measured_at`(응답 측정일)은 **건드리지 않는다** —
     # 여기서 같이 밀면 패키지 파서만 고치고도 "응답을 오늘 쟀다"고 게시하게 된다.
     d["repackaged_at"] = measured_today()
@@ -1309,6 +1435,101 @@ def limit_verdict(population_n: int, limit: int, allow_truncate: bool = False) -
                    "정규 회차는 --limit 없이 돌려라(디버그면 --allow-truncate)")
 
 
+def _remote_part(url: str, url_src: str, repo_url: str) -> dict:
+    """한 서버를 잰다 — 원격 판정 + (살아 있으면) 유료 공시 + 다음 호출 전 간격.
+
+    전부 **같은 호스트**를 치므로 한 줄 안의 한 일이다. PAUSE도 여기서 둔다 — 같은 호스트의
+    다음 서버는 이 간격 뒤에야 시작한다(종전 순차 루프의 간격과 같은 자리).
+    """
+    rm = measure_remote(url)
+    rm["url_source"] = url_src
+    part = {"remote": rm}
+    attribute_retired({"remote": rm, "repo_url": repo_url})
+    if rm.get("reachable"):
+        part["paid_disclosure"] = measure_paid_disclosure(url)
+    time.sleep(PAUSE)
+    return part
+
+
+def measure_population(items: list, workers: int = WORKERS, prev_items: list | None = None,
+                       progress: bool = True) -> tuple[list, list]:
+    """모집단을 재서 `(레코드, 경계 노트)`를 낸다. **결과는 입력 순서대로** — 줄을 어떻게
+    돌았든 같은 입력이면 같은 구조다(종전 순차 루프의 키 순서·노트 순서를 그대로 지킨다).
+
+    줄: 원격은 엔드포인트 호스트(지난 측정의 리다이렉트로 이어진 호스트는 한 줄), 패키지는
+    레지스트리 호스트(npm·PyPI 각각 한 줄). 네트워크를 안 치는 일은 줄이 없다.
+    """
+    # 측정 **전에** 센다 — 여러 프로젝트에 같이 적힌 주소를 뒤로 미루려면 미리 알아야 한다.
+    shared_readme = collections.Counter(
+        r["url"] for it in items for r in (it.get("remotes") or [])
+        if r.get("url") and r.get("confidence") == "readme")
+    alias = host_aliases(prev_items)
+
+    tasks, plan = [], []
+    for it in items:
+        remotes = [r for r in (it.get("remotes") or []) if r.get("url")]
+        pick, why = pick_endpoint(remotes, shared_readme)
+        ri = pi = None
+        if pick:
+            url_src = pick.get("confidence") or "registry"
+            h = host_of(pick["url"])
+            ri = len(tasks)
+            tasks.append((alias.get(h, h),
+                          (lambda u=pick["url"], s=url_src, ru=it.get("repo_url", ""):
+                           _remote_part(u, s, ru))))
+        pkgs = it.get("packages") or []
+        if pkgs:
+            pi = len(tasks)
+            tasks.append((REGISTRY_HOSTS.get((pkgs[0].get("type") or "").lower()),
+                          (lambda p=pkgs[0]: measure_package(p))))
+        plan.append((it, why, ri, pi, bool(pkgs)))
+
+    def _prog(n, total):
+        if progress and (n % 20 == 0 or n == total):
+            print(f"  … {n}/{total} (호출 단위)", flush=True)
+
+    res = run_lanes(tasks, workers, on_done=_prog)
+
+    out, notes, noted = [], [], set()
+    for it, why, ri, pi, has_pkg in plan:
+        rec = {"name": it["name"], "repo_url": it.get("repo_url", ""),
+               "stars": it.get("stars"), "pushed": it.get("pushed"),
+               "archived": it.get("archived"), "sources": it["sources"]}
+        rec["remote"] = None
+        if why:
+            # 두드리지도 않는다 — 남의 문서 사이트에 POST를 날릴 이유가 없다.
+            notes.append(f"{it['name']}: {why}라 **측정 대상에서 뺐다** — 이 서버가 "
+                         "안 된다는 뜻이 아니라 우리가 이 서버의 주소를 모른다는 뜻이다")
+            noted.add(it["name"])
+        if ri is not None:
+            part = res[ri]
+            rec["remote"] = part["remote"]
+            if "paid_disclosure" in part:
+                rec["paid_disclosure"] = part["paid_disclosure"]
+        rec["package"] = res[pi] if pi is not None else None
+        # 우리가 지는 항목 — 원격 전용은 셀프호스팅 불가
+        rec["self_hostable"] = has_pkg or None
+        if rec["remote"] is None and rec["package"] is None and it["name"] not in noted:
+            notes.append(f"{it['name']}: 원격 주소도 배포 패키지도 없어 **가동 여부를 못 쟀다**(레지스트리 미등록)")
+        out.append(rec)
+
+    # **2차 그물 — 명단 없이 스스로 갱신되는 쪽**(위 THIRD_PARTY 주석 (2)).
+    # 같은 README 추정 주소가 서로 다른 프로젝트에 2번 이상 나오면 그건 누구의 것도 아닌
+    # 디렉터리·문서 주소다. 단 tools/list가 실제로 읽힌 주소는 남긴다(포크가 진짜 엔드포인트를
+    # 공유하는 경우 — 증거가 명단을 이긴다).
+    shared = shared_readme
+    for r in out:
+        rm = r.get("remote") or {}
+        if (rm.get("url_source") == "readme" and shared[rm.get("url")] > 1
+                and not protocol_confirmed(rm)):
+            notes.append(f"{r['name']}: README 추정 주소 {rm['url']}가 다른 프로젝트 "
+                         f"{shared[rm['url']] - 1}곳에도 같이 적혀 있고 MCP 응답도 없다 — "
+                         "그 서버의 주소가 아니라고 보고 **측정 대상에서 뺐다**")
+            r["remote"] = None
+            r.pop("paid_disclosure", None)
+    return out, notes
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0,
@@ -1319,6 +1540,9 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true",
                     help="모집단·상한 판정만 출력하고 원격 호출·파일 쓰기 없이 끝낸다")
     ap.add_argument("--bucket", default="keep")
+    ap.add_argument("--workers", type=int, default=WORKERS,
+                    help=f"서로 다른 호스트를 동시에 몇 곳까지 재나(기본 {WORKERS}). 같은 호스트는 "
+                         "늘 한 번에 하나다. 1이면 종전 순차와 같은 호출 순서")
     ap.add_argument("--repair-packages", action="store_true",
                     help="measured.json의 패키지 축만 재측정(원격 서버 미접촉)")
     ap.add_argument("--measure-axes", action="store_true",
@@ -1330,7 +1554,7 @@ def main() -> int:
     # 파일 쓰기는 두 함수 모두 루프 뒤 한 번이라, 여기서 멈추면 measured.json은 그대로다.
     if a.repair_packages or a.measure_axes:
         try:
-            return repair_packages() if a.repair_packages else measure_axes()
+            return repair_packages(a.workers) if a.repair_packages else measure_axes()
         except enrich.GithubAuthError:
             print("GitHub 인증 실패(401) — 토큰 없음·만료·무효. measured.json을 덮어쓰지 않고 중단",
                   file=sys.stderr)
@@ -1368,56 +1592,12 @@ def main() -> int:
     if a.limit:
         items = items[:a.limit]
 
-    # 측정 **전에** 센다 — 여러 프로젝트에 같이 적힌 주소를 뒤로 미루려면 미리 알아야 한다.
-    shared_readme = collections.Counter(
-        r["url"] for it in items for r in (it.get("remotes") or [])
-        if r.get("url") and r.get("confidence") == "readme")
-
-    out, notes, noted = [], [], set()
-    for i, it in enumerate(items, 1):
-        rec = {"name": it["name"], "repo_url": it.get("repo_url", ""),
-               "stars": it.get("stars"), "pushed": it.get("pushed"),
-               "archived": it.get("archived"), "sources": it["sources"]}
-        remotes = [r for r in (it.get("remotes") or []) if r.get("url")]
-        rec["remote"] = None
-        pick, why = pick_endpoint(remotes, shared_readme)
-        url_src = (pick or {}).get("confidence") or "registry"
-        if why:
-            # 두드리지도 않는다 — 남의 문서 사이트에 POST를 날릴 이유가 없다.
-            notes.append(f"{it['name']}: {why}라 **측정 대상에서 뺐다** — 이 서버가 "
-                         "안 된다는 뜻이 아니라 우리가 이 서버의 주소를 모른다는 뜻이다")
-            noted.add(it["name"])
-        if pick:
-            rec["remote"] = measure_remote(pick["url"])
-            rec["remote"]["url_source"] = url_src
-            attribute_retired(rec)
-            if rec["remote"].get("reachable"):
-                rec["paid_disclosure"] = measure_paid_disclosure(pick["url"])
-            time.sleep(PAUSE)
-        pkgs = it.get("packages") or []
-        rec["package"] = measure_package(pkgs[0]) if pkgs else None
-        # 우리가 지는 항목 — 원격 전용은 셀프호스팅 불가
-        rec["self_hostable"] = bool(pkgs) or None
-        if rec["remote"] is None and rec["package"] is None and it["name"] not in noted:
-            notes.append(f"{it['name']}: 원격 주소도 배포 패키지도 없어 **가동 여부를 못 쟀다**(레지스트리 미등록)")
-        out.append(rec)
-        if i % 10 == 0:
-            print(f"  … {i}/{len(items)}")
-
-    # **2차 그물 — 명단 없이 스스로 갱신되는 쪽**(위 THIRD_PARTY 주석 (2)).
-    # 같은 README 추정 주소가 서로 다른 프로젝트에 2번 이상 나오면 그건 누구의 것도 아닌
-    # 디렉터리·문서 주소다. 단 tools/list가 실제로 읽힌 주소는 남긴다(포크가 진짜 엔드포인트를
-    # 공유하는 경우 — 증거가 명단을 이긴다).
-    shared = shared_readme
-    for r in out:
-        rm = r.get("remote") or {}
-        if (rm.get("url_source") == "readme" and shared[rm.get("url")] > 1
-                and not protocol_confirmed(rm)):
-            notes.append(f"{r['name']}: README 추정 주소 {rm['url']}가 다른 프로젝트 "
-                         f"{shared[rm['url']] - 1}곳에도 같이 적혀 있고 MCP 응답도 없다 — "
-                         "그 서버의 주소가 아니라고 보고 **측정 대상에서 뺐다**")
-            r["remote"] = None
-            r.pop("paid_disclosure", None)
+    prev = None
+    try:
+        prev = json.load(open("measured.json", encoding="utf-8")).get("items")
+    except (OSError, ValueError, AttributeError):
+        pass   # 첫 회차·깨진 파일 — 리다이렉트 묶음 없이 호스트 이름만으로 줄을 짓는다
+    out, notes = measure_population(items, workers=a.workers, prev_items=prev)
 
     # 스키마는 별도 파일로 — measured.json에 넣으면 원자료가 매주 그만큼 불어난다
     # (candidates 5MB 때 배운 것). 프로브만 읽으므로 분리해도 손해가 없다.
